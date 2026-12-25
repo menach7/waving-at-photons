@@ -1451,6 +1451,21 @@ say("N5: half-thickness of water at 0.662 MeV (cm)", _n5_half(0.08956, 0.07865, 
 say("N5: problem 1, lead for one eighth (mm)", 3 * 5.5, 16.5, 1e-9)
 say("N5: problem 2, uranium-238 after an alpha, particles", 238 - 4, 234, 1e-9)
 
+# out-through-the-wall: how far out, the wall, and the half-life of the simple model (a well 35 MeV deep)
+def _n6(E, Z, A):
+    m = 4.001506 * 931.494 * A / (A + 4); R = 1.2 * (A ** (1 / 3) + 4 ** (1 / 3)); b = 2 * Z * 1.43996 / E; x = R / b
+    G = 2 * math.sqrt(2 * m * E) / 197.327 * b * (math.acos(math.sqrt(x)) - math.sqrt(x * (1 - x)))
+    return b, 2 * Z * 1.43996 / R, math.log(2) * (2 * R * 1e-15 / (math.sqrt(2 * (E + 35) / m) * 299792458)) * math.exp(G)
+for _n, _E, _Z, _A, _b, _T, _tol in (("polonium-212", 8.954, 82, 208, 26, 2.8e-8, 0.03), ("polonium-210", 5.407, 82, 206, 44, 1.25 * 86400, 0.03),
+                                    ("radium-226", 4.871, 86, 222, 51, 370 * 3.15576e7, 0.02), ("uranium-238", 4.270, 90, 234, 61, 1.5e9 * 3.15576e7, 0.04)):
+    say("N6: " + _n + " gets out at, fm", _n6(_E, _Z, _A)[0], _b, 0.02)
+    say("N6: " + _n + " half-life in the model, s", _n6(_E, _Z, _A)[2], _T, _tol)
+say("N6: the wall is this high for lead left behind, MeV", _n6(8.954, 82, 208)[1], 26, 0.01)
+say("N6: the wall is this high for thorium left behind, MeV", _n6(4.27, 90, 234)[1], 28, 0.01)
+say("N6: energy set free by polonium-212, from the masses, MeV", (211.9888684 - 207.9766525 - 4.00260325413) * 931.49410372, 8.95, 0.002)
+say("N6: energy set free by uranium-238, from the masses, MeV", (238.0507884 - 234.0436014 - 4.00260325413) * 931.49410372, 4.27, 0.002)
+say("N6: problem 1, out at, fm", 2 * 84 * 1.44 / 6, 40, 0.01)
+
 root = pathlib.Path(__file__).resolve().parent
 def wrong(where, what):
     global bad

@@ -3,6 +3,7 @@
 - Absorption | how-atoms-make-light | An atom or crystal takes in light and goes up in energy. | find: -
 - Air mass | why-the-sky-is-blue | How much air light crosses, compared with coming straight down.
 - Airy function | the-belt-of-light | The shape of a wave pressed against a wall by an even push. It wiggles near the wall and fades away farther off.
+- Alpha decay | out-through-the-wall | The way some nuclei change: an alpha particle tunnels out. | find: alpha decay
 - Alpha particle | something-hard-in-the-middle | A small, fast, positively charged piece thrown out by some radioactive atoms. | find: alpha particle
 - Amplitude | two-ways-at-once | The height of a wave. In quantum physics it can also turn, like a clock hand. The square of its size gives the chance.
 - Angular momentum | a-current-is-a-magnet | How hard it is to stop something from turning. It grows with speed, mass and distance from the middle.

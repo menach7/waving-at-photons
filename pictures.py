@@ -846,3 +846,7 @@ def t():      # one source, three ways
     return (stroke("M45 75Q120 68 205 42", C, 4) + stroke("M45 75h160", I, 3) + stroke("M45 75Q125 82 165 128", P, 5)
             + stroke("M135 24v102", I, 4) + dot(40, 75, 14, P))
 PICTURES["three-ways-to-fall-apart"] = t()
+def t():      # a well, a wall, and the little that gets out
+    return (stroke("M20 122H62V30Q96 100 225 112", I, 4) + stroke("M20 75q6-20 11 0t11 0t11 0t11 0", P, 4)
+            + stroke("M64 77Q84 92 110 92", P, 2) + stroke("M128 82q7-9 14 0t14 0t14 0t14 0t14 0t14 0", C, 3))
+PICTURES["out-through-the-wall"] = t()

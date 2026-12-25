@@ -48,6 +48,7 @@ PATHS = [
   ("lighter-than-its-parts", 'A helium atom weighs less than its parts. What is missing?'),
   ("nobody-knows-which-one-is-next", 'No one can say which atom changes next. So why is half gone on time?'),
   ("three-ways-to-fall-apart", 'Paper stops one ray from a radioactive atom, not another. What are they?'),
+  ("out-through-the-wall", 'One nucleus waits a millionth of a second, another billions of years. How?'),
  ]),
  ("Follow the spin", "From a loop of wire to the quantum bit.", [
   ("a-current-is-a-magnet", "Bend a current into a loop and it has a north and a south."),
