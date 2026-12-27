@@ -26,8 +26,8 @@
       k.ring(C[0], C[1], 150, k.ink, 2);
       Lab.parts.nucleus(k, C[0], C[1], Z, N, 17);
       k.text("enlarged about a million million times", C[0], 396, { c: k.soft, size: 16, align: "center" });
-      k.dot(30, 415, 9, parseInt(k.paper.slice(1, 3), 16) < 128 ? "#ff8a9c" : "#7f1230"); k.text("proton", 46, 421, { c: k.soft, size: 16 });
-      k.ring(130, 415, 9, k.ink, 2); k.text("neutron", 146, 421, { c: k.soft, size: 16 });
+      Lab.parts.nucleon(k, 30, 415, 9, true); k.text("proton", 46, 421, { c: k.soft, size: 16 });
+      Lab.parts.nucleon(k, 130, 415, 9, false); k.text("neutron", 146, 421, { c: k.soft, size: 16 });
 
       const x0 = 420, U = 18, right = x0 + 24 * U;
       k.text("for each part, in MeV", x0, 28, { bold: true });

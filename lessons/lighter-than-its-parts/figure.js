@@ -31,8 +31,9 @@
         const n = Z + N, per = n > 20 ? 10 : n > 6 ? 6 : 4, gap = n > 20 ? 22 : 34, r = n > 20 ? 6 : 9;
         for (let i = 0; i < n; i++) {
           const row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per), x = cx + (col - (inRow - 1) / 2) * gap, y = base - r - 8 - row * gap * 0.82;
-          if (i < Z) { k.ring(x, y, r + 4, k.cyan, 1); k.dot(x, y, r, red(k)); k.dot(x + r + 4, y, 2.2, k.cyan); }
-          else { k.dot(x, y, r, k.paper); k.ring(x, y, r, k.ink, 2); }
+          if (i < Z) k.ring(x, y, r + 4, k.cyan, 1);
+          Lab.parts.nucleon(k, x, y, r, i < Z);
+          if (i < Z) k.dot(x + r + 4, y, 2.2, k.cyan);
         }
       };
       loose(L[0], L[1] + drop);

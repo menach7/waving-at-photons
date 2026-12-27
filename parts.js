@@ -27,15 +27,21 @@
   };
   const box62 = (k, x, y, fill) => { const p = plate(x, y, 62, 44, 0); k.area(p, fill || k.paper); sheen(k, x - 31, y - 22, 62, 44); k.line(closed(p), k.ink, 2.5); };      // the case of a bench instrument
   Lab.parts = {
-    /* A nucleus as a heap of balls, a picture only, drawn the same way all along "Follow the nucleus": protons filled, in that
-       path's dark red; neutrons open. Z protons, N neutrons, each ball of radius r, the middle at (x, y). The balls sit on a close
+    /* One ball of a nucleus, a proton or a neutron, of radius r: for a heap, a loose ball or a legend. Flat, with one thin line in
+       the stage colour round it: no glow, so the balls of a heap stay apart on a dark page. */
+    nucleon(k, x, y, r, proton) {
+      const dark = parseInt(k.paper.slice(1, 3), 16) < 128, p = Array.from({ length: 25 }, (_, i) => [x + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12)]);
+      k.area(p.slice(1), proton ? (dark ? "#ff8a9c" : "#7f1230") : (dark ? "#6f7aa8" : "#a3abc6")); k.line(p, k.paper, Math.max(0.5, r * 0.12));
+    },
+    /* A nucleus as a heap of balls, a picture only, drawn the same way all along "Follow the nucleus": protons in that path's
+       dark red, neutrons grey-blue. Z protons, N neutrons, each ball of radius r, the middle at (x, y). The balls sit on a close
        packing, the nearest to the middle first. Returns the radius of the heap. */
     nucleus(k, x, y, Z, N, r) {
       if (!heap) { heap = []; const c = [0.13, 0.21, 0.07]; for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) for (let h = -8; h <= 8; h++) if (!((i + j + h) % 2)) heap.push([i - c[0], j - c[1], h - c[2]]); heap.sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); }
-      const A = Z + N, red = parseInt(k.paper.slice(1, 3), 16) < 128 ? "#ff8a9c" : "#7f1230", d = 1.75 * r / Math.SQRT2, c = Math.cos(0.5), s = Math.sin(0.5), C = Math.cos(0.35), S = Math.sin(0.35);
+      const A = Z + N, d = 1.75 * r / Math.SQRT2, c = Math.cos(0.5), s = Math.sin(0.5), C = Math.cos(0.35), S = Math.sin(0.35);
       let far = 0;
       heap.slice(0, A).map(([u, v, w], i) => { const a = u * c + w * s, b = w * c - u * s; far = Math.max(far, Math.hypot(u, v, w)); return { x: x + d * a, y: y + d * (v * C - b * S), z: v * S + b * C, p: Math.floor((i + 1) * Z / A) > Math.floor(i * Z / A) }; })
-        .sort((a, b) => a.z - b.z).forEach((q) => { k.dot(q.x, q.y, r, q.p ? red : k.paper); k.ring(q.x, q.y, r, q.p ? k.paper : k.ink, Math.max(0.5, r * (q.p ? 0.12 : 0.18))); });
+        .sort((a, b) => a.z - b.z).forEach((q) => Lab.parts.nucleon(k, q.x, q.y, r, q.p));
       return d * far + r;
     },
     /* The things on a bench. Each has one look in every lesson: flat colour, at most one lighter side and one darker edge.
