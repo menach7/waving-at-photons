@@ -54,7 +54,7 @@ Why does the current never fade? The same answer explains why a ring holds field
 
 ### A wave that must fit round a ring
 
-**Electrons pair up.** In many metals an electron pulls the crystal together a little as it passes, and this attracts a second one. A pair has whole spin, so pairs may all [share one state](../no-two-alike/index.html). Billions of pairs follow a single wave.
+**Electrons pair up.** In many metals an electron pulls the crystal together a little as it passes, and this attracts a second one. A pair has whole spin, so pairs may all [share one state](../no-two-alike/index.html). Swap two pairs, and each of the two electrons in one changes places with one in the other. That is two swaps. The sign turns twice, so it comes back as it was. Billions of pairs follow a single wave.
 
 **One wave cannot be stopped bit by bit.** To slow the current, a bump in the crystal would have to break a pair or turn the wave of all pairs at once. When it is cold there is not enough energy for that.
 

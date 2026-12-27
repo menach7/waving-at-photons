@@ -52,7 +52,7 @@ Lithium, sodium and potassium each have one lonely electron in a new shell. That
 
 **So no two can be in the same state.** If they were, swapping them would change nothing *and* turn the sign. Only zero does both. This is the Pauli principle, also called the *exclusion principle*.
 
-A place in an atom is a cloud shape together with a spin, "up" or "down". So each shape holds two electrons. When several shapes cost the same energy, electrons first take one shape each, all with the same spin. This is *Hund's rule*.
+Every electron also has a *spin*. It acts like a tiny magnet, and a measurement finds only one of two answers, called "up" and "down" ([Spin has two answers](../spin-has-two-answers/index.html)). A place in an atom is a cloud shape together with a spin, "up" or "down". So each shape holds two electrons. When several shapes cost the same energy, electrons first take one shape each, all with the same spin. This is *Hund's rule*.
 
 ### Keeping apart without a push
 

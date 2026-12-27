@@ -60,7 +60,7 @@ Now choose n = 2, ℓ = 1, m = 1 and look at the small circle. The cloud stands 
 :::
 
 ::: txt
-The grey curve is the pull of the nucleus plus the cost of turning. The dashed line is the energy of the electron. A classical planet would move only between the two places where they cross. (For ℓ = 0 there is only one crossing, and it could fall right in to the nucleus.) Distances are in Bohr radii; one is 0.053 nm.
+The grey curve is the pull of the nucleus plus the cost of turning. The dashed line is the energy of the electron. Read the curve as a valley with a ball rolling in it. The ball turns back where the side of the valley is as high as its energy, the dashed line. A classical planet would move only between the two places where they cross. (For ℓ = 0 there is only one crossing, and it could fall right in to the nucleus.) Distances are in Bohr radii; one is 0.053 nm.
 
 The electron does not stop there. The red parts of its cloud lie **outside** the crossing points, where its wave fades just as it does inside a wall. For n = 1 that is 24% of the time.
 

@@ -43,7 +43,7 @@ Choose the drum, then look along the way.
 
 **Sort the other way.** A *dispersion-compensating* fibre treats colours the opposite way. In it the longer wavelengths gain time.
 
-**A little goes a long way.** Such fibre often has $D$ near $-100$ ps/(nm km) at 1550 nm, against $+17$ in the line. So 17 km of it undo 100 km.
+**A little goes a long way.** $D$ says how many picoseconds later light arrives, for each nanometre of longer wavelength and each kilometre of fibre. A minus means earlier. Such fibre often has $D$ near $-100$ ps/(nm km) at 1550 nm, against $+17$ in the line. So 17 km of it undo 100 km.
 
 ## Stretch, strengthen, squeeze
 

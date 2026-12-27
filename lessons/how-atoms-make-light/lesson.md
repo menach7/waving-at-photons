@@ -36,7 +36,7 @@ No. Each one is a state of definite energy, and its cloud stands still. That is 
 
 Now choose *1s + 2p*. The electron is in both states at once: the lowest one, 1s, and a higher one, 2p, called an *excited state*. On one side of the nucleus the two waves add up; on the other side they cancel. The sides swap, over and over, and the cloud sloshes up and down.
 
-A charge that swings back and forth is an antenna. It sends out light at the frequency of the swing.
+Shake a charge and the field around it must follow. The change runs outwards, and that is light ([What waves in light?](../what-waves-in-light/index.html)). A charge that swings back and forth is an antenna. It sends out light at the frequency of the swing.
 
 **One more guess.** What will *1s + 2s* do? Will it shine?
 

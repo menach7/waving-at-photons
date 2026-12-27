@@ -57,7 +57,7 @@ Long sea cables carry such boxes at regular distances. Each is fed by an electri
 ::: fig
 <div id="fig2"></div>
 
-[One colour, 1 mW at the start. It loses 0.2 dB in each kilometre and each box gives it back. The noise is that in a band 0.1 nm wide. Compare the two at the same place: both fall and rise together.]{.soft}
+[One colour, 1 mW at the start. It loses 0.2 dB in each kilometre, about 4.5% of what is left, and each box gives it back. The noise is that in a band 0.1 nm wide. Compare the two at the same place: both fall and rise together.]{.soft}
 :::
 
 ::: txt

@@ -65,7 +65,7 @@ The loss of power with distance is called *attenuation*.
 
 <details><summary>Check your guess</summary>
 
-More than half: 58%, at 0.16 dB in each kilometre. In a real cable, at about 0.2 dB, half is left after 15 km.
+More than half: 58%, at 0.16 dB in each kilometre. (Losses are counted in *decibels*, dB: 3 dB leaves half, 10 dB leaves a tenth.) In a real cable, at about 0.2 dB, half is left after 15 km.
 
 </details>
 

@@ -47,7 +47,7 @@ Faster, because the front crosses the beam sooner. But glass bends far less ligh
 
 **Moving mirrors.** The stripes that turn the light are moving. A wave sent back by a mirror coming towards it comes back higher in pitch, and by a mirror going away, lower. For light, pitch is colour: higher is a little bluer, lower a little redder. For light in a crystal this gives a change of exactly the pitch of the sound. It is called the *Doppler shift*.
 
-**Lumps add up.** Light comes in [lumps](../light-comes-in-lumps/index.html), and so does sound. The new beam is a lump of light that has taken one lump of sound, or given one up. Each lump carries a push along its wave, shown as an arrow, and the three arrows close into a triangle.
+**Lumps add up.** Light comes in [lumps](../light-comes-in-lumps/index.html), and so does sound. The new beam is a lump of light that has taken one lump of sound, or given one up. Each lump carries a push along its wave, shown as an arrow. Nothing of the push may get lost, so the three arrows must close into a triangle.
 
 ::::: two
 ::: fig

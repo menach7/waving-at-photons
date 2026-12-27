@@ -24,7 +24,7 @@ Heat a nail in a flame. First it glows dull red, then orange, then almost white.
 :::
 
 ::: txt
-Raise the temperature slowly from 1000 K.
+Raise the temperature slowly from 1000 K. K, *kelvin*, counts degrees from absolute zero, −273 °C.
 
 **Guess first.** At 1000 K the nail glows red. Where is most of its light?
 
@@ -52,7 +52,7 @@ Now set about 5800 K and press **Old theory**. That was the best sum of 1900 wit
 
 **Hotter means more light, and bluer.** Twice the temperature gives sixteen times the power, and the peak moves to half the wavelength. This holds for iron, coal and stars alike, as long as the thing is dark, that is, it absorbs what falls on it.
 
-**The old theory failed.** Heat shares energy equally among everything that can swing. Light has more and more ways to swing at shorter wavelengths. So a warm stove should pour out endless ultraviolet. It does not.
+**The old theory failed.** Heat shares energy equally among everything that can swing. Light has more and more ways to swing at shorter wavelengths. Between two walls only waves that fit can last, and many more short ones fit than long ones. So a warm stove should pour out endless ultraviolet. It does not.
 
 **Lumps save the day.** Light of frequency $f$ can only be taken in steps of $hf$. For ultraviolet a step is large, and heat rarely has that much in one place. So those swings stay asleep. Max Planck found this in 1900. The same lumps knock electrons out of [metal](../light-comes-in-lumps/index.html).
 

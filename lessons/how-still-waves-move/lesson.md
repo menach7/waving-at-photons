@@ -20,7 +20,7 @@ The nitrogen atom in an ammonia molecule can swing from one side to the other an
 ::: fig
 <div id="fig1"></div>
 
-[An electron in a box one nanometre wide, slowed down about a million billion times. Shaded: the chance of finding it. The red dot is the average place, and the curve below shows where it has been. Above the box, a chain molecule about as long, drawn: it is only roughly such a box. *The wave itself* has two parts at every place, a real and an imaginary one, so it is drawn as an arrow round the line of the box. Its length squared is the chance.]{.soft}
+[An electron in a box one nanometre wide, slowed down about a million billion times. Shaded: the chance of finding it. The red dot is the average place, and the curve below shows where it has been. Above the box, a chain molecule about as long, drawn: it is only roughly such a box. *The wave itself* has a size at every place and also a phase, like the angle of a clock hand. So it is drawn as an arrow that turns round the line of the box. The arrow does not point anywhere in the room. Its length squared is the chance.]{.soft}
 :::
 
 ::: txt

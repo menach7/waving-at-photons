@@ -65,7 +65,7 @@ Radio engineers measured with a slotted line like the one above: from how deep t
 :::
 
 ::: txt
-A coil or a capacitor has its own number of ohms at this frequency. It takes in nothing for good: it stores energy for part of each swing, then gives it back.
+A coil or a capacitor has its own number of ohms at this frequency. It takes in nothing for good: it stores energy for part of each swing, then gives it back. A coil takes energy in just when a capacitor gives it back. So, one after the other on the same wire, they work against each other, and equal ohms of the two cancel.
 
 **Guess first.** You add a coil to the resistor. What happens to the pattern?
 

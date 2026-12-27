@@ -75,7 +75,7 @@ When all ways take the *same time*. Then all waves arrive in step, and their arr
 
 </details>
 
-**Try this.** The strength of a lens is 1 divided by its focal length in metres. Here 10 per metre is right. Make the lens a little too weak. The arrows curl up, and hardly anything is left. You met such arrows in [Two ways at once](../two-ways-at-once/index.html).
+**Try this.** The strength of a lens is 1 divided by its focal length in metres. Here 10 per metre is right. Make the lens a little too weak. The arrows curl up, and hardly anything is left. [One photon, two roads](../one-photon-two-roads/index.html) adds the same kind of arrows.
 :::
 :::::
 

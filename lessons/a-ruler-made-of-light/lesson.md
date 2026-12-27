@@ -85,6 +85,8 @@ Make the ring more even and watch that stretch grow.
 
 Light swings far too fast for electronics to count. But shine a laser and one tooth on the same detector, and the signal throbs at the difference of their frequencies: the *beat*. That is slow enough to count.
 
+Go on counting down in the same steps, past the last tooth, towards zero. You do not land on zero but a little above it. That is the *offset*.
+
 **Guess first.** You know the beat and the number of the nearest tooth. What else do you need?
 
 <details><summary>Check your guess</summary>

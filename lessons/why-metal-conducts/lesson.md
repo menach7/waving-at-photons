@@ -98,7 +98,7 @@ In silicon the gap is 1.12 eV and a few make it. That is a semiconductor: poor o
 
 The gap also decides which light gets through. A photon with less energy than the gap cannot lift an electron across it, so it passes. Glass and pure diamond are clear to our eyes. Silicon lets none of the light we see through, but it does let infrared through.
 
-**Try this.** Warm silicon from 300 K to 400 K. The share grows more than two hundred times. A metal does the opposite: warm it and it conducts a little *worse*, because the shaking atoms get in the way.
+**Try this.** Warm silicon from 300 K to 400 K. K, *kelvin*, counts degrees from absolute zero, −273 °C. The share grows more than two hundred times. A metal does the opposite: warm it and it conducts a little *worse*, because the shaking atoms get in the way.
 :::
 :::::
 

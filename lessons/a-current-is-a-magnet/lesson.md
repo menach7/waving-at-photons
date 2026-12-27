@@ -52,7 +52,7 @@ No, you get two whole magnets. Every slice is itself a loop with two sides. Take
 
 **A magnet you can switch off.** Every turn of a coil adds to the field. Iron inside helps: its own loops line up, and the field grows many times stronger. A scrapyard crane lifts steel with such an *electromagnet* and drops it by cutting the current, which a bar magnet could not do. In a loudspeaker the current in a coil keeps changing, so a magnet's push on the coil changes too, and a cone moving with the coil makes sound.
 
-**Going round means angular momentum too.** An electron has mass, so if it goes round it is also a tiny flywheel. [Turned or pulled](../turned-or-pulled/index.html) shows what follows.
+**Going round means angular momentum too.** An electron has mass, so if it goes round it is also a tiny flywheel. [Why a spin goes round](../why-a-spin-goes-round/index.html) shows what follows.
 
 ### How fast it fades
 
