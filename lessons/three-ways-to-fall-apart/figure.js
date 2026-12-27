@@ -34,19 +34,19 @@
   const share = (s) => { const p = path(s); return p.back || !p.end.whole ? 0 : PASS[s.sheet][s.ray]; };
   const count = (s) => { const q = share(s); return !q ? "silent" : q === 1 ? "counts them" : q > 0.5 ? "counts " + Math.round(q * 100) + " in 100" : "about 2 in 1000"; };
   const mm = (v) => (Math.abs(v) < 0.995 ? Math.abs(v * 10).toFixed(1) : Math.round(Math.abs(v * 10))) + " mm";
-  const moved = (s) => { const p = path(s); return p.back ? "turns back" : !p.end.whole ? "misses the counter" : !p.rad ? "goes straight" : "moved " + mm(p.end.y) + (p.end.y > 0 ? " up" : " down"); };
+  const moved = (s) => { const p = path(s); return p.back ? "turns back" : PASS[s.sheet][s.ray] === 0 && p.end.x > SHEET ? "stopped by the sheet" : !p.end.whole ? "misses the counter" : !p.rad ? "goes straight" : "moved " + mm(p.end.y) + (p.end.y > 0 ? " up" : " down"); };
 
   Lab("fig1", { h: 420, foot: true, animate: true,
     label: "A radioactive source in lead, a magnet, a place for a sheet and a counter; enlarged, one nucleus before and after it throws out the ray",
-    say: (s) => RAYS[s.ray].name + " rays: " + moved(s) + ", and the counter " + (share(s) ? count(s) : "is silent") + ".",
+    say: (s) => RAYS[s.ray].name + " rays: " + moved(s) + ", and the counter " + (share(s) ? count(s).replace(/^about/, "counts about") : "is silent") + ".",
     find: [["Find a sheet that stops beta but not gamma. Try both rays.", (s) => s.tried && s.tried["1:2"] && s.tried["2:2"]],
-      ["Tell the three apart by the magnet alone: send each through it.", (s) => s.mag && Object.keys(s.mag).length === 3]],
+      ["Tell the three apart by the magnet alone. Alpha needs a strong field.", (s) => s.mag && Object.keys(s.mag).length === 3]],
     controls: [{ name: "ray", label: "Ray", options: ["alpha", "beta", "gamma"], value: 0 },
       { name: "sheet", label: "Sheet", options: ["none", "paper", "3 mm aluminium", "5 cm lead"], value: 0 },
       { name: "B", label: "Magnet", min: 0, max: 1, step: 0.05, value: 0, show: (v) => (+v).toFixed(2) + " T" }],
     change(s, name) {
       s.tried = s.tried || {}; s.mag = s.mag || {};
-      if (name) { s.tried[s.ray + ":" + s.sheet] = 1; if (+s.B >= 0.1 && +s.sheet === 0) s.mag[s.ray] = 1; }
+      if (name) { s.tried[s.ray + ":" + s.sheet] = 1; if (+s.B >= (+s.ray === 0 ? 0.5 : 0.1) && +s.sheet === 0) s.mag[s.ray] = 1; }
     },
     draw(k, s, t) {
       const R = RAYS[s.ray], p = path(s), X = (x) => X0 + CM * x, Y = (y) => Y0 - CM * y, T = THICK[s.sheet], q = PASS[s.sheet][s.ray];
@@ -114,7 +114,7 @@
       k.text("enlarged about a million", C[0], 388, { c: k.soft, size: 16, align: "center" });
       k.text("million times", C[0], 408, { c: k.soft, size: 16, align: "center" });
       k.foot(!p.rad ? (s.ray == 2 && +s.B > 0 ? "no charge: no bending" : "magnet off") : "curve radius: " + (p.rad < 100 ? (p.rad < 10 ? p.rad.toFixed(1) : Math.round(p.rad)) + " cm" : (p.rad / 100).toFixed(1) + " m"),
-        "at the counter: " + moved(s), "counter: " + count(s));
+        "the ray: " + moved(s), "counter: " + count(s));
     } });
 
   /* ---- fig2: what gets through of gamma ---- */

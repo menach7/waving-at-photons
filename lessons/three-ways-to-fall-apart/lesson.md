@@ -19,7 +19,7 @@ Radioactive atoms give off rays. A sheet of paper stops one kind. A thin metal p
 ::: fig
 <div id="fig1"></div>
 
-[A small radioactive source, a magnet, a sheet and a counter. The air is pumped out, or the alpha rays would stop on the way. The dots move at speeds in their true proportion. The circle shows one nucleus of the source; its balls are a picture, and it is not to scale with anything outside it.]{.soft}
+[A small radioactive source, a magnet, a sheet and a counter. The air is pumped out, or the alpha rays would stop on the way. The dots move at speeds in their true proportion. The circle shows one nucleus of the source; its balls are a picture, and it is not to scale with anything outside it. Drawn for an alpha of 5 MeV and a beta of 1 MeV.]{.soft}
 :::
 
 ::: txt
@@ -53,7 +53,7 @@ Send each through the magnet, then try the sheets.
 ::: fig
 <div id="fig2"></div>
 
-[Gamma rays of one energy, 0.662 MeV, as barium-137m gives. Counted are those that come through without touching anything.]{.soft}
+[Gamma rays of one energy, 0.662 MeV, as barium-137m gives. Counted are those that come through without touching anything. The m marks a nucleus that still has energy left over.]{.soft}
 :::
 
 ::: txt
@@ -69,7 +69,7 @@ Compare lead with water. Then let just one eighth through each.
 
 ### Where it is used
 
-Many smoke detectors hold a speck of americium-241. Its alpha rays make the air in a small chamber conduct a weak current. Smoke in the chamber weakens the current and the alarm sounds. The case stops the alpha rays, and in normal use the detector gives far less radiation than our natural surroundings do.
+Many smoke detectors hold a speck of americium-241. Its alpha rays make the air in a small chamber conduct a weak current. Smoke in the chamber weakens the current and the alarm sounds. The case stops the alpha rays, and in normal use the detector gives far less radiation than our natural surroundings do. So a closed detector is safe, and worth having. Never open one: the speck inside must stay sealed.
 :::
 :::::
 
@@ -91,7 +91,7 @@ So americium-241 becomes neptunium-237, and bismuth-210 becomes polonium-210.
 
 A charge $q$ with momentum $p$ goes round a circle of radius
 $$r=\frac{p}{qB}.$$
-In a field of 0.1 T a beta ray of 1 MeV has $r=4.7$ cm. An alpha particle of 5 MeV has $r=3.2$ m.
+In a field of 0.1 T a beta ray of 1 MeV has $r=4.7$ cm. An alpha particle of 5 MeV has $r=3.2$ m. (So near the speed of light, $p$ is more than $mv$.)
 :::
 
 ::: txt
@@ -109,7 +109,7 @@ For gamma rays of 0.662 MeV, $x_{1/2}$ is about 5.5 mm in lead and 8.1 cm in wat
 
 ### What this picture leaves out
 
-Each ray is drawn with one energy; real beta rays have a spread, so a magnet fans them out. The gamma share counts only rays that pass untouched. Some that bounce inside a shield get out too, so a real shield is thicker. And beta rays that stop in metal make a little new gamma light.
+Each ray is drawn with one energy; real beta rays have a spread, so a magnet fans them out. The gamma share counts only rays that pass untouched. Some that bounce inside a shield get out too, so a real shield is thicker. And beta rays that stop in metal make a few X-rays. There is a second kind of beta ray. In some nuclei a proton turns into a neutron and throws out a *positron*, a positive twin of the electron; then $Z$ falls by 1. And the particle that leaves with an electron is, strictly, an *anti*neutrino.
 
 ## Say it back
 
@@ -184,5 +184,5 @@ $92-2=90$ protons and $238-4=234$ particles: **thorium-234**.
 
 ## Go further
 
-- **Do:** hold a sheet of paper, then a book, between a lamp and your eyes. What gets through depends on the ray and on the stuff, not on the stuff alone.
+- **Do:** hold a sheet of paper, then a book, in front of an ordinary room lamp (never the Sun). Light gets through the paper but not the book. Now lay the book on a phone and ring it: radio gets through both. What gets through depends on the ray as well as on the stuff.
 - **Next to it:** [A force that only turns](../a-force-that-only-turns/index.html), where the bending comes from.

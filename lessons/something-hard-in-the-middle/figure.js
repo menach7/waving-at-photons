@@ -85,7 +85,7 @@
       k.ring(Z[0], Z[1], 52, k.ink, 1.5);
       Lab.parts.nucleus(k, Z[0], Z[1], 79, 118, 4.9);
       k.text("its nucleus, larger still:", Z[0], Z[1] + 68, { c: k.soft, size: 15, align: "center" });
-      k.text("79 protons, 118 neutrons", Z[0], Z[1] + 84, { c: k.soft, size: 15, align: "center" });
+      k.text("79 protons, 118 neutrons", Z[0], Z[1] + 88, { c: k.soft, size: 15, align: "center" });
       k.dot(758, 414, 7, k.gold); k.text("alpha particle", 772, 420, { c: k.soft, size: 16 });
 
       k.foot("turned by " + Math.round(th) + "°", ["closest it comes: " + Math.round(nearest(b, E)) + " fm", k.violet], "the nucleus reaches about 7 fm");
