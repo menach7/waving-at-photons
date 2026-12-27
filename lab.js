@@ -20,6 +20,7 @@
    figure can draw itself in when it first appears, and can flow from the old picture to the new one when a control changes. */
 (function () {
   "use strict";
+  let printing = false;
   let tones = null, toned = null;      // the page's three colours as numbers, read once: this runs for every pixel of a painted picture
   function Lab_tone(d, j, a, b) { if (toned !== colours) { toned = colours; tones = [colours.paper, colours.violet, colours.cyan].map(rgb); } const [P, V, C] = tones, u = Math.min(1, a), v = Math.min(1, b); for (let i = 0; i < 3; i++) d[j + i] = (P[i] * (1 - u) + V[i] * u) * (1 - v) + C[i] * v; d[j + 3] = 255; }
   const W = 900, FONT = '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif', MATH = '"STIX Two Text", "Latin Modern Roman", "Cambria Math", Cambria, Georgia, serif', labs = window.Labs = [];
@@ -260,7 +261,7 @@
     }
     function draw() {
       // on a phone a figure with `split` is painted twice, what is left of that line above and the rest below, each filling the width
-      const room = view.clientWidth - 28, two = !!o.split && phone.matches && room > 0 && room < 560; view.classList.toggle("two-up", two); if (!two) cv.style.aspectRatio = `${W} / ${tall}`;      // before the canvas is measured
+      const room = view.clientWidth - 28, two = !!o.split && !printing && phone.matches && room > 0 && room < 560; view.classList.toggle("two-up", two); if (!two) cv.style.aspectRatio = `${W} / ${tall}`;      // before the canvas is measured
       view.tabIndex = o.turn || view.scrollWidth > view.clientWidth + 1 ? 0 : -1;    // a stop for the Tab key only when it can slide sideways
       const parts = two ? [[0, o.split], [o.split, W]] : [[0, W]], px = two ? room / Math.max(o.split, W - o.split) : (Math.max(cv.clientWidth, cv.clientHeight * W / tall) || 700) / W;
       const dpr = Math.min(3, (devicePixelRatio || 1)), ups = two ? parts.map(([a, b]) => dpr * room / (b - a)) : [dpr * px], w = Math.round(two ? dpr * room : W * ups[0]), k = kit(H, px);
@@ -348,7 +349,7 @@
   };
 
   const recolour = (c) => { colours = c; labs.forEach((l) => l.repaint()); };
-  addEventListener("beforeprint", () => { labs.forEach((l) => l.show()); recolour(PRINT); });
+  addEventListener("beforeprint", () => { printing = true; labs.forEach((l) => l.show()); recolour(PRINT); });      // paper gets one picture, from a phone too
   new MutationObserver(() => recolour(page())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  addEventListener("afterprint", () => recolour(page()));
+  addEventListener("afterprint", () => { printing = false; recolour(page()); });
 })();
