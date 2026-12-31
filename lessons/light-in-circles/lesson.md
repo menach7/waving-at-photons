@@ -19,7 +19,7 @@ Under the dome of St Paul's Cathedral in London you can whisper to the wall and 
 ::: fig
 <div id="fig1"></div>
 
-[A wave runs round the edge of a round piece of glass. Each lap is drawn over the one before. On the right: the strength of all laps added up. Left, to scale: a ball about 0.1 mm wide and a thick hair. A real ball of this size holds some 300 waves in one lap, not 6 to 12.]{.soft}
+[A wave runs round the edge of a round piece of glass. Each lap is drawn over the one before. On the right: the strength of all laps added up, as a share of the peak this ring can reach. A ring that loses less has a higher peak. Left, to scale: a ball about 0.1 mm wide and a thick hair. A real ball of this size holds some 300 waves in one lap, not 6 to 12.]{.soft}
 :::
 
 ::: txt
@@ -47,7 +47,7 @@ It falls further below the peak. More laps means more chances to fall out of ste
 
 **The wall holds the light.** At every point the light hits the edge at a very flat angle, so all of it turns back, as in [Light that cannot get out](../light-that-cannot-get-out/index.html). Many small bounces make a circle.
 
-**Only some colours fit.** The way round must be a whole number of wavelengths. The electron in its box obeys the same rule, which is where [its steps](../why-a-small-box-has-steps/index.html) come from. Here the walls have been replaced by a loop. Light of a colour that fits builds up lap after lap. This is *resonance*. [Light between two mirrors](../light-between-two-mirrors/index.html) does the same with a straight path, there and back.
+**Only some colours fit.** The way round must be a whole number of wavelengths. The electron in its box obeys the same rule, counted there and back between the walls, which is where [its steps](../why-a-small-box-has-steps/index.html) come from. Here the walls have been replaced by a loop. Light of a colour that fits builds up lap after lap. This is *resonance*. [Light between two mirrors](../light-between-two-mirrors/index.html) does the same with a straight path, there and back.
 
 **Whispering gallery.** Lord Rayleigh explained the effect in the cathedral more than a hundred years ago. The name is still used for light.
 
@@ -59,7 +59,7 @@ It falls further below the peak. More laps means more chances to fall out of ste
 :::
 
 ::: txt
-The colours that fit form a comb. The less light is lost in each lap, the sharper its teeth. A bright ring can even make a comb of new colours itself: [A ruler made of light](../a-ruler-made-of-light/index.html).
+The colours that fit form a comb. The less light is lost in each lap, the sharper its teeth. They grow higher too, but the figure draws every peak equally high. A bright ring can even make a comb of new colours itself: [A ruler made of light](../a-ruler-made-of-light/index.html).
 
 In a very good glass sphere the light goes round for almost a hundred billionths of a second. That sounds short, but in this time it travels 17 metres inside something you can hardly see.
 

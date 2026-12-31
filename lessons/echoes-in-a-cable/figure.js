@@ -12,7 +12,7 @@
     find: [["Find an end that sends nothing back, and wait long enough to be sure.", (s) => !hidden(s) && +s.e === 2 && s.t >= 2 * s.d / V + 0.1],
       ["Hide a fault, read its echo, set the distance and check.", (s) => hidden(s) && s.checked && Math.abs(s.d - s.secret) <= 1.5]],
     controls: [{ name: "e", label: "The end", options: ends.map((x) => x.name), value: 0 },
-      { name: "d", label: "Distance", min: 10, max: 120, step: 1, value: 60, show: (v) => v + " m" },
+      { name: "d", label: "Distance", min: 15, max: 120, step: 1, value: 60, show: (v) => v + " m" },
       { name: "t", label: "Time", min: 0, max: 1.5, step: 0.01, value: 0.25, show: (v) => v.toFixed(2) + " µs" },
       { label: "Hide a fault", press: (s) => { s.e = -1;                                       // no end stays chosen: the fault is unknown
         let x = s.d; while (Math.abs(x - s.d) < 10) x = 15 + Math.floor(Math.random() * 101); s.secret = x; s.kind = Math.random() < 0.5 ? 1 : -1; s.checked = false; s.t = 1.5; } },

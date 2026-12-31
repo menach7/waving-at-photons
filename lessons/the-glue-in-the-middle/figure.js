@@ -12,10 +12,11 @@
   const name = (Z, N) => NAMES[Z - 1] + "-" + (Z + N);
   const num = (v, d = 1) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(d).replace("-", "−");
   const many = (n, one) => n + " " + one + (n === 1 ? "" : "s");
+  const fails = (Z, N) => Z === 1 && N === 1;      // hydrogen-2: the formula gives less than nothing, but it holds, with 2.22 MeV in all (NIST's masses)
 
   /* ---- fig1: build a nucleus ---- */
   Lab("fig1", { split: 409, h: 430, foot: true, label: "On the left a nucleus built of the chosen protons and neutrons. On the right bars for the energy of the glue, and for what the push of the protons and an uneven mix take away, for each part",
-    say: (s) => { const q = shares(+s.Z, +s.N); return name(+s.Z, +s.N) + ": " + many(+s.Z, "proton") + " and " + many(+s.N, "neutron") + ". For each part the glue gives " + num(q.glue) + " MeV, the push takes " + num(q.push) + ", the uneven mix takes " + num(q.mix) + ". " + (q.all > 0 ? "It holds with " + num(q.all) + " MeV for each part" + (q.pair >= 0.1 ? ", with " + num(q.pair) + " of that for pairs." : ".") : +s.Z + +s.N < 2 ? "One part alone has nothing to hold on to." : "It comes apart."); },
+    say: (s) => { const q = shares(+s.Z, +s.N); return name(+s.Z, +s.N) + ": " + many(+s.Z, "proton") + " and " + many(+s.N, "neutron") + ". For each part the glue gives " + num(q.glue) + " MeV, the push takes " + num(q.push) + ", the uneven mix takes " + num(q.mix) + ". " + (q.all > 0 ? "It holds with " + num(q.all) + " MeV for each part" + (q.pair >= 0.1 ? ", with " + num(q.pair) + " of that for pairs." : ".") : +s.Z + +s.N < 2 ? "One part alone has nothing to hold on to." : fails(+s.Z, +s.N) ? "By the formula it comes apart, but the formula fails here: real hydrogen-2 holds, with 1.1 MeV for each part." : "It comes apart."); },
     find: [["Build one that holds with more than 8.8 MeV for each part.", (s) => shares(+s.Z, +s.N).all > 8.8],
       ["Take only protons, ten or more. What happens?", (s) => +s.N === 0 && +s.Z >= 10]],
     controls: [{ name: "Z", label: "Protons", min: 1, max: 100, step: 1, value: 6 }, { name: "N", label: "Neutrons", min: 0, max: 150, step: 1, value: 6 }],
@@ -41,10 +42,10 @@
       row(86, "glue between neighbours: " + num(glue), glue, k.violet, 0);
       row(160, "push of the protons takes: " + num(q.push), Math.min(q.push, 24), k.red, 0);
       row(234, "an uneven mix takes: " + num(q.mix), Math.min(q.mix, 24), k.gold, 0);
-      row(326, A < 2 ? "one part alone: nothing to hold on to" : q.all > 0 ? "what is left holds it: " + num(q.all) + (q.pair >= 0.1 ? " (with " + num(q.pair) + " for pairs)" : q.pair <= -0.1 ? " (less " + num(-q.pair) + " for odd ones)" : "") : "nothing left: it comes apart", Math.max(0, Math.min(q.all, 24)), k.ink, 0);
+      row(326, A < 2 ? "one part alone: nothing to hold on to" : q.all > 0 ? "what is left holds it: " + num(q.all) + (q.pair >= 0.1 ? " (with " + num(q.pair) + " for pairs)" : q.pair <= -0.1 ? " (less " + num(-q.pair) + " for odd ones)" : "") : fails(Z, N) ? "nothing left, but the formula fails here" : "nothing left: it comes apart", Math.max(0, Math.min(q.all, 24)), k.ink, 0);
       k.line([[x0, 286], [right, 286]], k.soft, 1.5, [4, 4]);
       k.line([[x0, 56], [x0, 366]], k.soft, 2);
-      k.foot(A < 2 ? "one part alone" : q.all > 0 ? "holds with " + num(q.all) + " MeV for each part" : "it comes apart", name(Z, N), A > 1 && q.all > 0 ? "in all " + (q.all * A < 100 ? num(q.all * A) : Math.round(q.all * A)) + " MeV" : "");
+      k.foot(A < 2 ? "one part alone" : q.all > 0 ? "holds with " + num(q.all) + " MeV for each part" : fails(Z, N) ? "measured: 1.1 MeV for each part" : "it comes apart", name(Z, N), A > 1 && q.all > 0 ? "in all " + (q.all * A < 100 ? num(q.all * A) : Math.round(q.all * A)) + " MeV" : "");
     } });
 
   /* ---- fig2: the curve ---- */
@@ -54,9 +55,9 @@
   };
   /* measured, in MeV for each part, worked out from NIST's atomic masses (check.py does it again) */
   /* [parts, value, name, where the name stands: parts and MeV]. The three light ones stand under the curve, with a line to their dot. */
-  const DOTS = [[4, 7.07, "helium-4", 24, 6.55], [12, 7.68, "carbon-12", 27, 7.15], [16, 7.98, "oxygen-16", 30, 7.75], [56, 8.79, "iron-56", 56, 9.2], [120, 8.50, "tin-120", 120, 8.9], [208, 7.87, "lead-208", 208, 8.27], [238, 7.57, "uranium-238", 232, 6.8]];
+  const DOTS = [[4, 7.07, "helium-4", 24, 6.55], [12, 7.68, "carbon-12", 27, 7.15], [16, 7.98, "oxygen-16", 30, 7.75], [56, 8.79, "iron-56", 56, 9.2], [120, 8.50, "tin-120", 120, 8.9], [208, 7.87, "lead-208", 208, 8.27], [238, 7.57, "uranium-238", 227, 6.8]];
   Lab("fig2", { h: 420, foot: true, label: "A graph of the energy for each part against the number of parts, with measured points for seven nuclei. It rises steeply, peaks near sixty and falls slowly",
-    say: (s) => "For a nucleus of " + s.A + " parts the formula gives " + num(best(+s.A)) + " MeV for each part.",
+    say: (s) => "For a nucleus of " + s.A + " parts the formula, without its part for pairs, gives " + num(best(+s.A)) + " MeV for each part." + (+s.A < 10 ? " It is poor for nuclei as light as this." : ""),
     find: [["Find the top of the curve.", (s) => Math.abs(+s.A - 61) <= 6]],
     controls: [{ name: "A", label: "Number of parts", min: 4, max: 250, step: 1, value: 16 }],
     draw(k, s) {
@@ -72,6 +73,6 @@
       k.arrow(P.X(236), P.Y(5.6), P.X(130), P.Y(5.6), k.red, 4); k.text("splitting heavy ones climbs", P.X(236), P.Y(5.6) + 28, { c: k.red, size: 17, align: "right" });
       k.line([[P.X(A), 60], [P.X(A), 360]], k.gold, 1.5, [5, 5]);
       k.ring(P.X(A), P.Y(best(A)), 10, k.gold, 3.5);
-      k.foot(num(best(A)) + " MeV for each part", A + " parts", "line: formula · dots: measured");
+      k.foot(num(best(A)) + " MeV for each part", A + " parts", "line: formula without pairs · dots: measured");
     } });
 })();

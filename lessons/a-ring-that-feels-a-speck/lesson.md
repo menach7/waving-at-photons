@@ -54,7 +54,7 @@ Grow the speck, and switch between the two waves.
 ::: fig
 <div id="fig2"></div>
 
-[The splitting against the width of the line. We call a speck seen when the splitting is more than the width.]{.soft}
+[The splitting against the width of the line. We call a speck seen when the splitting is more than the width. The gold bar is the width with no speck; a large speck also makes the moving dip wider and shallower.]{.soft}
 :::
 
 ::: txt
@@ -91,7 +91,7 @@ The waves themselves turn as $e^{-i\omega t}$. Add them: $a+b$ gets an extra tur
 ### 3. How large the splitting is
 
 $$\frac{2g}{2\pi}=\frac{\alpha f^2 f_0}{n_g^2V}.$$
-$V=2608$ µm³ is the space the light fills, $n_g=1.45$ is the glass, and $f^2=0.112$ is the brightness at the surface compared with the peak. At 1550 nm that gives 2.03 MHz for $r=50$ nm.
+$f_0=193.4$ THz is the frequency of the light, $V=2608$ µm³ is the space the light fills, and $n_g=1.45$ is the glass. The plain $f$ is not a frequency: $f^2=0.112$ is the brightness at the surface compared with the peak. That gives 2.03 MHz for $r=50$ nm.
 :::
 
 ::: txt
@@ -109,7 +109,9 @@ where $\omega=2\pi f_0$. It is 0.0074 MHz at 50 nm, 0.47 MHz at 100 nm and 5.4 M
 
 ### What this picture leaves out
 
-Every ring has small bumps of its own, which can split the line before any speck lands. Where on the belt the speck lands also counts: away from the middle it pulls less. Some light is sent back along the fibre. The volume here is an estimate: an exact sphere gives a splitting about 7% larger.
+Every ring has small bumps of its own, which can split the line before any speck lands. Where on the belt the speck lands also counts: away from the middle it pulls less. Some light is sent back along the fibre: the curves allow for it, so two well separated dips reach down to a quarter at best, not to zero, but the set-up does not draw it. The volume here is an estimate: an exact sphere gives a splitting about 7% larger.
+
+The light outside the glass fades to about a third within 130 nm, but here the whole speck feels the full strength at the surface. So a real speck on the glass splits the line less: by our estimate about 70% as much at 50 nm in radius, and half as much at 100 nm.
 
 ## Say it back
 
@@ -117,7 +119,7 @@ Why does one dip stay still while the other moves?
 
 <details><summary>One possible answer</summary>
 
-The speck changes only what it can touch. One standing wave has a crest on it and is slowed, so its frequency drops. The other has a node there, no field at all, so nothing about it changes.
+The speck changes only what it can touch. One standing wave has a crest on it and is slowed, so its frequency drops. The other has a node there, no field at all, so its frequency and width stay as they were.
 
 </details>
 

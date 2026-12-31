@@ -4,7 +4,7 @@
   const pc = (v) => (100 * v < 0.05 ? "0" : (100 * v).toFixed(v > 0.9995 ? 0 : 1)) + "%";
   Lab("fig1", { h: 468, animate: true, turn: true, label: "Light passing through two or three filters",
     say: (s) => (s.k ? "Three filters at 0, " + s.m + " and " + s.l + " degrees. " : "Two filters at 0 and " + s.l + " degrees. ") + pc(out(s)) + " of the light comes through.",
-    find: [["Turn the last filter so that three filters let the most light through.", (s) => s.k && out(s) > 0.45], ["With the first and last crossed, get as much light through as you can.", (s) => s.k && s.l === 90 && s.m === 45]],
+    find: [["Turn the middle and last filters so that three filters let the most light through.", (s) => s.k && out(s) > 0.45], ["With the first and last crossed, get as much light through as you can.", (s) => s.k && s.l === 90 && s.m % 90 === 45]],
     controls: [{ name: "k", options: ["Two filters", "Three filters"], value: 0 }, { name: "m", label: "Middle filter", min: 0, max: 180, step: 5, value: 20, show: (v) => v + "°", when: (s) => s.k }, { name: "l", label: "Last filter", min: 0, max: 180, step: 5, value: 90, show: (v) => v + "°" }],
     draw(k, s, t) {
       const cam = k.camera(450, 200, 118, 0.5 * (s.yaw - 0.6) - 0.42, 0.16 + 0.6 * (s.pitch - 0.35), 13), R = 0.95, put = (x, a, r) => cam(x, -r * Math.sin(a), r * Math.cos(a));
@@ -29,6 +29,6 @@
     draw(k, s) {
       const p = k.plot({ x: 60, y: 50, w: 480, h: 290, xr: [0, 50], yr: [0, 1.02], xl: "number of filters", yl: "share of the light that comes through", xt: [0, 10, 20, 30, 40, 50], yt: [0, 0.5, 1] }); for (let n = 1; n <= 50; n++) k.dot(p.X(n), p.Y(pass(n)), n === s.N ? 9 : 3.5, n === s.N ? k.red : k.violet);
       const cx = 725, cy = 215, R = 125; for (let i = 0; i <= s.N; i++) { const a = i * 90 / s.N * D, L = R * Math.cos(Math.PI / 2 / s.N) ** i; k.arrow(cx, cy, cx + L * Math.sin(a), cy - L * Math.cos(a), i === 0 ? k.soft : i === s.N ? k.red : k.violet, i === 0 || i === s.N ? 5 : 2); }
-      k.text("in", cx, cy - R - 14, { align: "center", c: k.soft }); k.text("out", cx + 14 + R * Math.sqrt(pass(s.N)), cy + 6, { c: k.red }); k.box(0, 414, 900, 48, k.wash); k.text(pc(pass(s.N)) + " comes through", 24, 445, { bold: true });
+      k.text("in", cx, cy - R - 14, { align: "center", c: k.soft }); k.text(s.N === 1 ? "nothing out" : "out", cx + 14 + R * Math.sqrt(pass(s.N)), cy + 6, { c: k.red }); k.box(0, 414, 900, 48, k.wash); k.text(pc(pass(s.N)) + " comes through", 24, 445, { bold: true });
     } });
 })();

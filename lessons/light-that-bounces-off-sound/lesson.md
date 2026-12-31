@@ -20,7 +20,7 @@ A lorry rumbles past and your tea is covered in tiny ripples. Glass is never qui
 ::: fig
 <div id="fig1"></div>
 
-[Left: a dam wall with a fibre in it, and a screen with the pitch of the echo. Right: the glass in the fibre, with one of its sounds as stripes of denser and thinner glass, drawn far stronger than real. 1 µm is a thousandth of a millimetre.]{.soft}
+[Left: a dam wall with a fibre in it, and a screen showing how far the echo's pitch has moved. The screen hears all the fibre's sounds, so it always shows the one that fits the light. Right: the glass in the fibre, with just one of its sounds, which you choose, as stripes of denser and thinner glass, drawn far stronger than real. 1 µm is a thousandth of a millimetre.]{.soft}
 :::
 
 ::: txt
@@ -32,7 +32,7 @@ Nobody made a sound in the fibre. But warm glass hums with faint sound of every 
 
 <details><summary>Check your guess</summary>
 
-For stripes half a wave of light apart, as long as the wave is inside the glass. Then each echo is one whole wave behind the one before, and all are in step.
+For stripes half a wave of light apart, counting the wave as it is inside the glass. Then each echo is one whole wave behind the one before, and all are in step.
 
 </details>
 
@@ -58,7 +58,7 @@ Lower, like a [siren](../light-switched-by-sound/index.html) going away. From a 
 ::: fig
 <div id="fig2"></div>
 
-[The pitch of the echo from one place on the fibre. Dashed: cool and slack. Solid: now. The line is about 30 MHz wide; 1000 MHz make 1 GHz.]{.soft}
+[How much further the echo's pitch from one place on the fibre has moved. Dashed: cool and slack. Solid: now. The line is about 30 MHz wide; 1000 MHz make 1 GHz.]{.soft}
 :::
 
 ::: txt
@@ -82,14 +82,14 @@ Send short flashes, and the time an echo takes says where it comes from, as in [
 ::: txt
 ### 1. Which sound
 
-The echoes are in step when the stripes are half a wave of light apart. In glass the light goes $n$ times slower, so its wave is $n$ times shorter: 1550 nm in air is 1056 nm in glass of index $n=1.468$. So
-$$\Lambda=\frac{\lambda}{2n}=528\ \text{nm}.$$
+The echoes are in step when the stripes are half a wave of light apart. In glass the light goes $n$ times slower, so its wave is $n$ times shorter: 1550 nm in air is 1071 nm in glass of index $n=1.447$. So
+$$\Lambda=\frac{\lambda}{2n}=536\ \text{nm}.$$
 
 ### 2. Its pitch
 
-Fibres send back a pitch of about 11 GHz, here 10.85. Pitch, speed and spacing are tied by
+Fibres send back light whose pitch has moved by about 11 GHz, here 10.85. Pitch, speed and spacing are tied by
 $$f=\frac{v}{\Lambda}=\frac{2nv}{\lambda}.$$
-So the sound in the middle of the fibre runs at $v=5730$ m/s, a little slower than in pure glass, where it is 5960. In wavelength the light moves by $\lambda^2f/c=0.087$ nm.
+So the sound in the middle of the fibre runs at $v=5811$ m/s, a little slower than in pure glass, where it is 5960. In wavelength the light moves by $\lambda^2f/c=0.087$ nm.
 :::
 
 ::: txt
@@ -106,7 +106,7 @@ $$\Delta f\approx0.05\ \text{MHz}\times\varepsilon+1\ \text{MHz}\times\Delta T.$
 
 ### What this picture leaves out
 
-Both pitches come back at once, about equally strong, since warm glass hums in all directions. Sounds with other stripes send light sideways, out of the fibre. The echo is very weak, and its change of colour is far too small to see. The numbers differ a little from one kind of fibre to another. [A fibre that listens](../a-fibre-that-listens/index.html) follows quick shakes; this follows slow stretch and warmth. Send in much more light and it [makes its own sound](../light-that-makes-its-own-sound/index.html).
+Both pitches come back at once, about equally strong, since warm glass hums in all directions. Sounds with wider stripes can send light sideways, out of the fibre. The echo is very weak, and its change of colour is far too small to see. The numbers differ a little from one kind of fibre to another. [A fibre that listens](../a-fibre-that-listens/index.html) follows quick shakes; this follows slow stretch and warmth. Send in much more light and it [makes its own sound](../light-that-makes-its-own-sound/index.html).
 
 ## Say it back
 

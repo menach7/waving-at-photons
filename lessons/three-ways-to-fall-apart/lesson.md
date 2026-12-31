@@ -101,7 +101,7 @@ The force on a moving charge is $\mathbf F=q\,\mathbf v\times\mathbf B$. Here th
 
 ### 4. Behind a shield
 
-If half gets through a thickness $x_{1/2}$, then through a thickness $x$ gets
+Say $I_0$ rays come in each second and $I$ of them get through untouched. If half get through a thickness $x_{1/2}$, then for a thickness $x$
 $$I=I_0\,2^{-x/x_{1/2}}.$$
 For gamma rays of 0.662 MeV, $x_{1/2}$ is about 5.5 mm in lead and 8.1 cm in water.
 :::

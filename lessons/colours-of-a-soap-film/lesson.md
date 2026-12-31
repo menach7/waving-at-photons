@@ -51,6 +51,8 @@ In a thick film many colours are strong at the same time, spread all over the ra
 
 ::: fig
 <div id="fig2"></div>
+
+[A height of 1 is the most this film can reflect at that angle, not all of the light. Seen straight on, the most is about 8%.]{.soft}
 :::
 
 **One of them is flipped.** Light going from air into water is reflected upside down. Light going from water into air is not. So a film of almost no thickness gives two waves that cancel: black.
@@ -69,7 +71,7 @@ In a thick film many colours are strong at the same time, spread all over the ra
 ::: txt
 The same trick, used the other way: put a thin layer on a lens so that its two reflections cancel.
 
-The layer should be a quarter of a wave thick, and its index should lie *between* air and glass. Then both reflections are flipped, and the extra path of half a wave makes them cancel.
+The layer should be a quarter of a wave thick. That is the wave inside the layer, which is shorter than in air by the layer's index. And this index should lie *between* air and glass. Then both reflections are flipped, and the extra path of half a wave makes them cancel.
 
 A coated lens still looks faintly purple. The layer is right for green, so a little red and blue come back.
 
@@ -83,7 +85,7 @@ A coated lens still looks faintly purple. The layer is right for green, so a lit
 ::: txt
 ### 1. The extra path
 
-A film has thickness $d$ and index $n$. Inside it the light travels at an angle $\theta$ to the upright line. The second wave is late by
+A film has thickness $d$ and index $n$. Inside it the light travels at an angle $\theta$ to the line at a right angle to the film. Light bends as it enters, so $\theta$ is smaller than the angle $a$ at which you look: $\sin\theta=\sin a/n$. The second wave is late by
 $$2nd\cos\theta .$$
 (It is $\cos$, not $1/\cos$: the longer way inside is more than made up by the head start of the first wave outside.)
 
@@ -95,9 +97,9 @@ and **missing** when $2nd\cos\theta=m\lambda$. For $d\to0$ all colours are missi
 
 ### 3. How strong
 
-At each surface the share of the *wave* that turns back is $r=(n-1)/(n+1)=0.142$ for water. Adding two waves of nearly this size,
+Seen straight on, at each surface the share of the *wave* that turns back is $r=(n-1)/(n+1)=0.142$ for water. Adding two waves of nearly this size,
 $$R\approx4r^2\sin^2\!\left(\frac{2\pi nd\cos\theta}{\lambda}\right).$$
-At best that is 8% of the light.
+At best that is 8% of the light. At a steep slant $r$ is larger, and it is much more.
 
 ### 4. Tilting the film
 
@@ -117,7 +119,7 @@ It is zero for $n=\sqrt{n_g}=1.23$. No solid that lasts has such a low index. Ma
 
 ### 6. The layer that glows black
 
-A film thinner than about 30 nm reflects almost nothing. The thinnest black films are only 5 nm thick: two layers of soap with hardly any water between them.
+A film thinner than about 10 nm reflects almost nothing. The thinnest black films are only 5 nm thick: two layers of soap with hardly any water between them.
 :::
 :::::
 

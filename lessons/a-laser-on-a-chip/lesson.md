@@ -19,7 +19,7 @@ The light of a red laser pointer comes from a crystal no larger than a grain of 
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. Top right: the junction from one end of the chip to the other, not to scale; under it a few of its atoms, enlarged far more, with their own scale. As much light leaves at the left end, not drawn; the graph counts both ends. Below: light given out against the current, and its colours. The 870 nm light cannot be seen; it is drawn red. Each crystal has its own curve; the violet one is from a seller's data.]{.soft}
+[Top left: the set-up, not to scale. Top right: the junction from one end of the chip to the other, not to scale; under it a few of its atoms, enlarged far more, with their own scale. In the gallium arsenide chip as much light leaves at the left end, not drawn, and its curve counts both ends. Below: light given out against the current, and its colours. The 870 nm light cannot be seen; it is drawn red. Each crystal has its own curve; the violet one is from a seller's data.]{.soft}
 :::
 
 ::: txt
@@ -59,7 +59,7 @@ Chip lasers send messages through glass threads and read CDs, DVDs and Blu-ray d
 :::
 
 ::: txt
-**Guess first.** With very few electrons brought in, what happens to light whose photons have more energy than the gap?
+**Guess first.** With very few electrons and holes brought in, what happens to light whose photons have more energy than the gap?
 
 <details><summary>Check your guess</summary>
 
@@ -67,7 +67,7 @@ It is swallowed: it lifts electrons across the gap.
 
 </details>
 
-Add electrons. A window opens just above the gap where light grows instead.
+Add pairs: an electron and a hole each. A window opens just above the gap where light grows instead.
 :::
 :::::
 

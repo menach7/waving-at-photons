@@ -38,7 +38,7 @@
       s.v = v; s.max = max; paint(s); s.pts = scatter(s.n, s.l, s.m, 16000);
     },
     draw(k, s, t) {
-      if (s.wave) k.g.drawImage(buf, 0, 0, 560, 560);
+      if (s.wave) { k.g.drawImage(buf, 0, 0, 560, 560); if (s.wave > 1) k.text("the slice shows one moment", 8, 550, { c: k.soft, size: 17 }); }
       else { const cam = k.camera(260, 260, 255, s.yaw, s.pitch); k.g.drawImage(sky(s.pts, cam, t), 0, 0, 560, 560); const e = 560 / 520, [a, b] = cam(0, 0, 0.93), [c, d] = cam(0, 0, -0.93); k.g.globalAlpha = 0.5; k.arrow(c * e, d * e, a * e, b * e, k.soft, 1.5); k.g.globalAlpha = 1; equator(k, cam, e); k.text("drag, or use the arrow keys", 8, 550, { c: k.soft, size: 17 }); }
       { // a size bar on the picture: the largest round length that stays short
         const ppn = (s.wave ? 280 : 274.6) / (s.half * 0.0529), len = [0.1, 0.2, 0.5, 1, 2].filter((v) => v * ppn <= 170).pop(), x1 = 546, x0 = x1 - len * ppn;
@@ -69,7 +69,7 @@
       const M = 900, P = Array.from({ length: M + 1 }, (_, i) => { const r = rmax * i / M; return (r * R(r)) ** 2; }), top = Math.max(...P); let out = 0, all = 0;
       const pt = (i) => [70 + 790 * i / M, 430 - 130 * P[i] / top];
       for (let i = 0; i < M; i++) { const r = rmax * (i + 0.5) / M, far = r < a || r > b; all += P[i]; if (far) out += P[i]; k.area([[pt(i)[0], 430], pt(i), pt(i + 1), [pt(i + 1)[0], 430]], far ? k.red : k.violet, far ? 0.75 : 0.45); }
-      k.line([[70, 430], [860, 430]], k.soft, 1.5);
+      k.line([[70, 430], [860, 430]], k.soft, 1.5); k.text("chance at each distance", 860, 300, { c: k.soft, size: 17, align: "right" });
       k.text("distance from the nucleus: 0 to " + rmax.toFixed(0) + " Bohr radii", 860, 452, { c: k.soft, size: 17, align: "right" });
       k.foot("Outside the crossings: " + (100 * out / all).toFixed(0) + "% of the time");
     } });

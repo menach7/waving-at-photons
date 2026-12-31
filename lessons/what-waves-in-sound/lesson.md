@@ -19,7 +19,7 @@ Slam a door, and a window across the room rattles: the air carried a push. Shake
 ::: fig
 <div id="fig1"></div>
 
-[Left: not to scale. Right: a model of a small piece. The dots are not atoms. The red dot is one of them, and the ring marks where it started. The pictures' speeds are slowed a great deal; only their order is right.]{.soft}
+[Left: not to scale. Right: a model of a small piece. Its clock starts when the shake begins there, not when the wave at the left arrives. The dots are not atoms. The red dot is one of them, and the ring marks where it started. The pictures' speeds are slowed a great deal; only their order is right.]{.soft}
 :::
 
 ::: txt
@@ -51,7 +51,7 @@ Nothing. Only the water beside the shaker moves. The next layer slides past it a
 
 **Along.** Shake a bit to and fro along the way the wave goes. It squeezes its neighbour and then pulls away from it. Rock, water and air all push back when squeezed. So all three carry this *along wave*, also called a longitudinal wave.
 
-**Across.** Now shake it sideways. One layer has to slide past the next. A solid keeps its shape, so it pushes back, and the shake is passed on. Water and air keep no shape. They flow, and the shake dies at once. Only a solid carries an *across wave*, or transverse wave.
+**Across.** Now shake it sideways. One layer has to slide past the next. A solid keeps its shape, so it pushes back, and the shake is passed on. Water and air keep no shape. They flow, and the shake dies at once. Only a solid carries an *across wave*, or transverse wave, through its inside.
 
 So sound in solids and air is not the same. A solid has two sounds. Air and water have one.
 
@@ -63,7 +63,7 @@ So sound in solids and air is not the same. A solid has two sounds. Air and wate
 ::: fig
 <div id="fig2"></div>
 
-[A recorder's line: flat, then the small along wave, then the large across wave. The speeds are taken as steady, 6 and 3.5 km/s. The sizes of the wiggles are a sketch.]{.soft}
+[A recorder's line: flat, then the small along wave, then the large across wave. The speeds are taken as steady, 6 and 3.5 km/s, and the depth of the quake is left out of the distance. The sizes of the wiggles are a sketch.]{.soft}
 :::
 
 ::: txt
@@ -89,7 +89,7 @@ Now find where the wait is 25 seconds.
 ::: txt
 ### 1. One thin slice
 
-Call $u$ how far the slice at place $x$ has moved. Neighbouring slices that have moved by different amounts push on it, with a stiffness $M$. Its mass times its acceleration is the difference between the pushes on its two sides:
+Call $u$ how far the slice at place $x$ has moved. Neighbouring slices that have moved by different amounts push on it, with a stiffness $M$. The *density* $\rho$ is the mass of each cubic metre. For each cubic metre of the slice, mass times acceleration is the difference between the pushes on its two sides:
 $$\rho\frac{\partial^2u}{\partial t^2}=M\frac{\partial^2u}{\partial x^2}.$$
 A shape $u=f(x-vt)$, moving along unchanged, solves this when $v=\sqrt{M/\rho}$.
 
@@ -119,7 +119,7 @@ $$d=8.4\ \text{km/s}\times\Delta t.$$
 
 ### What this picture leaves out
 
-The dots are not atoms, and the pictures are slowed. Real rock comes in layers, and its waves speed up and bend as they go deeper. A third kind of wave runs along the surface and often does the most damage far away. A thin rod or plate, with free sides, has other speeds again.
+The dots are not atoms, and the pictures are slowed. Real rock comes in layers, and its waves speed up and bend as they go deeper. A third kind of wave runs along the surface and often does the most damage far away. Ripples on water run only along its top too, and are not the across wave of this lesson. A thin rod or plate, with free sides, has other speeds again.
 
 ## Say it back
 

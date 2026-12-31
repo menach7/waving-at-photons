@@ -1,7 +1,7 @@
 (function () {
   "use strict";
-  /* A glass fibre, n = 1.468, light of 1550 nm; sound in its core at 5730 m/s when cool and slack */
-  const N = 1.468, LAM = 1.55, V0 = 5730, SENDS = 20;                 // micrometres; SENDS: stripes counted
+  /* A glass fibre, n = 1.447, light of 1550 nm; sound in its core at 5811 m/s when cool and slack */
+  const N = 1.447, LAM = 1.55, V0 = 5811, SENDS = 20;                 // micrometres; SENDS: stripes counted
   const F0 = 2 * N * V0 / (LAM * 1e-6) / 1e9;                          // GHz
   const moved = (o, w) => 0.05 * o + 1.0 * w;                          // MHz: per millionth of stretch, per degree
   /* the share of light that comes back from stripes apart by L micrometres, 1 when all the echoes are in step */
@@ -9,7 +9,7 @@
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")";
   const line = (f, f0) => 1 / (1 + ((f - f0) / 0.015) ** 2);          // a line 30 MHz wide, GHz
 
-  Lab("fig1", { h: 514, foot: true, animate: true, warm: 1, label: "A fibre in a dam wall with a screen showing the pitch of its echo, and the glass inside with one faint sound wave",
+  Lab("fig1", { h: 514, foot: true, animate: true, warm: 1, label: "A fibre in a dam wall with a screen showing how far the pitch of its echo moved, and the glass inside with one faint sound wave",
     say: (s) => "Stripes of sound " + (+s.L).toFixed(3) + " micrometres apart, running " + (s.d ? "towards" : "away from") + " the light. " + Math.round(100 * share(+s.L)) + " percent of the best echo comes back.",
     find: [["Find the sound that sends the light back.", (s) => share(+s.L) > 0.99], ["Make the echo come back with a higher pitch than the light sent in.", (s) => share(+s.L) > 0.99 && s.d === 1]],
     controls: [{ name: "L", label: "Stripes apart", min: 0.3, max: 0.8, step: 0.004, value: 0.4, show: (v) => (+v).toFixed(3) + " µm" },
@@ -17,7 +17,7 @@
       { name: "o", label: "Stretch", min: 0, max: 1000, step: 10, value: 0, show: (v) => v + " millionths" },
       { name: "w", label: "Warmed by", min: 0, max: 40, step: 1, value: 0, show: (v) => v + " °C" }],
     draw(k, s, t) {
-      const L = +s.L, S = share(L), fB = F0 + moved(s.o, s.w) / 1000, v = V0 * fB / F0, found = S > 0.99;                 // only 0.528 µm: there the two pitches on the panel agree
+      const L = +s.L, S = share(L), fB = F0 + moved(s.o, s.w) / 1000, v = V0 * fB / F0, found = S > 0.99;                 // only 0.536 µm: there the two pitches on the panel agree
       /* ---- the set-up: a dam wall seen from the dry side ---- */
       k.box(14, 108, 426, 26, k.cyan, 0.3); k.text("water behind", 66, 126, { c: k.soft, size: 15 });
       k.box(14, 134, 426, 124, k.gold, 0.22); k.line([[14, 134], [440, 134]], k.ink, 2); k.line([[14, 258], [440, 258]], k.ink, 2);
@@ -50,7 +50,7 @@
       k.text("sound runs " + (s.d ? "← towards the light" : "away →"), L0 + 12, 78, { size: 16, c: k.soft });
       const x0 = 640; k.line([[x0, 258], [x0 + Lp, 258]], k.ink, 2); k.line([[x0, 252], [x0, 264]], k.ink, 2); k.line([[x0 + Lp, 252], [x0 + Lp, 264]], k.ink, 2);
       k.text("stripes " + L.toFixed(3) + " µm", R0 - 10, 290, { align: "right", size: 16 });
-      k.text("light in the glass: 1.056 µm", L0 + 10, 290, { size: 16, c: k.soft });
+      k.text("light in the glass: 1.071 µm", L0 + 10, 290, { size: 16, c: k.soft });
       k.line([[L0, 56], [R0, 56], [R0, 296], [L0, 296], [L0, 56]], k.ink, 2);
       /* ---- what comes of it ---- */
       k.text("this sound: pitch " + (found ? fB : v / L / 1000).toFixed(2) + " GHz, speed " + v.toFixed(0) + " m/s", 678, 330, { align: "center", size: 18 });
@@ -64,11 +64,11 @@
   Lab("fig2", { h: 336, foot: true, label: "The line in the echo's pitch from one place on the fibre, moved by stretching and by warming",
     say: (s) => "Stretched " + s.o + " millionths and warmed " + s.w + " degrees: the line has moved by " + moved(s.o, s.w).toFixed(0) + " megahertz.",
     find: [["Move the line by 25 MHz by stretching only.", (s) => s.w === 0 && Math.abs(moved(s.o, s.w) - 25) < 0.3], ["Now move it by 25 MHz by warming only.", (s) => s.o === 0 && Math.abs(moved(s.o, s.w) - 25) < 0.3]],
-    controls: [{ name: "o", label: "Stretch", min: 0, max: 1000, step: 10, value: 200, show: (v) => v + " millionths" },
+    controls: [{ name: "o", label: "Stretch", min: 0, max: 1000, step: 20, value: 200, show: (v) => v + " millionths" },
       { name: "w", label: "Warmed by", min: 0, max: 40, step: 1, value: 5, show: (v) => v + " °C" }],
     draw(k, s) {
       const d = moved(s.o, s.w);
-      const p = k.plot({ x: 70, y: 60, w: 780, h: 210, xr: [-40, 120], yr: [0, 1.2], xt: [-40, -20, 0, 20, 40, 60, 80, 100, 120], yt: [0, 1], xl: "move of the pitch (MHz)", yl: "echo from one place" });
+      const p = k.plot({ x: 70, y: 60, w: 780, h: 210, xr: [-40, 120], yr: [0, 1.2], xt: [-40, -20, 0, 20, 40, 60, 80, 100, 120], yt: [0, 1], xl: "extra move from cool and slack (MHz)", yl: "echo from one place" });
       p.curve((f) => 1 / (1 + (f / 15) ** 2), k.soft, 2, [6, 5], 320);
       p.curve((f) => 1 / (1 + ((f - d) / 15) ** 2), k.red, 3.5, null, 320);
       if (d > 4) k.arrow(p.X(0), p.Y(1.08), p.X(d), p.Y(1.08), k.ink, 3);

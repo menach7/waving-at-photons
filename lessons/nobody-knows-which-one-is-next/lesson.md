@@ -117,7 +117,7 @@ A gram holds an enormous number of atoms, each with the same chance. The chances
 </details>
 
 ::: card
-Atoms of one kind all have the same chance to change, at every moment, and do not age. With very many atoms, half are gone after one half-life, a quarter after two, an eighth after three.
+Atoms of one kind all have the same chance to change, at every moment, and do not age. With very many atoms, half are left after one half-life, a quarter after two, an eighth after three.
 :::
 
 ## Check yourself

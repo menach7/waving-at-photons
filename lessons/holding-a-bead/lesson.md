@@ -64,7 +64,7 @@ It is pushed out. In a bubble light is faster than in the water around it. It be
 ::: fig
 <div id="fig2"></div>
 
-[A bead 1 µm across in water, simulated. On the left its position over the last hundredth of a second. On the right how often it was found at each place.]{.soft}
+[A bead 1 µm across in water, simulated. On the left its position over the last hundredth of a second. On the right how often it was found at each place, with the calculated curve in red.]{.soft}
 :::
 
 ::: txt
@@ -94,11 +94,11 @@ For 1 W this is 6.7 nN, about the weight of a speck of dust.
 
 ### 2. The push on a bead
 
-A ray hits the bead at a distance $b$ from its middle (in units of the radius). It meets the surface at angle $\alpha$ with $\sin\alpha=b$, and goes on inside at $\beta$ with $\sin\beta=b\,n_w/n_b$. On entering it turns by $\alpha-\beta$, on leaving by the same again:
+A ray hits the bead at a distance $b$ from its middle (in units of the radius). With refractive indices $n_w=1.33$ for water and $n_b$ for the bead, it meets the surface at angle $\alpha$ with $\sin\alpha=b$, and goes on inside at $\beta$ with $\sin\beta=b\,n_w/n_b$. On entering it turns by $\alpha-\beta$, on leaving by the same again:
 $$\delta=2(\alpha-\beta).$$
-It enters with momentum $(0,1)$ and leaves with $(-\sin\delta,\cos\delta)$, times $n_wP/c$. The bead receives the difference:
+In water the wavelength is $n_w$ times shorter, so each second the ray brings in momentum $(0,1)$ and carries out $(-\sin\delta,\cos\delta)$, times $n_wP/c$. The bead receives the difference:
 $$F_x=\frac{n_wP}c\sin\delta,\qquad F_z=\frac{n_wP}c(1-\cos\delta).$$
-For a ray on the right side $F_x$ points right. Two equal rays at $\pm b$ cancel. If the right one is brighter, the bead moves right, towards the light. With $n_b<n_w$, $\delta$ changes sign.
+For a ray on the right side $F_x$ points right. Two equal rays at $\pm b$ cancel. If the right one is brighter, the bead moves right, towards the light. With $n_b<n_w$, $\delta$ changes sign; beyond $|b|=n_b/n_w$ (about $0.75$ for air in water), the ray cannot enter and reflects off the outside instead, still pushing the bubble out.
 
 This is for a ray that comes straight up, and $F_z$ then always points up. In a sharp focus the rays come in at a slant. When the bead sits just above the focus, it makes the spreading rays straighter. The light then leaves with more momentum upwards than it came with, so the bead is pushed back down.
 :::
@@ -106,20 +106,19 @@ This is for a ray that comes straight up, and $F_z$ then always points up. In a 
 ::: txt
 ### 3. Is it enough?
 
-If a tenth of the momentum of a 1 mW beam in water is turned into pull,
+If a tenth of the momentum per second of a 1 mW beam in water is turned into pull,
 $$F=0.1\times\frac{1.33\times10^{-3}}{3\times10^8}=0.4\ \text{pN}.$$
 A glass bead of 1 µm weighs, in water, about 0.005 pN. Light wins by nearly a hundred to one.
 
 ### 4. Heat against the spring
 
-Near the middle $F=-kx$. Each direction of motion has on average the energy $\tfrac12k_BT$:
+Near the middle the trap acts like a spring of stiffness $k$, with $F=-kx$. In each direction, the spring holds on average the energy $\tfrac12k_BT$:
 $$\tfrac12k\langle x^2\rangle=\tfrac12k_BT\quad\Rightarrow\quad x_{\text{rms}}=\sqrt{\frac{k_BT}k}.$$
-Here $\langle x^2\rangle$ is the average of $x^2$ over many tries.
-With $k=10$ pN/µm at room temperature, 20 nm.
+Here $\langle x^2\rangle$ is the average of $x^2$ over many tries, so $x_{\text{rms}}$ is the typical distance from the middle—the "spread" in the figure above (the bead still strays farther). With Boltzmann's constant $k_B$ and temperature $T$ in kelvin, $k_BT=4.05\times10^{-21}\ \text{J}$ at $20\,^\circ\text{C}$ ($293\ \text{K}$). For $k=10$ pN/µm, $x_{\text{rms}}=20$ nm.
 
 ### 5. How fast
 
-Water holds back a small bead with $-\gamma v$, $\gamma=6\pi\eta a$. For $a=0.5$ µm, $\gamma=9.4\times10^{-9}$ kg/s. The bead's mass does not matter, and
+Water holds back a small bead of radius $a$ moving at speed $v$ with drag $-\gamma v$, where $\gamma=6\pi\eta a$ and $\eta$ is water's viscosity ($1.0\times10^{-3}$ Pa·s at 20 °C). For $a=0.5$ µm, $\gamma=9.4\times10^{-9}$ kg/s. The bead's mass does not matter, and its speed $\dot x$ obeys
 $$\gamma\dot x=-kx+\text{kicks}.$$
 Left alone it returns as $e^{-kt/\gamma}$, in about $\gamma/k=0.9$ ms. The jitter fades above the frequency
 $$f_c=\frac k{2\pi\gamma}=169\ \text{Hz}.$$
@@ -186,7 +185,7 @@ Tiny, but the motor molecules in a cell pull with forces of this size.
 :::
 
 ::: txt
-**2.** You watch a bead at 20 °C and find a spread of 10 nm. How stiff is the trap?
+**2.** You watch a bead at 20 °C and find a spread ($x_{\text{rms}}$) of 10 nm. How stiff is the trap?
 
 <details><summary>Worked answer</summary>
 

@@ -19,7 +19,7 @@ Blow across the end of a tube and it picks one note. A laser picks its colours i
 ::: fig
 <div id="fig1"></div>
 
-[Top: the set-up, not to scale. Below left: waves that fit between the mirrors, with far fewer loops than real. Right: the gain of the gas, the loss, and short grey marks for the colours that fit. Violet marks a slightly higher frequency, red a slightly lower one; to the eye all are the same red. The gain is drawn as it would be with no laser light; the next figure shows how the light eats into it.]{.soft}
+[Top: the set-up, not to scale. Below left: the waves that fit between the mirrors and also grow, with far fewer loops than real. Right: the gain of the gas, the loss, and short grey marks for the colours that fit. Violet marks a slightly higher frequency, red a slightly lower one; to the eye all are the same red. The gain is drawn as it would be with no laser light; the next figure shows how the light eats into it.]{.soft}
 :::
 
 ::: txt
@@ -41,7 +41,7 @@ Change the length, move one mirror, and pump harder.
 
 ## The physics
 
-**A colour must fit and be fed.** The laser shines in the colours that fit between the mirrors *and* have more gain than loss. A short tube may give one, a long tube several.
+**A colour must fit and be fed.** The laser can shine only in colours that fit between the mirrors *and* start with more gain than loss. A short tube may give one, a long tube several.
 
 **The light eats the gain.** As the light grows, it uses up excited atoms faster than the pump can replace them. The gain falls until it equals the loss, and there the light holds steady.
 
@@ -108,7 +108,7 @@ Only colours that fit between the mirrors can build up, and only where the gain 
 </details>
 
 ::: card
-A laser shines in the colours that fit between its mirrors and have more gain than loss. Its light presses the gain down until the two are equal.
+A laser can shine only in colours that fit between its mirrors and start with more gain than loss. Its light presses the gain down until the two are equal, and that can shut other colours out.
 :::
 
 ## Check yourself

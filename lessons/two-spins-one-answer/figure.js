@@ -3,7 +3,7 @@
   const D = Math.PI / 180, same = (s, th) => (s.k ? th / 180 : Math.sin(th * D / 2) ** 2);
   Lab("fig1", { h: 603, animate: true, warm: 5, label: "Pairs of particles measured by two magnets",
     say: (s) => (s.k ? "Planned pairs" : "Quantum pairs") + ", magnets " + s.th + " degrees apart. " + (s.n ? "Of " + s.n + " pairs, " + Math.round(100 * s.eq / s.n) + " percent gave the same answer." : "No pairs yet.") + " Expected: " + (100 * same(s, s.th)).toFixed(0) + " percent. On each side alone, about half say up.",
-    find: [["Find the angle where both sides always say the same.", (s) => s.th === 180], ["Measure 300 quantum pairs at 45°, where a plan fails.", (s) => !s.k && s.th === 45 && s.n >= 300]],
+    find: [["Find the angle where both sides always say the same.", (s) => s.th === 180], ["Measure 300 quantum pairs at 45°, where the simple plan fails.", (s) => !s.k && s.th === 45 && s.n >= 300]],
     controls: [{ name: "k", options: ["Quantum pairs", "Planned pairs"], value: 0 }, { name: "th", label: "Right magnet turned by", min: 0, max: 180, step: 5, value: 0, show: (v) => v + "°" }],
     init(s) { s.at = []; s.n = s.eq = s.u1 = s.u2 = 0; s.due = 0; }, change(s) { this.init(s); },
     step(s, dt) {
@@ -20,14 +20,14 @@
       k.box(0, 555, 900, 48, k.wash); k.text("same answer: " + (s.n ? (100 * s.eq / s.n).toFixed(0) + "%" : "–"), 24, 586, { bold: true }); k.text("of " + s.n + " pairs", 330, 586); k.line([[640, 440], [680, 440]], k.violet, 3); k.text("quantum theory", 692, 446, { size: 18 }); k.line([[640, 470], [680, 470]], k.soft, 2, [8, 6]); k.text("simple plan", 692, 476, { size: 18 });
     } });
 
-  const S = (f) => Math.abs(-3 * Math.cos(f * D) + Math.cos(3 * f * D));
+  const S = (f) => Math.abs(-3 * Math.cos(f * D) + Math.cos(3 * f * D)), score = (f) => S(f).toFixed(S(f) > 2 && S(f) < 2.005 ? 3 : 2);      // a third digit where two would read 2.00
   Lab("fig2", { h: 462, label: "The Bell sum against the angle between directions",
-    say: (s) => "Directions " + s.f + " degrees apart give S = " + S(s.f).toFixed(2) + ". " + (S(s.f) > 2.005 ? "That is above 2, the limit for any plan." : "A plan could do this too."),
+    say: (s) => "Directions " + s.f + " degrees apart give S = " + score(s.f) + ". " + (S(s.f) > 2 ? "That is above 2, the limit for any plan." : "A plan could do this too."),
     find: [["Get past the limit for plans.", (s) => s.f > 0 && S(s.f) > 2.05], ["Find the largest possible S.", (s) => s.f === 45]],
     controls: [{ name: "f", label: "Angle between neighbours", min: 0, max: 90, step: 1, value: 80, show: (v) => v + "°" }],
     draw(k, s) {
       const p = k.plot({ x: 50, y: 50, w: 500, h: 290, xr: [0, 90], yr: [0, 3], xl: "angle between neighbouring directions (degrees)", yl: "S", xt: [0, 30, 45, 60, 90], yt: [0, 1, 2, 3] });
-      k.box(50, p.Y(3), 500, p.Y(2) - p.Y(3), k.red, 0.12); k.line([[50, p.Y(2)], [550, p.Y(2)]], k.red, 2.5); k.text("no plan gets above this line", 300, p.Y(2) + 24, { size: 18, align: "center" }); p.curve(S); k.dot(p.X(s.f), p.Y(S(s.f)), 9, k.violet); k.box(0, 414, 900, 48, k.wash); k.text("S = " + S(s.f).toFixed(2), 24, 445, { bold: true }); k.text(S(s.f) > 2 ? "more than any plan allows" : "a plan could give this", 230, 445);
+      k.box(50, p.Y(3), 500, p.Y(2) - p.Y(3), k.red, 0.12); k.line([[50, p.Y(2)], [550, p.Y(2)]], k.red, 2.5); k.text("no plan gets above this line", 300, p.Y(2) + 24, { size: 18, align: "center" }); p.curve(S); k.dot(p.X(s.f), p.Y(S(s.f)), 9, k.violet); k.box(0, 414, 900, 48, k.wash); k.text("S = " + score(s.f), 24, 445, { bold: true }); k.text(S(s.f) > 2 ? "more than any plan allows" : "a plan could give this", 230, 445);
       [["first, a", 0, k.violet], ["second, b", 1, k.cyan], ["first, a′", 2, k.violet], ["second, b′", 3, k.cyan]].forEach(([n, i, c]) => { const a = i * s.f * D, x = 725 + 95 * Math.sin(a), y = 215 - 95 * Math.cos(a); k.arrow(725, 215, x, y, c, 4); if (s.f >= 16) k.text(n.split(", ")[1], 725 + 118 * Math.sin(a), 221 - 118 * Math.cos(a), { align: "center", bold: true }); }); if (s.f < 16) k.text("a, b, a′, b′", 725, 103, { align: "center", bold: true });
       k.dot(640, 372, 7, k.violet); k.text("first side", 654, 378, { size: 18 }); k.dot(760, 372, 7, k.cyan); k.text("second side", 774, 378, { size: 18 });
     } });

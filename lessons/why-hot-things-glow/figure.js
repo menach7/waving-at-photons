@@ -4,6 +4,7 @@
   const planck = (l, T) => (l < 20 ? 0 : (1000 / l) ** 5 / Math.expm1(C2 / (l * T))), old = (l, T) => (1000 / l) ** 5 * l * T / C2;
   const look = (T) => Lab.parts.blackbody(T);      // its colour, as the eye sees it
   const seen = (T) => { let q = 0; for (let l = 400.5; l < 700; l++) q += planck(l, T); return q / ((T / C2) ** 4 * 1e15 * Math.PI ** 4 / 15); }, peak = (T) => 2.89777e6 / T;
+  const off = (T) => old(3000, T) / planck(peak(T), T) > 1.28;      // the old theory's curve lies above the whole chart
   const power = (T) => { const P = 5.670374e-8 * T ** 4; const mw = P / 1e6; return P > 9.95e8 ? (P / 1e9).toFixed(1) + " GW" : P > 1e6 ? (mw < 99.5 ? mw.toPrecision(2) : Math.round(mw / 10) * 10) + " MW" : (P / 1e3).toFixed(0) + " kW"; }, part = (v) => (v < 0.001 ? "less than 0.1%" : v < 0.1 ? (100 * v).toFixed(1) + "%" : Math.round(100 * v) + "%");
   /* Figure 1: the hot thing, a slit, a prism and detectors (left), and the light it sends out against wavelength (right).
      Melting points, from PubChem (NCBI): iron 1811 K, https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/element/26/JSON
@@ -11,7 +12,7 @@
      The Sun's effective temperature, 5772 K: NASA's Sun Fact Sheet, https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
      (all three read on 24 December 2026).
      IRON and TUNGSTEN: where they melt, in kelvin. WIRE: up to here the thing is drawn as a lamp wire, above it as a star. */
-  const IRON = 1811, TUNGSTEN = 3695, WIRE = 3600, SUN = 5772;
+  const IRON = 1811, TUNGSTEN = 3695, WIRE = 3650, SUN = 5772;
   const thing = (T) => (T <= IRON ? ["an iron", "nail"] : T <= WIRE ? ["a tungsten", "lamp wire"] : ["a star", ""]);
   const DET = [2000, 1000, 660, 590, 530, 470, 420, 250];          // nm, from the top: the prism bends the shortest waves most
   const EXIT = [254, 219], DY = (i) => 240 + 25 * i;               // where the light leaves the prism; the height of detector i
@@ -48,7 +49,7 @@
   }
 
   Lab("fig1", { split: 424, h: 540, label: "A glowing thing, its light spread out by a prism onto detectors, and how much light there is at each wavelength",
-    say: (s) => { const [n1, n2] = thing(s.T); return n1.replace("a", "A") + (n2 ? " " + n2 : "") + " at " + s.T + " kelvin. The peak is at " + Math.round(peak(s.T)) + " nanometres, " + (peak(s.T) > 700 ? "in the infrared" : peak(s.T) < 400 ? "in the ultraviolet" : "in the visible part") + ". The eye can see " + part(seen(s.T)) + " of the light. One square metre sends out " + power(s.T) + "." + (s.old ? " The old theory fits long waves and grows without end for short ones." : ""); },
+    say: (s) => { const [n1, n2] = thing(s.T); return n1.replace("a", "A") + (n2 ? " " + n2 : "") + " at " + s.T + " kelvin. The peak is at " + Math.round(peak(s.T)) + " nanometres, " + (peak(s.T) > 700 ? "in the infrared" : peak(s.T) < 400 ? "in the ultraviolet" : "in the visible part") + ". The eye can see " + part(seen(s.T)) + " of the light. One square metre sends out " + power(s.T) + "." + (s.old ? " The old theory fits long waves and grows without end for short ones." + (off(s.T) ? " Here its curve lies above the chart." : "") : ""); },
     find: [["Put the peak in the middle of what the eye sees.", (s) => Math.abs(peak(s.T) - 550) < 12], ["Find how much of the light of a lamp wire (2800 K) you can see.", (s) => s.T === 2800], ["Find a temperature with less than a third of the light visible, but the peak in the ultraviolet.", (s) => s.T > 7300 && seen(s.T) < 0.333]],
     controls: [{ name: "old", options: ["With lumps", "Old theory, no lumps"], value: 0 }, { name: "T", label: "Temperature", min: 1000, max: 12000, step: 50, value: 1000, show: (v) => v + " K" }],
     draw(k, s) {
@@ -60,8 +61,10 @@
       for (let l = 400; l < 700; l += 5) k.area([[p.X(l), p.Y(0)], [p.X(l), p.Y(f(l))], [p.X(l + 5), p.Y(f(l + 5))], [p.X(l + 5), p.Y(0)]], Lab.colour(l));
       p.curve((l) => (s.old ? Math.min(9, old(Math.max(l, 30), s.T) / top) : 9), k.gold, s.old ? 3 : 0.01, [9, 7]); p.curve(f, k.ink, 3);
       for (const l of DET) { k.dot(p.X(l), p.Y(f(l)), 5.5, Lab.colour(l)); k.ring(p.X(l), p.Y(f(l)), 5.5, k.ink, 1.2); }
-      const m = peak(s.T); k.line([[p.X(m), p.Y(1.02)], [p.X(m), p.Y(1.09)]], k.red, 3); k.text(Math.round(m) + " nm", Math.min(830, Math.max(505, p.X(m))), p.Y(1.105), { align: "center", size: 18 });
-      if (s.old) k.text("old theory", 866, 140, { c: k.gold, size: 18, align: "right" });
+      const m = peak(s.T); k.line([[p.X(m), p.Y(1.02)], [p.X(m), p.Y(1.09)]], k.red, 3); const mx = Math.min(830, Math.max(505, p.X(m)));
+      if (s.old) k.box(mx - 40, p.Y(1.105) - 18, 80, 20, k.paper);      // a gap in the old theory's curve where the label stands
+      k.text(Math.round(m) + " nm", mx, p.Y(1.105), { align: "center", size: 18 });
+      if (s.old) k.text(off(s.T) ? "old theory: above this chart" : "old theory", 866, off(s.T) ? 100 : 140, { c: k.gold, size: 18, align: "right" });
       k.dot(500, 448, 38, look(s.T)); k.text("its colour", 500, 512, { align: "center", c: k.soft, size: 18 });
       k.text("you can see " + part(seen(s.T)) + " of it", 572, 430); k.text("each square metre", 572, 474, { c: k.soft, size: 18 }); k.text("sends out " + power(s.T), 572, 500);
     } });
@@ -77,7 +80,9 @@
       for (let n = 0; n * hf < 3.65; n++) { const y = Y(n * hf), P = q * Math.exp(-n * x); k.line([[90, y], [400, y]], k.line_, hf < 0.12 ? 1 : 2); if (P > 0.0015) k.line([[92, y], [92 + 300 * P / Math.max(q, 0.0001) * Math.min(1, 0.35 + q), y]], k.violet, Math.max(2, Math.min(12, 60 * hf))); }
       k.line([[90, Y(kT)], [400, Y(kT)]], k.red, 2.5, [9, 7]); k.box(208, Y(kT) - 28, 192, 25, k.paper); k.text("old theory: mean = kT", 396, Y(kT) - 9, { align: "right", size: 17, c: k.red });
       k.foot("the lumps leave " + (g(x) < 0.001 ? "less than 0.1%" : (100 * g(x)).toFixed(g(x) < 0.1 ? 1 : 0) + "%"), "one step: " + (hf < 0.1 ? hf.toFixed(3) : hf.toFixed(2)) + " eV");
-      const p = k.plot({ x: 500, y: 70, w: 360, h: 270, xr: [0, 8], yr: [0, 1.05], xl: "one step ÷ kT", yl: "mean energy ÷ kT", xt: [0, 2, 4, 6, 8], yt: [0, 0.5, 1] }); k.line([[500, p.Y(1)], [860, p.Y(1)]], k.red, 2, [9, 7]); p.curve(g, k.violet); k.dot(p.X(Math.min(8, x)), p.Y(g(x)), 9, k.violet);
+      const p = k.plot({ x: 500, y: 70, w: 360, h: 270, xr: [0, 8], yr: [0, 1.05], xl: "one step ÷ kT", yl: "mean energy ÷ kT", xt: [0, 2, 4, 6, 8], yt: [0, 0.5, 1] }); k.line([[500, p.Y(1)], [860, p.Y(1)]], k.red, 2, [9, 7]); p.curve(g, k.violet);
+      if (x <= 8) k.dot(p.X(x), p.Y(g(x)), 9, k.violet);
+      else { k.arrow(p.X(6.8), p.Y(0) - 14, p.X(8), p.Y(0) - 14, k.violet, 4); k.text("further right, at " + x.toFixed(0), p.X(8), p.Y(0) - 32, { align: "right", size: 17 }); }
 
     } });
 })();

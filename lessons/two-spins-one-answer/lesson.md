@@ -20,7 +20,7 @@ Two particles are made together and fly far apart. Each gives a random answer to
 ::: fig
 <div id="fig1"></div>
 
-[Each pair is made with a total spin of zero. Two magnets, far apart, ask each particle "up or down?" along their own direction. The dashed line is a simple plan: every pair carries a hidden arrow. The first particle says “up” if the arrow points to the upper side of its magnet. The second does the opposite with its own magnet.]{.soft}
+[Each pair is made with a total spin of zero. Two magnets, far apart, ask each particle "up or down?" along their own direction. The dashed line is a simple plan: every pair carries a hidden arrow. The first particle says “up” if the arrow points to the upper side of its magnet. The second does the opposite with its own magnet. Red dots said "up" along their own magnet and blue dots "down"; red is always drawn at the top, even when the magnet is turned over.]{.soft}
 :::
 
 ::: txt
@@ -40,7 +40,7 @@ Now turn one magnet and watch the dot. Compare **quantum pairs** with **planned 
 
 <details><summary>Check your guess</summary>
 
-No. The quantum curve is rounder. At 45° planned pairs give the same answer in 25% of cases, quantum pairs in 15%. This small gap cannot be repaired by a cleverer plan.
+No. The quantum curve is rounder. At 45° planned pairs give the same answer in 25% of cases, quantum pairs in 15%. A cleverer plan could repair this gap at one angle. But when both magnets can be turned, no plan gets all the angles right.
 
 </details>
 :::
@@ -70,7 +70,7 @@ The same limit can be put as one number. $S$ is a score for how well the two lis
 
 For any plan made in advance, $S$ is never more than **2**. The maths takes four lines, and you can check it.
 
-Spread the directions out and quantum theory climbs over the line, to 2.83.
+Start with the directions close together and spread them out. Quantum theory climbs over the line, to 2.83 at 45°. Spread them further and it falls again.
 
 In 2015 a team in Delft did it with electrons 1.3 km apart, choosing the directions too late for any signal to cross. They found $2.42\pm0.20$.
 
@@ -96,7 +96,7 @@ $$E(\theta)=\sin^2\frac\theta2-\cos^2\frac\theta2=-\cos\theta .$$
 
 ### 3. The simple plan
 
-Let each pair carry a hidden direction. The first says "up" if the magnet is within 90° of it, the second says the opposite. The two answer alike when the arrow falls between the two dividing lines, so $P_{\text{same}}=\theta/180°$. That is the straight dashed line.
+Let each pair carry a hidden direction. The first says "up" if its magnet is within 90° of it. The second says "down" if its own magnet is within 90° of it. So each magnet has a dividing line, square to it. The two answer alike when the hidden arrow falls between the two dividing lines, on either side, so $P_{\text{same}}=\theta/180°$. That is the straight dashed line.
 :::
 
 ::: txt

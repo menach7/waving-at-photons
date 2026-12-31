@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-At a railway junction, shifting a short piece of rail sends a whole train another way. Light can be switched by something much smaller: a voltage on two strips of metal.
+At a railway junction, shifting a short piece of rail sends a whole train another way. Light can be switched by something much smaller: a voltage on a few strips of metal.
 :::
 
 ## See it
@@ -19,7 +19,7 @@ At a railway junction, shifting a short piece of rail sends a whole train anothe
 ::: fig
 <div id="fig1"></div>
 
-[Top: the set-up, not to scale. The laser shines steadily; the chip splits its light into two arms and joins them again. Below, left: the atoms in one arm, drawn as a few lopsided seats. Middle: the two waves. Right: the light that comes out. This chip needs 3.5 V.]{.soft}
+[Top: the set-up, not to scale. The laser shines steadily; the chip splits its light into two arms and joins them again. The voltage is on the middle metal strip (gold) and the outer two stay at 0 V, so the field points opposite ways in the two arms. Below, left: the atoms in one arm, drawn as a few lopsided seats. Middle: the two waves. Right: the light that comes out. This chip needs 3.5 V.]{.soft}
 :::
 
 ::: txt
@@ -85,7 +85,7 @@ with $r$ the crystal's electro-optic coefficient. In lithium niobate at 1550 nm,
 
 ### 2. Half a wave
 
-Strips $d$ apart and $L$ long give a delay of $2\pi\,\Delta n\,L/\lambda$. It reaches half a wave at
+A voltage $V$ on strips $d$ apart makes a field $E=V/d$. If the strips are $L$ long, light of wavelength $\lambda$ is delayed by $\Delta n\,L/\lambda$ of a wave. That is half a wave at
 $$V_\pi=\frac{\lambda d}{n^3 r L}.$$
 With $d=10$ µm and $L=2.0$ cm, one arm needs 2.6 V. Pushing both arms opposite ways halves it, to 1.3 V.
 :::

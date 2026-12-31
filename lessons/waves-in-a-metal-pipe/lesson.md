@@ -41,7 +41,7 @@ Try AM, FM and a phone. Then slide the frequency.
 
 **The walls hold the field at zero.** Along a metal wall there can be no electric field. Here the field points up and down, along the side walls. So across the pipe the wave must start at zero and end at zero.
 
-**Half a wave at least.** The simplest shape that does that is half a wave. A wave longer than twice the width cannot make it. This limit is the *cutoff*.
+**Half a wave at least.** The simplest shape that does that is half a wave. A wave longer than twice the width cannot make it. This limit is the *cutoff*. The width here is the wider side of the pipe. A field that points sideways must fit between floor and roof instead, and that gap is smaller.
 
 **Below the limit it dies.** A long wave does not bounce back all at once. It reaches a little way in, weaker with each metre.
 

@@ -65,7 +65,7 @@
     // one plate, so it reads as one thing that slides: two long parts joined beside its window
     bar(WALL - 24, at - 130, at - 45, k.cyan); bar(WALL - 24, at + 45, at + 130, k.cyan); k.box(WALL - 30, at - 130, 6, 260, k.cyan, 1);
     name("shutter", WALL - 38, at - 96, { align: "right", c: k.ink });
-    name("1", WALL + 17, CY - GAP + 6, { c: k.ink, bold: true }); name("2", WALL + 17, CY + GAP + 6, { c: k.ink, bold: true });
+    name("1", WALL + 20, CY - GAP + 6, { c: k.ink, bold: true }); name("2", WALL + 25, CY + GAP + 6, { c: k.ink, bold: true });
     name("wall with", WALL, 470); name("two slits", WALL, 492);
 
     // the detector: stronger the surer it could tell which slit
@@ -84,7 +84,7 @@
   }
 
   Lab("fig1", { h: 540, animate: true, warm: 2.4, label: "Electrons land one by one behind two slits: the set-up seen from above, and the screen seen from the front",
-    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D > 95 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are weaker." : "They gather in full stripes with empty gaps between."),
+    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D === 100 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are weaker." : "They gather in full stripes with empty gaps between."),
     find: [["Make an empty place where one slit alone would send electrons.", (s) => s.m === 2 && s.D < 30 && s.dots.length > 200], ["Open both slits and remove the stripes completely.", (s) => s.m === 2 && s.D === 100]],
 
     controls: [{ name: "m", options: ["Slit 1", "Slit 2", "Both"], value: 0 },
@@ -120,7 +120,7 @@
       k.line([[408, base], [872, base]], k.soft, 1.5);
       for (const v of [-1, 0, 1]) k.text(String(v), X(v), base + 24, { c: k.soft, size: 17, align: "center" });
       k.text("direction (thousandths of a radian)", 872, base + 48, { c: k.soft, size: 18, align: "right" });
-      k.text("counted, and the calculated chance", 408, 292, { c: k.soft, size: 18 });
+      k.text("counted (scaled to fit), and calculated chance", 408, 292, { c: k.soft, size: 18 });
 
       // the electron being shown has landed: one dot lights up at the same place on both pictures of the screen
       const age = s.last ? s.clock - s.last.when : 9;

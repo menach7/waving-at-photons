@@ -19,11 +19,11 @@ After 100 km of fibre a short flash has become a blur. Can the blur be undone?
 ::: fig
 <div id="fig1"></div>
 
-[A flash runs through the line, then through a drum of special fibre, to a detector. Below: the flash at the ringed place. The stripes stand for colours very close together; stripes stacked on each other pass at the same moment.]{.soft}
+[A flash runs through the line, then through a drum of special fibre, to a detector. Below: the flash at the ringed place. The stripes stand for colours very close together, all infrared, near 1550 nm; stripes stacked on each other pass at the same moment.]{.soft}
 :::
 
 ::: txt
-Runners have spread out along a track. At a whistle all turn and run back. They reach the start together.
+Runners have spread out along a track, the fast ones in front. At a whistle the fast ones become slow and the slow ones fast. They reach the finish together.
 
 **Guess first.** A second fibre follows the first. Can it make the flash short again, or is the damage done?
 
@@ -39,7 +39,7 @@ Choose the drum, then look along the way.
 
 ## The physics
 
-**Spreading is sorting.** In the line the shorter wavelengths gain time and the longer ones fall behind. The flash is now *chirped*: its colour changes from its start to its end.
+**Spreading is sorting.** In the line, near 1550 nm, the shorter wavelengths gain time and the longer ones fall behind. The flash is now *chirped*: its colour changes from its start to its end.
 
 **Sort the other way.** A *dispersion-compensating* fibre treats colours the opposite way. In it the longer wavelengths gain time.
 

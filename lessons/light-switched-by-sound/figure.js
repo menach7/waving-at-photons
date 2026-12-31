@@ -8,7 +8,7 @@
   const below = (z, d) => 0.5 * (1 + erf(z / (Math.SQRT2 * d / 4)));
   const rise = (s) => 0.6408 * (s.d / 1000) / STUFF[s.m].v * 1e9;                  // 10% to 90%, ns
   const START = 0.75, TMAX = 300;                                                  // the edge starts START beam widths below; ns shown
-  const clock = (t) => Math.min(TMAX, ((t % 8) / 6) * TMAX);                       // one run takes 6 s, then rests 2 s
+  const clock = (t) => Math.max(0, Math.min(TMAX, ((t % 8 - 1) / 6) * TMAX));      // the switch is off for 1 s, one run takes 6 s, then it rests 1 s
 
   Lab("fig1", { h: 520, foot: true, animate: true, warm: 3, label: "Sound switched on in a crystal: its front edge crosses the laser beam and the new beam lights up",
     say: (s) => "A beam " + (+s.d).toFixed(2) + " millimetres wide in " + STUFF[s.m].name + ": the new beam takes " + rise(s).toFixed(1) + " nanoseconds to rise.",
@@ -20,11 +20,12 @@
       const v = STUFF[s.m].v, d = s.d / 1000, ns = clock(t), z = -START * d + v * ns * 1e-9, e = below(z, d), up = s.a === 0;
       /* ---- the set-up ---- */
       const cx = 190, cy = 200, y1 = 130, y2 = 280;
-      /* the front of the sound, as drawn: it passes the beam as the front does in the zoom */
-      const yf = Math.max(y1, Math.min(y2, up ? cy - (z / d) * 60 : cy + (z / d) * 60));
+      /* the front of the sound, as drawn: it reaches the middle of the beam when the front in the zoom does. One scale for every
+         beam width (PC: pixels per metre), so its speed depends only on the material */
+      const PC = 80e3 / START, yf = Math.max(y1, Math.min(y2, up ? cy - z * PC : cy + z * PC));
       const lit = ns > 0 ? (up ? [yf, y2] : [y1, yf]) : null;
       const apart = v / 80e6 * 160000;                                              // px between stripes in the zoom, to scale
-      if (lit) for (let y = lit[0]; y < lit[1]; y += 1.5) k.box(150, y, 80, Math.min(1.9, lit[1] - y), k.violet, 0.1 + 0.5 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 24 : -24) * t) / (apart * 0.9))) ** 2);
+      if (lit) for (let y = lit[0]; y < lit[1]; y += 1.5) k.box(150, y, 80, Math.min(1.9, lit[1] - y), k.violet, 0.1 + 0.5 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 1 : -1) * v * ns * 1e-9 * PC) / (apart * 0.9))) ** 2);
       k.line([[150, y1], [230, y1], [230, y2], [150, y2], [150, y1]], k.ink, 2);
       k.box(150, up ? y2 + 2 : y1 - 16, 80, 14, k.gold, 0.9);
       k.line([[66, 184], [cx, cy]], RED(1), 4); k.box(12, 168, 54, 32, k.ink, 0.85); k.text("laser", 39, 228, { align: "center", c: k.soft, size: 17 });
@@ -46,11 +47,11 @@
       const L0 = 466, R0 = 890, zy = 178, PX = 160 * 1000;                          // pixels per metre
       k.box(L0, 56, R0 - L0, 244, k.paper);
       const edgeY = up ? zy - z * PX : zy + z * PX, a0 = up ? Math.max(58, edgeY) : 58, a1 = up ? 298 : Math.min(298, edgeY);
-      for (let y = a0; y < a1; y += 1.5) k.box(L0 + 2, y, R0 - L0 - 4, Math.min(1.9, a1 - y), k.violet, 0.05 + 0.4 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 40 : -40) * t) / apart)) ** 2);
+      if (ns > 0) for (let y = a0; y < a1; y += 1.5) k.box(L0 + 2, y, R0 - L0 - 4, Math.min(1.9, a1 - y), k.violet, 0.05 + 0.4 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 1 : -1) * v * ns * 1e-9 * PX) / apart)) ** 2);      // the stripes move with the front
       /* the beam: brightest in the middle, d wide */
       const w = s.d * 160;
       for (let i = -12; i <= 12; i++) { const u = (i / 12) * w * 0.6, q = Math.exp(-8 * (u / w) ** 2); k.line([[L0 + 10, zy + u], [R0 - 10, zy + u]], RED(0.06 + 0.5 * q), Math.max(1.5, w * 0.06)); }
-      if (edgeY > 58 && edgeY < 298) k.line([[L0 + 2, edgeY], [R0 - 2, edgeY]], k.ink, 2.5);
+      if (ns > 0 && edgeY > 58 && edgeY < 298) k.line([[L0 + 2, edgeY], [R0 - 2, edgeY]], k.ink, 2.5);
       k.line([[R0 - 34, zy - w / 2], [R0 - 34, zy + w / 2]], k.ink, 2); for (const y of [zy - w / 2, zy + w / 2]) k.line([[R0 - 41, y], [R0 - 27, y]], k.ink, 2);
       k.text((+s.d).toFixed(2) + " mm", R0 - 46, zy - w / 2 - 6, { align: "right", bold: true, size: 17 });
       k.line([[L0, 56], [R0, 56], [R0, 300], [L0, 300], [L0, 56]], k.ink, 2);

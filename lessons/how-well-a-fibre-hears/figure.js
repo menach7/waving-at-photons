@@ -22,16 +22,16 @@
       k.box(14, gy, 426, 90, k[g.c], g.a); k.line([[14, gy], [440, gy]], k.ink, 2);
       k.box(14, 66, 62, 48, k.ink, 0.85); k.text("laser and", 45, 32, { align: "center", c: k.soft, size: 16 }); k.text("detector", 45, 52, { align: "center", c: k.soft, size: 16 });
       k.line([[45, 114], [45, 165], [X(100), 165]], k.cyan, 3);
-      /* two sources on the ground; rings run out from each at the ground's speed (drawn to the same slowed clock) */
-      for (const m of [42, 70]) {
-        k.box(X(m) - 9, gy - 22, 18, 22, k.violet, 0.9); k.line([[X(m), gy - 22], [X(m), gy - 40]], k.ink, 3);
-        const gap = Math.max(5, L * 3.3);
-        for (let r = ((t / 2.5) % 1) * gap; r < 90; r += gap) if (r > 2) k.line(Array.from({ length: 31 }, (_, i) => { const q = Math.PI * i / 30; return [X(m) - r * Math.cos(q), gy + r * Math.sin(q)]; }), k.soft, 1.2);
-      }
-      k.text("two sources", X(56), 72, { align: "center", c: k.soft, size: 17 });
-      k.text(g.name, 430, 232, { align: "right", c: k.soft, size: 17 });
+      /* one source on the ground, left of the 40 m shown at the right, so its wave runs to the right there too; rings run out from it at the ground's speed (drawn to the same slowed clock).
+         A ring deeper than the ground drawn (90 px) keeps only its right-hand part */
+      const m = 20, gap = Math.max(5, L * 3.3);
+      k.box(X(m) - 9, gy - 22, 18, 22, k.violet, 0.9); k.line([[X(m), gy - 22], [X(m), gy - 40]], k.ink, 3);
+      for (let r = ((t / 2.5) % 1) * gap; r < 200; r += gap) if (r > 2) { const arc = r > 90 ? Math.asin(90 / r) : Math.PI; k.line(Array.from({ length: 31 }, (_, i) => { const q = Math.PI - arc * i / 30; return [X(m) - r * Math.cos(q), gy + r * Math.sin(q)]; }), k.soft, 1.2); }
+      k.text("a source", X(m), 72, { align: "center", c: k.soft, size: 17 });
+      k.text(g.name, 14, 232, { c: k.soft, size: 17 });      // at the left, clear of the lines to the enlarged part
       const a = 56 - s.G / 2, b = 56 + s.G / 2;
-      Lab.parts.frame(k, [X(a), 154, X(b), 176], [466, 56], [466, 300]);
+      for (const q of [a, b]) k.line([[X(q), 158], [X(q), 172]], k.ink, 2);             // the two marks
+      Lab.parts.frame(k, [X(36), 154, X(76), 176], [466, 56], [466, 300]);              // the 40 m drawn large at the right
       /* ---- 40 m of fibre with the two marks and the wave in the ground ---- */
       const L0 = 466, R0 = 890, x0 = 478, sc = 10, mid = 180;                          // 10 px a metre
       k.box(L0, 56, R0 - L0, 244, k.paper);

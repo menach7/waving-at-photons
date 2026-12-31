@@ -41,7 +41,7 @@ Try each source and move the mirror.
 
 **Light keeps its beat only for a while.** The later wave is compared with the earlier part of the same wave. If the beat has wandered in between, there is nothing steady to see.
 
-**The length it lasts** is the *coherence length*. The more colours the light holds, the shorter it is: a white lamp forgets in about a thousandth of a millimetre, a laser after many centimetres or more.
+**The length it lasts** is the *coherence length*. The more colours the light holds, the shorter it is: a white lamp forgets in about a thousandth of a millimetre, a gas laser after many centimetres or more.
 
 **Two colours can take turns.** A sodium lamp has two yellow colours close together. Their stripes fall on top of each other, then between each other, then on top again.
 
@@ -89,9 +89,9 @@ The stripes are as clear as the *Fourier transform* of the colours: add one wave
 ::: txt
 ### 3. A wide lamp
 
-A lamp of width $w$ at distance $D$ lights slits a distance $d$ apart. Its two edges shift the stripes by one whole stripe when
+A lamp of width $w$ at distance $D$ lights slits a distance $d$ apart. The stripes of its two edges lie one whole stripe apart when
 $$d=\frac{\lambda D}{w}.$$
-Then the stripes are gone. With a still wider lamp they come back faintly, with bright and dark swapped. A lamp 1 mm wide at 1 m, with 550 nm light: slits 0.55 mm apart.
+The stripes of all the points between the edges then lie evenly over that whole stripe. Together they give even light, and the stripes are gone. With a still wider lamp they come back faintly, with bright and dark swapped. A lamp 1 mm wide at 1 m, with 550 nm light: slits 0.55 mm apart.
 :::
 :::::
 
@@ -143,7 +143,7 @@ White light shows stripes
 
 ::::: two
 ::: txt
-**1.** A small laser spreads its colours over 10 nm round 850 nm. How long does it keep its step?
+**1.** An infrared lamp spreads its colours over 10 nm round 850 nm. How long does it keep its step?
 
 <details><summary>Worked answer</summary>
 
@@ -157,7 +157,7 @@ $\ell\approx\lambda^2/\Delta\lambda=850^2/10$ nm $=72$ µm.
 
 <details><summary>Worked answer</summary>
 
-$w/D=0.0093$, so closer than $d=\lambda D/w=59$ µm.
+$w/D=0.0093$, so $d=\lambda D/w=59$ µm for a lamp shaped like a strip. The sun is a round disc, narrower at its top and bottom, and for a disc $d$ is 1.22 times as large. So the slits must be closer than about 72 µm.
 
 </details>
 :::

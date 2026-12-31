@@ -31,7 +31,7 @@ The cube lets one direction of swing through and throws the crosswise one out si
 
 <details><summary>Check your guess</summary>
 
-Yes, if each pass delays one swing by a quarter of a wave. Two passes make half a wave, and that turns the swing.
+Yes, if the sheet is set at $45^\circ$ to the swing and each pass delays one part by a quarter of a wave. Two passes make half a wave, and that turns the swing by a right angle.
 
 </details>
 :::
@@ -47,7 +47,7 @@ Yes, if each pass delays one swing by a quarter of a wave. Two passes make half 
 
 ### In a disc player
 
-One design of a reading head uses just this. The laser's light goes through the cube and a *quarter-wave sheet* to the disc. It comes back through the same sheet. Now its swing is crosswise, so the cube sends all of it to the detector, and almost none back into the laser. The cube is a *polarising beam splitter*: it throws nothing away, it sorts.
+One design of a reading head uses just this. The laser's light goes through the cube and a *quarter-wave sheet*, set at $45^\circ$ to the swing, to the disc. It comes back through the same sheet. Now its swing is crosswise, so the cube sends all of it to the detector, and almost none back into the laser. The cube is a *polarising beam splitter*: it throws nothing away, it sorts.
 
 ## Before and after
 
@@ -85,7 +85,7 @@ For red light, 633 nm: quartz, $\Delta n\approx0.009$, needs 17.6 µm for a quar
 ::: txt
 ### 2. What comes out
 
-Take the two parts along the sheet's directions, and multiply one by $e^{i\delta}$, with $\delta$ the delay as an angle. For half a wave, $\delta=\pi$: a swing at $\theta$ to the sheet leaves at $-\theta$, so it has turned by $2\theta$.
+Take the two parts along the sheet's directions, and multiply one by $e^{i\delta}$. Here $\delta=2\pi\,\Delta n\,d/\lambda$ is the delay as an angle: a whole wave is $2\pi$. For half a wave, $\delta=\pi$ and $e^{i\pi}=-1$, so that part is flipped: a swing at $\theta$ to the sheet leaves at $-\theta$, so it has turned by $2\theta$. (Turned by $120^\circ$ is the same line as turned by $60^\circ$ the other way; the figures give the smaller angle.)
 
 ### 3. Back through the cube
 
@@ -105,7 +105,7 @@ Why does the light coming back from the disc go to the detector and not back int
 
 <details><summary>One possible answer</summary>
 
-It passes the quarter-wave sheet twice, so one swing ends up half a wave behind the other. That turns its swing by a right angle, and the cube throws that direction sideways, to the detector.
+It passes the quarter-wave sheet, set at $45^\circ$, twice, so one swing ends up half a wave behind the other. That turns its swing by a right angle, and the cube throws that direction sideways, to the detector.
 
 </details>
 
@@ -153,7 +153,7 @@ The swing turns by $30^\circ$. The filter passes $\cos^2 30^\circ=75\%$.
 :::
 
 ::: txt
-**2.** You stick two layers of packing tape on glass, the same way round, 26 µm together, with $\Delta n=0.012$. What do they do to red light of 633 nm that swings at $45^\circ$ to the tape?
+**2.** You stick one layer of packing tape on glass. Its stretched plastic is 26 µm thick, with $\Delta n=0.012$; the glue does not count. What does it do to red light of 633 nm that swings at $45^\circ$ to the tape?
 
 <details><summary>Worked answer</summary>
 

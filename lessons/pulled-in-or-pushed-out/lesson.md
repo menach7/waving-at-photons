@@ -20,7 +20,7 @@ Water, wood, copper, you: a strong enough magnet moves them all. Some things are
 ::: fig
 <div id="fig1"></div>
 
-[A small piece of each material above the end of a strong coil. The slider is the strength of the field times how fast it changes with height. The arrows are drawn to the same scale for one material.]{.soft}
+[A small piece of each material above the end of a strong coil. The slider is the strength of the field times how fast it changes with height. The arrows are drawn to the same scale for one material, but the red one stops growing at 1.6 times the weight. A piece that floats has risen to where the push just equals its weight.]{.soft}
 :::
 
 ::: txt
@@ -38,7 +38,7 @@ Water floats when the push balances its weight. Aluminium never floats above the
 
 <details><summary>Check your guess</summary>
 
-Graphite. It is pushed out about fifty times more strongly than water, so a thin flake of it floats over a few small magnets on a table.
+Graphite, when the field goes straight through its layers. A piece of it is then pushed out about fifty times more strongly than the same volume of water, so a thin flake of it floats over a few small magnets on a table.
 
 </details>
 :::
@@ -98,8 +98,8 @@ For $\chi<0$ it points towards the weaker field.
 ::: txt
 ### 4. Why everything is pushed out
 
-Turn on a field $B$ through an electron cloud. While it grows, the changing flux through a circle of radius $r$ pushes the charge round:
-$$2\pi r\,\mathcal E=-\pi r^2\frac{dB}{dt}\quad\Rightarrow\quad m_e\,\Delta v=\frac{e\,r}{2}\,B .$$
+Turn on a field $B$ through an electron cloud. While it grows, the changing flux through a circle of radius $r$ makes an electric field $E$ along the circle, which pushes the charge round:
+$$2\pi r\,E=-\pi r^2\frac{dB}{dt}\quad\Rightarrow\quad m_e\,\Delta v=\frac{e\,r}{2}\,B .$$
 This extra motion is a current with the moment
 $$\Delta\mu=-\frac{e\,\Delta v\,r}{2}=-\frac{e^2r^2}{4m_e}\,B .$$
 Only the distance from the *field axis* counts, and on average $r^2=\frac23\langle R^2\rangle$, with $R$ the distance from the nucleus. For $n$ atoms per volume with $Z$ electrons each:

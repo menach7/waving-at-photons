@@ -43,7 +43,7 @@ Build some. Start with carbon, 6 and 6.
 
 **The glue is short.** Each part holds only the parts that touch it. So the glue for each part stays much the same, however large the nucleus grows.
 
-**The push is long.** Every proton pushes all the others. Each new proton meets more of them, so large nuclei need extra neutrons, and at last nothing holds them for long. That is why the table of elements ends.
+**The push is long.** Every proton pushes all the others. Each new proton meets more of them, so large nuclei need extra neutrons. The largest are still held together, but energy comes out when they split or throw out a piece, so none of them lasts long. That is why the table of elements ends.
 
 **A mix holds best.** Light nuclei hold best with as many neutrons as protons. In heavy ones the push shifts the balance towards more neutrons.
 
@@ -53,7 +53,7 @@ Build some. Start with carbon, 6 and 6.
 ::: fig
 <div id="fig2"></div>
 
-[How hard each part is held, against the size of the nucleus. The line is the formula, with the best number of protons for each size. The dots are measured nuclei.]{.soft}
+[How hard each part is held, against the size of the nucleus. The line is the formula without its part for pairs, with the best number of protons for each size. It is poor for the lightest nuclei: helium-4 is held much harder than the line says. The dots are measured nuclei.]{.soft}
 :::
 
 ::: txt

@@ -21,7 +21,7 @@
       const lump = (P, q, a, c) => { if (a > 0.03) k.line(Array.from({ length: 61 }, (_, i) => { const u = (i - 30) * 1.5, [x, y, dx, dy] = place(P, Math.max(0, q + u)), z = 26 * a * Math.exp(-((u / 22) ** 2)) * Math.sin(0.42 * u); return [x - dy * z, y + dx * z]; }), c, 3); };
       const q = s.q, h = Math.SQRT1_2, p = chance(s), out = END - 10;
       if (q < 130) lump(up, q, 1, k.violet); else if (q < out) { lump(up, q, h, k.violet); if (s.set !== 2 || q < 330) lump(low, q, h, k.violet); }
-      else { const u = q - out; lump([...up, [800, 130]], out + u, Math.sqrt(s.set === 2 ? 0.25 : p[0]), k.violet); lump([...up, [620, 50]], out + u * 0.5, Math.sqrt(s.set === 2 ? 0.25 : p[1]), k.violet); }
+      else { const u = q - out; lump([...up, [800, 130]], out + u, Math.sqrt(s.set === 2 ? 0.25 : p[0]), k.violet); lump([...(s.set === 1 ? low : up), [620, 50]], out + u * 0.5, Math.sqrt(s.set === 2 ? 0.25 : p[1]), k.violet); }
       const n = s.n[0] + s.n[1] + s.n[2], pc = (i) => (n ? Math.round(100 * s.n[i] / n) + "%" : "–"); k.box(0, 432, 900, 48, k.wash);
       k.text("right: " + s.n[0] + (s.n[0] === 1 ? " click, " : " clicks, ") + pc(0), 24, 463, { bold: true }); k.text("top: " + s.n[1] + (s.n[1] === 1 ? " click, " : " clicks, ") + pc(1), 300, 463); k.text(s.set === 2 ? "lost at the block: " + s.n[2] : n + (n === 1 ? " photon sent" : " photons sent"), 610, 463, { c: s.set === 2 ? k.ink : k.soft });
       k.text("right", 856, 137, { size: 18 }); k.text("top", 662, 47, { size: 18 }); Lab.parts.laser(k, 62, 350, k.violet);
@@ -33,11 +33,11 @@
     find: [["Make the arrows for the right cancel.", (s) => P(s, 1) < 0.002], ["With a mirror that reflects 10%, find the largest chance at the top.", (s) => Math.abs(s.R - 0.1) < 0.011 && P(s, -1) > 0.795]],
     controls: [{ name: "d", label: "Upper road longer by", min: 0, max: 633, step: 1, value: 100, show: (v) => v + " nm" }, { name: "R", label: "First mirror reflects", min: 0, max: 1, step: 0.01, value: 0.5, show: (v) => Math.round(100 * v) + "%" }],
     draw(k, s) {
-      const f = T * s.d / L, a = Math.sqrt(1 - s.R) / Math.SQRT2, b = Math.sqrt(s.R) / Math.SQRT2, Z = 235;
-      [["right", 1, 90], ["top", -1, 530]].forEach(([n, sign, x]) => {
+      const f = T * s.d / L, a = Math.sqrt(1 - s.R) / Math.SQRT2, b = Math.sqrt(s.R) / Math.SQRT2, Z = 190;
+      [["right", 1, 150], ["top", -1, 590]].forEach(([n, sign, x]) => {
         const y = 235, p1 = [x + Z * a, y], p2 = [p1[0] + sign * Z * b * Math.cos(f), p1[1] - sign * Z * b * Math.sin(f)], p = P(s, sign);
         k.ring(p1[0], p1[1], Z * b, k.line_, 1.5, [6, 6]); k.arrow(x, y, p1[0], p1[1], k.cyan, 5); k.arrow(p1[0], p1[1], p2[0], p2[1], k.violet, 5); if (p > 0.002) k.arrow(x, y, p2[0], p2[1], k.ink, 4);
-        k.text("detector at the " + n, x - 60, 44, { bold: true }); k.box(x - 60, 390, 360, 16, k.wash); k.box(x - 60, 390, 360 * p, 16, k.gold);
+        k.text("detector at the " + n, x - 120, 44, { bold: true }); k.box(x - 120, 390, 360, 16, k.wash); k.box(x - 120, 390, 360 * p, 16, k.gold);
       });
       k.box(0, 420, 900, 48, k.wash); k.text("chance at the right: " + Math.round(100 * P(s, 1)) + "%", 30, 451, { bold: true }); k.text("at the top: " + Math.round(100 * P(s, -1)) + "%", 470, 451, { bold: true });
     } });

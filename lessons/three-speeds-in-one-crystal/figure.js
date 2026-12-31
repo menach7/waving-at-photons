@@ -22,7 +22,7 @@
   const grain = (s) => { const late = apart(s) * 30000; return Lab.parts.mix((l) => Math.sin(Math.PI * late / l) ** 2); };
 
   function microscope(k, s) {
-    const X = 290, Y = 262, a = s.t * D, at = (u, v) => [X + u * Math.cos(a) - v * Math.sin(a), Y - u * Math.sin(a) - v * Math.cos(a)];
+    const X = 290, Y = 262, a = -s.t * D, at = (u, v) => [X + u * Math.cos(a) - v * Math.sin(a), Y - u * Math.sin(a) - v * Math.cos(a)];
     /* the light, from the lamp to the eye */
     k.line([[X, 420], [X, 96]], k.gold, 5); k.arrow(X, 402, X, 372, k.gold, 5);
     k.dot(X, 430, 16, k.gold); k.text("lamp", X + 28, 437, { c: k.soft, size: 18 });

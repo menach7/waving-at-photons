@@ -43,7 +43,7 @@ Choose the end and move the time. Then hide a fault and find it.
 
 **What does not fit turns back.** A second wave sets off homeward, just strong enough that the two together obey the end. That is the *echo*. A 50 Ω resistor already agrees, so nothing returns.
 
-**The sign tells what happened.** The same way up: a break. Upside down: a crushed place.
+**The sign tells what happened.** The same way up and as high as the pulse: a break. Upside down and as high: a crushed place. A smaller echo means an end that fits in part, like the 75 Ω.
 
 ### Finding the fault without digging
 
@@ -91,9 +91,9 @@ The pulse goes there and back, so
 $$d=\frac{vt}{2}.$$
 At $2.0\times10^8$ m/s, 1 µs means 100 m.
 
-Switching on, the cable first takes the share $Z/(R_s+Z)$ of the 1 V, and the far end shows $1+\Gamma$ times that: 1.33 V for 200 Ω and 10 Ω. Each round trip then multiplies the change by $\Gamma\,\Gamma_s$, with $\Gamma_s=(R_s-Z)/(R_s+Z)$ for the source. Adding them all up gives
+Switching on, the cable first takes the share $Z/(R_s+Z)$ of the 1 V, with $R_s$ the resistance inside the source. The far end shows $1+\Gamma$ times that: 1.33 V for $R=200$ Ω and $R_s=10$ Ω. Each round trip then multiplies the change by $\Gamma\,\Gamma_s$, with $\Gamma_s=(R_s-Z)/(R_s+Z)$ for the source. Adding them all up gives
 $$V=\frac{R}{R+R_s}\times1\text{ V},$$
-the plain circuit rule: 0.95 V for 200 Ω and 10 Ω.
+the plain circuit rule: 0.95 V for the same two.
 :::
 :::::
 
@@ -145,11 +145,11 @@ The echo time doubles. The fault is
 
 ::::: two
 ::: txt
-**1.** In a foam cable, $2.45\times10^8$ m/s, an echo of the same sign returns after 0.84 µs. What and where?
+**1.** In a foam cable, $2.45\times10^8$ m/s, an echo of the same sign, as high as the pulse, returns after 0.84 µs. What and where?
 
 <details><summary>Worked answer</summary>
 
-Same sign: a break. $d=2.45\times10^8\times0.84\times10^{-6}/2=103$ m.
+Same sign and full height: a break. $d=2.45\times10^8\times0.84\times10^{-6}/2=103$ m.
 
 </details>
 :::

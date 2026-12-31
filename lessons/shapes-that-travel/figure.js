@@ -60,7 +60,7 @@
   Lab("fig1", { h: 524, foot: true, label: "A laser, a fibre and a screen; the end of the fibre enlarged with the pattern of light on it; and the light's strength across the middle",
     say: (s) => { const p = state(s); return "A core of radius " + (+s.a).toFixed(1) + " micrometres at " + LAMS[+s.w] + " nanometres carries " + p.all.length + (p.all.length === 1 ? " pattern. " : " patterns. ") + Math.round(100 * p.share) + " percent of the light of this one is in the core."; },
     find: [["At 1310 nm, find the thickest core that still carries only one pattern.", (s) => +s.w === 2 && Math.abs(+s.a - 4.1) < 0.05],
-      ["With a core of radius 4.1 µm, send in red light at 633 nm and show the fourth pattern.", (s) => +s.w === 0 && Math.abs(+s.a - 4.1) < 0.05 && +s.m === 4]],
+      ["With a core of radius 4.1 µm, send in red light at 633 nm and show the fourth pattern.", (s) => +s.w === 0 && Math.abs(+s.a - 4.1) < 0.05 && pick(s).n === 4]],
     controls: [{ name: "w", label: "Colour", options: LAMS.map((l) => l + " nm"), value: 3 },
       { name: "a", label: "Core radius", min: 2, max: 10, step: 0.1, value: 4.1, show: (v) => (+v).toFixed(1) + " µm" },
       { name: "m", label: "Pattern", min: 1, max: 6, step: 1, value: 1, show: (v, s) => Math.min(+v, count(s)) + " of " + count(s), when: (s) => count(s) > 1 }],
@@ -129,14 +129,14 @@
       k.line([[X(z), Yc - 66], [X(z), Yc + 66]], k.ink, 3);
       for (const v of [0, 0.5, 1, 1.5, 2]) k.text(v + " mm", X(v), Yc + 86, { align: "center", c: k.soft, size: 15 });
       k.text("dashed: edges of the core", 860, Yc - 70, { align: "right", c: k.soft, size: 15 });
-      picture(k, face, (x, y) => q.I((x - 0.5) * 2 * HALFW, (0.5 - y) * 2 * HALFW, z), 70, 222, 180, 180);
+      picture(k, face, (x, y) => q.I((0.5 - y) * 2 * HALFW, (x - 0.5) * 2 * HALFW, z), 70, 222, 180, 180);
       k.ring(160, 312, AC * 9, k.ink, 2); k.line([[70, 222], [250, 222], [250, 402], [70, 402], [70, 222]], k.ink, 2);
       k.text("cut at the line", 160, 424, { align: "center", c: k.soft, size: 16 });
       /* ---- the shares against V ---- */
       const P = k.plot({ x: 360, y: 232, w: 500, h: 160, xr: [1, 6], yr: [0, 1], xt: [1, 2, 3, 4, 5, 6], yt: [0, 0.5, 1], xl: "V (grows with a thicker core or bluer light)", yl: "share of a pattern's light in the core" });
       CURVES.forEach(([pts, c]) => k.line(pts.map(([v, y]) => [P.X(v), P.Y(y)]), k[c], 2.5));
-      const V = Vof(AC, 633); k.line([[P.X(V), P.Y(0)], [P.X(V), P.Y(1)]], k.soft, 1.5, [5, 5]);
-      for (const [v, y, str, c] of [[1.55, 0.34, "1st", GOLD], [3.0, 0.24, "2nd", CYAN], [4.45, 0.33, "3rd", k.soft], [5.45, 0.22, "4th", RED]]) k.text(str, P.X(v), P.Y(y), { align: "center", c, size: 16, bold: true });
-      k.foot("repeats every " + q.beat.toFixed(2) + " mm", "here: " + (Math.cos(2 * PI * z / q.beat) > 0.3 ? "leaning right" : Math.cos(2 * PI * z / q.beat) < -0.3 ? "leaning left" : "even"), "");
+      const V = Vof(AC, 633); k.line([[P.X(V), P.Y(0)], [P.X(V), P.Y(1)]], k.soft, 1.5, [5, 5]); k.text("this fibre", P.X(V) + 6, P.Y(0.08), { c: k.soft, size: 15 });
+      for (const [v, y, str, c] of [[1.55, 0.34, "1st", GOLD], [3.0, 0.24, "2nd", CYAN], [3.62, 0.47, "3rd", k.soft], [4.35, 0.22, "4th", RED]]) k.text(str, P.X(v), P.Y(y), { align: "center", c, size: 16, bold: true });
+      k.foot("repeats every " + q.beat.toFixed(2) + " mm", "here: " + (Math.cos(2 * PI * z / q.beat) > 0.3 ? "leaning up" : Math.cos(2 * PI * z / q.beat) < -0.3 ? "leaning down" : "even"), "");
     } });
 })();

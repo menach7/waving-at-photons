@@ -55,7 +55,7 @@ Much darker. For the same stress, glass answers about 28 times more weakly than 
 
 Side and rear windows of cars are often *tempered* glass. The hot pane is cooled quickly, which leaves its surfaces squeezed and its inside stretched. This locked-in stress makes the pane strong, and makes it break into small blunt pieces.
 
-Stress shows in polarised light. Glass makers measure it that way to check a tempered pane without breaking it. You can often see its pattern in a car window through polarised sunglasses.
+Stress shows in polarised light. Glass makers measure it that way to check a tempered pane without breaking it. You can often see its pattern in a car window through polarised sunglasses. Light from the sky is already partly polarised, so the sunglasses are the second filter. The pattern shows where the cooling was uneven.
 
 ### One spot, three colours
 
@@ -93,7 +93,7 @@ $C$ belongs to the material: $78\times10^{-12}$ per pascal for polycarbonate and
 
 ### 2. How much gets through
 
-In a thickness $t$ one swing falls behind by $\Delta n\,t$. With crossed filters at an angle $\alpha$ to the main stresses, the share that gets through is
+In a thickness $t$ one swing falls behind by $\Delta n\,t$. With crossed filters at an angle $\alpha$ to the main stresses, the share of the light from the first filter that gets through the second is
 $$\sin^{2}2\alpha\;\sin^2\!\frac{\pi C(\sigma_1-\sigma_2)t}{\lambda}.$$
 :::
 

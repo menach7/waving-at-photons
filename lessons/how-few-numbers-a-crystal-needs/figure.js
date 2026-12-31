@@ -56,7 +56,7 @@
     k.box(L0, 56, R0 - L0, 414, k.paper); k.line([[L0, 56], [R0, 56], [R0, 470], [L0, 470], [L0, 56]], k.ink, 2);
     k.text("atoms at the middle, as a sketch", cx, 38, { align: "center", bold: true, size: 21 });
     const co = Math.cos(s.t * RAD), si = Math.sin(s.t * RAD);
-    const P = (x, y) => [cx + x * co + y * si, cy + (-x * si + y * co) * (1 - c)];        // turn by t, then squeeze
+    const P = (x, y) => [cx + x * co - y * si, cy + (x * si + y * co) * (1 - c)];        // turn by t, then squeeze
     const inside = (p) => Math.abs(p[0] - cx) <= W && Math.abs(p[1] - cy) <= H - 6;
     const bond = (p, q) => { if (inside(p) && inside(q)) k.line([p, q], k.soft, 2); };
     const N = 9;
@@ -78,7 +78,7 @@
     }
     const names = s.m === 0 ? [["gallium", k.violet], ["arsenic", k.cyan]] : [["silicon", k.gold], ["oxygen", k.red]];
     names.forEach(([t, col], i) => { k.dot(496 + 110 * i, 78, 7, col); k.text(t, 508 + 110 * i, 84, { size: 17 }); });
-    k.text("about 2 nm wide", 874, 84, { align: "right", c: k.soft, size: 17 });
+    k.text("about 3 nm wide", 874, 84, { align: "right", c: k.soft, size: 17 });
     k.line([[L0, 312], [R0, 312]], k.ink, 1.5);
     /* the two main directions of the change, and how strong it is */
     k.text("what the light meets", cx, 336, { align: "center", bold: true, size: 19 });
@@ -87,9 +87,9 @@
     const oval = (ra, rb) => Array.from({ length: 49 }, (_, i) => { const w = 2 * Math.PI * i / 48; return [ox + ra * Math.cos(w) * u[0] + rb * Math.sin(w) * v[0], oy + ra * Math.cos(w) * u[1] + rb * Math.sin(w) * v[1]]; });
     k.line(oval(r, r), k.soft, 1.5, [5, 5]); k.line(oval(r * (1 + q), r * (1 - q)), k.red, 3.5);
     if (a.lag > 0.5) k.line([[ox - 58 * u[0], oy - 58 * u[1]], [ox + 58 * u[0], oy + 58 * u[1]]], k.red, 2);
-    k.text("one swing falls behind", 625, 362, { size: 19 });
-    k.text("by " + a.lag.toFixed(0) + " nm", 625, 391, { size: 24, bold: true });
-    if (a.lag > 0.5) { k.text("long side: the slower swing,", 625, 424, { size: 17, c: k.soft }); k.text((90 - Math.abs(a.tilt / RAD)).toFixed(0) + "° from the press", 625, 448, { size: 17, c: k.soft }); }
+    k.text("one swing falls behind", 610, 362, { size: 19 });
+    k.text("by " + a.lag.toFixed(0) + " nm", 610, 391, { size: 24, bold: true });
+    if (a.lag > 0.5) { k.text("long side: the slower swing,", 610, 424, { size: 17, c: k.soft }); k.text((90 - Math.abs(a.tilt / RAD)).toFixed(0) + "° from the press", 610, 448, { size: 17, c: k.soft }); }
     k.text("squeeze drawn 1000 times too large", cx, 494, { align: "center", c: k.soft, size: 17 });
   }
 

@@ -10,7 +10,7 @@
 
   Lab("fig1", { h: 560, animate: true, label: "A green laser pointer opened: a chip laser, a laser crystal, a doubling crystal and a filter; inside the doubling crystal an electron in a bowl, its swing in time and the parts of the swing",
     say: (s) => (s.m ? "Salt or glass" : "KTP") + ": the part that swings twice as fast is " + Math.round(100 * ratio(s)) + " percent of the part that keeps time with the light.",
-    find: [["In KTP, make the doubled part at least 10% of the part that keeps time with the light.", (s) => s.m === 0 && ratio(s) >= 0.1],
+    find: [["In KTP, make the doubled part at least 10% of the part that keeps time with the light.", (s) => s.m === 0 && Math.round(100 * ratio(s)) >= 10],
       ["With salt or glass, turn the light up full, and look for a doubled part.", (s) => s.m === 1 && +s.A > 0.95]],
     controls: [{ name: "m", label: "Doubling crystal", options: ["KTP", "Salt or glass"], value: 0 },
       { name: "A", label: "Light", min: 0.1, max: 1, step: 0.01, value: 0.4, show: (v) => Math.round(100 * v) + "%" },
@@ -44,10 +44,10 @@
       /* ---- push and swing in time ---- */
       const tr = (f, col, lw, dash) => { const p = []; for (let i = 0; i <= 120; i++) { const ph = w - (120 - i) / 120 * 4 * Math.PI; p.push([300 + i * 2.4, 390 - 62 * f(ph)]); } k.line(p, col, lw, dash); };
       k.line([[300, 390], [588, 390]], k.line_, 1.5);
-      tr((p) => A * Math.cos(p), k.soft, 2, [6, 5]);
-      tr((p) => A * Math.cos(p) + c * A * A * Math.cos(p) * Math.cos(p), k.red, 3.5);
-      k.dot(588, 390 - 62 * x, 6, k.red);
-      k.text("in time", 444, 272, { align: "center", bold: true, size: 19 }); k.text("dashed: the push    red: the swing", 444, 538, { align: "center", c: k.soft, size: 16 });
+      tr((p) => A * Math.cos(p), k.red, 2, [6, 5]);      // the colours of the bowl: red the push, blue the electron
+      tr((p) => A * Math.cos(p) + c * A * A * Math.cos(p) * Math.cos(p), k.cyan, 3.5);
+      k.dot(588, 390 - 62 * x, 6, k.cyan);
+      k.text("in time", 444, 272, { align: "center", bold: true, size: 19 }); k.text("dashed red: the push    blue: the swing", 444, 538, { align: "center", c: k.soft, size: 16 });
       /* ---- the parts of the swing ---- */
       const P = parts(s);
       k.text("the swing is made of", 740, 272, { align: "center", bold: true, size: 19 });
@@ -60,9 +60,9 @@
   const Pof = (s) => Math.pow(10, +s.u), G = (P) => P * share(P), gain = (s) => G(2 * Pof(s)) / G(Pof(s));
   const watts = (P) => (P < 9.95 ? P.toFixed(1) : P.toFixed(0)) + " W";
   Lab("fig2", { split: 481, h: 440, animate: true, label: "Photons going into the crystal, two infrared for each green; the share turned green, and the green power, against the infrared power",
-    say: (s) => watts(Pof(s)) + " of infrared in, " + Math.round(100 * share(Pof(s))) + " percent comes out green. Twice the power gives " + gain(s).toFixed(1) + " times the green.",
+    say: (s) => watts(Pof(s)) + " of infrared in, " + (100 * share(Pof(s))).toFixed(share(Pof(s)) < 0.01 ? 1 : 0) + " percent comes out green. Twice the power gives " + gain(s).toFixed(1) + " times the green.",
     find: [["Turn at least half of the infrared into green.", (s) => share(Pof(s)) >= 0.5],
-      ["Find a power where twice as much gives nearly four times the green: 3.8 or more.", (s) => gain(s) >= 3.8]],
+      ["Find a power where twice as much gives nearly four times the green: 3.8 or more.", (s) => +gain(s).toFixed(1) >= 3.8]],
     controls: [{ name: "u", label: "Infrared power", min: -1, max: 2.3, step: 0.01, value: 1, show: (v) => watts(Math.pow(10, v)) }],
     draw(k, s, t) {
       const P = Pof(s), f = share(P);

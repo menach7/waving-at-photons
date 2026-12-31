@@ -19,7 +19,7 @@ Tiny fast particles are shot at a leaf of gold. Nearly all go straight through. 
 ::: fig
 <div id="fig1"></div>
 
-[Left, seen from above: a source, a thin gold leaf, and a screen that shows where each particle lands. The real screen was a small one, turned round the leaf. Right: one gold nucleus and one particle, to scale. The balls are only a picture of the nucleus. The atom around it is some 20 000 times wider and could not be drawn here. Distances are in femtometres (fm), a millionth of a millionth of a millimetre. Energies are in MeV, a million electron volts.]{.soft}
+[Left, seen from above: a source, a thin gold leaf, and a screen that shows where each particle lands. The real screen was a small one, turned round the leaf. Right: one gold nucleus and the path of one particle, to scale; the particle's dot is drawn larger than it is. The balls are only a picture of the nucleus. The atom around it is some 20 000 times wider and could not be drawn here. Distances are in femtometres (fm), a millionth of a millionth of a millimetre. Energies are in MeV, a million electron volts.]{.soft}
 :::
 
 ::: txt
@@ -67,7 +67,7 @@ Send more and more, and watch the right half of the graph fill.
 
 ### Where it is used
 
-The same bounce is used today to find out what a material is made of. Particles come back from different kinds of atom with different energies, so their energies show which atoms are there, and how deep. This is *Rutherford backscattering*, used to find what lies at which depth, also in many layers.
+The same bounce is used today to find out what a material is made of. Particles come back from light atoms with less energy than from heavy ones, and this shows which atoms are there. They also lose energy on the way in and out, and this shows how deep the atoms lie. This is *Rutherford backscattering*, used to find what lies at which depth, also in many layers.
 :::
 :::::
 
@@ -99,7 +99,7 @@ Gold has $n=5.9\times10^{28}$ atoms in a cubic metre. For $t=0.4$ µm the share 
 
 The number arriving on a small patch of screen falls steeply with the angle, as
 $$\frac{1}{\sin^4(\theta/2)} .$$
-A patch at 30° gets 194 times as many as the same patch at 150°. Rutherford worked out this law in 1911 from the idea of a tiny charged middle. Geiger and Marsden counted flashes at many angles, and in 1913 showed that it holds.
+A patch at 30° gets 194 times as many as the same patch at 150°. The second figure counts something else: all particles in a whole ring round the beam, 10° wide. Near 180° these rings are small, so its curve falls faster there. Rutherford worked out this law in 1911 from the idea of a tiny charged middle. Geiger and Marsden counted flashes at many angles, and in 1913 showed that it holds.
 :::
 :::::
 

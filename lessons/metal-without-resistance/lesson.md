@@ -30,7 +30,7 @@ The magnet lies on the warm plate. Its field goes straight through.
 
 <details><summary>Check your guess</summary>
 
-It rises by itself and floats. At 92 K the plate throws the field out, and the squeezed lines lift the magnet.
+It rises by itself and floats. Below 92 K the plate throws the field out, and the squeezed lines lift the magnet.
 
 </details>
 
@@ -99,7 +99,7 @@ where $n=2n_p$ counts electrons. The solution falls as $e^{-x/\Lambda}$. For $n=
 
 ### 3. Lumps of field
 
-Go round the ring deep inside the metal, where no current flows. Then $\hbar\nabla\theta=q\vec A$. Once round, the phase must change by a whole number of turns, and $\oint\vec A\cdot d\vec l$ is the field through the ring, $\Phi$:
+Go round the ring deep inside the metal, where no current flows. Then $\hbar\nabla\theta=q\vec A$. Once round, the phase must change by a whole number of turns, and $\oint\vec A\cdot d\vec l$ is the *flux* $\Phi$ through the ring, which is field times area:
 $$2\pi N\hbar=2e\Phi\quad\Rightarrow\quad\Phi=N\frac h{2e}=N\times2.07\times10^{-15}\ \text{Wb}.$$
 :::
 
@@ -108,13 +108,13 @@ $$2\pi N\hbar=2e\Phi\quad\Rightarrow\quad\Phi=N\frac h{2e}=N\times2.07\times10^{
 
 No field enters the plate, so at its surface the lines run flat. The field above is the same as if a second magnet lay below, as in a mirror, pointing the other way.
 
-Two small magnets of moment $M$ in line, a distance $d$ apart, push with $3\mu_0M^2/2\pi d^4$. (Take the field $\mu_0M/2\pi d^3$ on the axis. Its slope times $M$ is the force.) With $d=2z$, where $z$ is the height of the middle of the magnet:
+Two small magnets of moment $M$ in line, a distance $d$ apart, push with $3\mu_0M^2/2\pi d^4$. (Take the field $\mu_0M/2\pi d^3$ on the axis. Its slope times $M$ is the force.) With $d=2z$, where $z$ is the height of the middle of the magnet and $m$ is now the mass of the magnet:
 $$F=\frac{3\mu_0M^2}{32\pi z^4}=mg\quad\Rightarrow\quad z=\left(\frac{3\mu_0M^2}{32\pi mg}\right)^{1/4}.$$
 The magnet of the copper pipe, $M=0.81$ A m² and 5.9 g, floats with its middle at 26 mm.
 
 ### 5. How cold is cold
 
-To break a pair takes an energy of about $3.5\,k_BT_c$. For niobium, $T_c=9.25$ K, that is 2.8 meV, a thousandth of a chemical bond. Microwaves with more than 680 GHz can do it. So can warmth.
+To break a pair takes an energy of about $3.5\,k_BT_c$. For niobium, $T_c=9.25$ K, that is 2.8 meV, a thousandth of a chemical bond. Far-infrared light with more than 680 GHz can do it. So can warmth.
 :::
 :::::
 

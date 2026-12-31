@@ -19,7 +19,7 @@ Two kinds of nucleus throw out the same kind of particle. One waits less than a 
 ::: fig
 <div id="fig1"></div>
 
-[Energy against distance from the middle of the nucleus. The thick line is the wall the particle meets, the dashed line its own energy. The wave is a sketch: outside it is really far smaller than can be drawn. Distances are in femtometres (fm), a millionth of a millionth of a millimetre.]{.soft}
+[Energy against distance from the middle of the nucleus. The thick line is the wall the particle meets, the dashed line its own energy. Energy is in MeV, millions of electron volts, the usual unit for one particle. The wave is a sketch: outside it is really far smaller than can be drawn. Distances are in femtometres (fm), a millionth of a millionth of a millimetre.]{.soft}
 :::
 
 ::: txt
@@ -51,7 +51,7 @@ Start with thorium and move the energy.
 ::: fig
 <div id="fig2"></div>
 
-[Measured half-lives against energy, and what the simple model gives. The energies are worked out from the masses of the nuclei before and after.]{.soft}
+[Measured half-lives against energy, and what the simple model gives. The grey line is for 86 protons only, so compare each red dot with the ring of its own nucleus. The energies are worked out from the masses of the nuclei before and after.]{.soft}
 :::
 
 ::: txt
@@ -83,14 +83,16 @@ The particle leaves the wall where $V$ equals its energy $E$, at $b=2Zke^2/E$. F
 
 ### 2. The chance at one knock
 
-With $R\approx9$ fm the radius of the nucleus and $x=R/b$,
-$$P\approx e^{-G},\quad G=\frac{2\sqrt{2mE}}{\hbar}\,b\left[\arccos\sqrt x-\sqrt{x(1-x)}\right].$$
+The wall starts where the alpha particle and what is left behind just touch, with their middles $R$ apart, about 9.3 fm for uranium-238. With $x=R/b$,
+$$P\approx e^{-G},$$
+$$\begin{aligned}G={}&\frac{2\sqrt{2mc^2E}}{\hbar c}\,b\\&\times\left[\arccos\sqrt x-\sqrt{x(1-x)}\right],\end{aligned}$$
+with $\hbar c=197.3\ \text{MeV fm}$. Here $m=m_\alpha A/(A+4)$, where $m_\alpha c^2=3727$ MeV for the alpha particle and $A$ counts the protons and neutrons left. It is a little less than $m_\alpha$, since what is left recoils.
 :::
 
 ::: txt
 ### 3. The half-life
 
-The particle knocks once each time it crosses the nucleus and back, with speed $v$:
+The particle knocks once each time it crosses from one side to the other, a distance $2R$, with speed $v$:
 $$T=\ln2\cdot\frac{2R/v}{P}.$$
 For $v$ we let it move inside as in a well 35 MeV deep.
 
@@ -109,7 +111,7 @@ Po is polonium, Ra radium, U uranium. A ns is a billionth of a second, d a day, 
 
 ### What this picture leaves out
 
-The alpha particle is taken as ready-made inside; in truth it has to form first. The wall has a sharp inner edge. The depth of the well is a choice, which changes the times a little and not by powers of ten. And a nucleus is not a ball with one alpha particle rattling in it.
+The alpha particle is taken as ready-made inside; in truth it has to form first. The wall has a sharp inner edge, and where it is put matters a lot: 5% nearer or farther changes the half-life about 5 to 7 times. The depth of the well is a choice too, which changes the times much less. And a nucleus is not a ball with one alpha particle rattling in it.
 
 ## Say it back
 

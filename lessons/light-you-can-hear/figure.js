@@ -8,7 +8,7 @@
   const lasts = (s) => 2 * (s.a / 1000) / CS * 1e6;                                  // microseconds
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")", BLUE = (a) => "rgba(40, 110, 220, " + a.toFixed(3) + ")";
   const sig = (x) => x >= 100 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x >= 0.1 ? x.toFixed(2) : String(+x.toPrecision(1));
-  const nice = (x) => { const e = Math.pow(10, Math.floor(Math.log10(x))); return [1, 2, 5, 10].map((v) => v * e).find((v) => v >= 1.15 * x); };
+  const nice = (x) => { const e = Math.pow(10, Math.floor(Math.log10(x))); return [1, 2, 5, 10, 20].map((v) => v * e).find((v) => v >= 1.15 * x); };
   const seeded = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   const BITS = (() => { const r = seeded(3); return Array.from({ length: 220 }, () => { const q = Math.sqrt(r()), a = 2 * Math.PI * r(); return [q * Math.cos(a), q * Math.sin(a), r()]; }); })();
   const circle = (cx, cy, rad) => Array.from({ length: 49 }, (_, i) => [cx + rad * Math.cos(i * Math.PI / 24), cy + rad * Math.sin(i * Math.PI / 24)]);
@@ -20,7 +20,7 @@
       { name: "a", label: "Its radius", min: 0.1, max: 1, step: 0.05, value: 0.5, show: (v) => (+v).toFixed(2) + " mm" },
       { name: "F", label: "Strength of the flash", min: 0.2, max: 5, step: 0.1, value: 1, show: (v) => (+v).toFixed(1) + " mJ/cm²" }],
     draw(k, s, t) {
-      const q = (t % 3) / 3, flash = q < 0.12, run = Math.max(0, (q - 0.08) / 0.62);  // the sound reaches the microphone when run = 1
+      const q = (t % 3) / 3, flash = q < 0.08, run = Math.max(0, (q - 0.08) / 0.62);  // the sound reaches the microphone when run = 1
       const dx = 150, dy = 205, mx = 370, rd = 5 + 9 * s.a, col = [k.red, k.cyan, k.ink][s.m], al = [0.95, 0.45, 0.95][s.m];
       /* ---- the set-up ---- */
       k.box(30, 130, 400, 140, k.cyan, 0.13); k.line([[30, 120], [30, 270], [430, 270], [430, 120]], k.ink, 2.5); k.line([[30, 130], [430, 130]], k.cyan, 1.5);
@@ -36,7 +36,7 @@
       k.text("20 mm of water", (dx + mx) / 2, 292, { align: "center", c: k.soft, size: 16 });
       Lab.parts.frame(k, [dx - rd - 4, dy - rd - 4, dx + rd + 4, dy + rd + 4], [466, 56], [466, 300]);
       /* ---- the drop, enlarged ---- */
-      const zx = 678, zy = 180, base = 26 + 62 * s.a, big = base * (1 + 0.05 * Math.max(0, Math.min(1, q / 0.1)) * (q < 0.75 ? 1 : Math.max(0, 1 - (q - 0.75) / 0.25)));
+      const zx = 678, zy = 180, base = 26 + 62 * s.a, big = base * (1 + 0.05 * Math.max(0, Math.min(1, (q - 0.08) / 0.1)) * (q < 0.75 ? 1 : Math.max(0, 1 - (q - 0.75) / 0.25)));
       k.box(466, 56, 424, 244, k.paper); k.box(468, 58, 420, 240, k.cyan, 0.08);
       k.dot(zx, zy, big, s.m === 1 ? "rgba(120, 190, 230, 0.35)" : s.m === 0 ? "rgba(190, 40, 50, 0.32)" : "rgba(90, 90, 100, 0.3)");
       k.line(circle(zx, zy, big), col, 2);
@@ -69,8 +69,9 @@
   const ns = (v) => Math.pow(10, v), sdOf = (v) => ns(v) / 1000 / 2.3548;          // flash length (width at half height) to standard deviation, µs
   const kept = (v) => { const sd = sdOf(v); let m = 0; for (let i = 0; i <= 600; i++) m = Math.max(m, blurred(-H - 3 * sd + i * (H + 3 * sd) / 600, sd)); return Math.min(1, m); };
   const say = (v) => ns(v) < 10 ? ns(v).toFixed(1) + " ns" : ns(v) < 1000 ? ns(v).toFixed(0) + " ns" : (ns(v) / 1000).toFixed(1) + " µs";
+  const share = (f) => f < 0.01 ? "under 1" : (100 * f).toFixed(1);                // one decimal: 89.7 must not read as 90
   Lab("fig2", { h: 440, foot: true, label: "The pulse from the same drop for longer and longer flashes: it is smeared out and grows fainter",
-    say: (s) => "A flash " + say(s.v) + " long gives " + Math.round(100 * kept(s.v)) + " percent of the loudest peak.",
+    say: (s) => "A flash " + say(s.v) + " long gives " + share(kept(s.v)) + " percent of the loudest peak.",
     find: [["Find the longest flash that still gives 90% of the peak.", (s) => kept(s.v) >= 0.9 && kept(+s.v + 0.05) < 0.9]],
     controls: [{ name: "v", label: "Length of the flash", min: 0, max: 4, step: 0.05, value: 1, show: (v) => say(v) }],
     draw(k, s) {
@@ -83,7 +84,7 @@
       /* the flash itself, drawn on the same time scale */
       const bar = (p.X(ns(s.v) / 1000) - p.X(0));
       k.box(p.X(0) - Math.min(760, bar) / 2, 52, Math.max(2, Math.min(760, bar)), 14, RED(0.8));
-      k.text("the flash, on the same time scale: " + say(s.v), p.X(0), 36, { align: "center", bold: true, size: 20 });
-      k.foot("peak: " + (f < 0.01 ? "under 1" : Math.round(100 * f)) + "%");
+      k.text("the flash, on the same time scale: " + say(s.v) + (bar > 760 ? " (longer than this graph)" : ""), p.X(0), 36, { align: "center", bold: true, size: 20 });
+      k.foot("peak: " + share(f) + "%");
     } });
 })();

@@ -87,7 +87,7 @@ This is the rule of [echoes in a cable](../echoes-in-a-cable/index.html), with a
 
 With $\sin\theta=n\sin\theta_t$, for light in air,
 $$r_s=\frac{\cos\theta-n\cos\theta_t}{\cos\theta+n\cos\theta_t},\qquad r_p=\frac{n\cos\theta-\cos\theta_t}{n\cos\theta+\cos\theta_t}.$$
-Here $s$ swings level with the surface and $p$ in the page. These are the *Fresnel equations*. The top of $r_p$ is zero when
+Here $s$ swings level with the surface, which is out of the page in the first figure, and $p$ in the page. These are the *Fresnel equations*, and the shares are $R_s=r_s^2$ and $R_p=r_p^2$. By custom $r_p$ counts the returning arrow the other way round: straight on, $r_s=-0.2$ and $r_p=+0.2$ for glass both mean that the field comes back flipped. The top of $r_p$ is zero when
 $$\tan\theta=n,$$
 at 56.3° for glass and 53.1° for water. With $\sin\theta=n\sin\theta_t$ this happens when $\theta+\theta_t=90^\circ$, so the returning ray would stand at right angles to the passing one. For glass the average is 8.9% at 60°, 39% at 80° and 90% at 89°.
 :::
@@ -141,7 +141,7 @@ At the special angle, what comes back from glass?
 
 ::::: two
 ::: txt
-**1.** Light swinging level with the glass meets a window at 80° from straight on. $n=1.5$. How much comes back from one face?
+**1.** Light meets a window at 80° from straight on. Its field swings out of the page of the first figure (the $s$ swing). $n=1.5$. How much comes back from one face?
 
 <details><summary>Worked answer</summary>
 

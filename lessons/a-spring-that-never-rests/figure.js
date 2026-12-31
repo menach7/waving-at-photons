@@ -7,8 +7,8 @@
 
   const smear = Object.assign(document.createElement("canvas"), { width: 221, height: 1 });
   Lab("fig1", { h: 500, foot: true, label: "Hydrogen chloride, two atoms on a spring, and its steps",
-    say: (s) => "Step " + s.n + ", energy " + (s.n + 0.5) + " times the size of a step. The chance has " + (s.n + 1) + (s.n ? " humps." : " hump, highest in the middle.") + " The particle is beyond the ends of an ordinary swing " + (100 * beyond(s.n)).toFixed(0) + " percent of the time. In hydrogen chloride the hydrogen then trembles by " + (jit(M[1]) * Math.sqrt(2 * s.n + 1)).toFixed(1) + " picometres.",
-    find: [["Find the step with exactly four places where it is never found.", (s) => s.n === 4], ["Bring the time spent beyond the ends below 6%.", (s) => beyond(s.n) < 0.06]],
+    say: (s) => "Step " + s.n + ", energy " + (s.n + 0.5) + " times the size of a step. The chance has " + (s.n + 1) + (s.n ? " humps." : " hump, highest in the middle.") + " The particle is beyond the ends of an ordinary swing " + (100 * beyond(s.n)).toFixed(1) + " percent of the time. In hydrogen chloride the hydrogen then trembles by " + (jit(M[1]) * Math.sqrt(2 * s.n + 1)).toFixed(1) + " picometres.",
+    find: [["Find the step with exactly four places where it is never found.", (s) => s.n === 4], ["Bring the time spent beyond the ends below 6%.", (s) => beyond(s.n) < 0.0595]],
     controls: [{ name: "n", label: "Step", min: 0, max: 14, step: 1, value: 0 }],
     draw(k, s) {
       const X = (x) => 450 + 68 * x, Y = (E) => 330 - 14 * E, e = Math.sqrt(2 * s.n + 1), xs = Array.from({ length: 701 }, (_, i) => -6.4 + i * 12.8 / 700);
@@ -27,19 +27,20 @@
       for (const [d, c] of [[-1, k.red], [0, k.violet], [1, k.red]]) { const q = pts.filter((_, i) => (d ? d * xs[i] > e : Math.abs(xs[i]) <= e + 0.02)); if (q.length > 1) k.area([[q[0][0], b], ...q, [q[q.length - 1][0], b]], c, d ? 0.7 : 0.35); }
       k.line(pts, k.violet, 3); k.line([[X(-6.4), b], [X(6.4), b]], k.soft, 1.5);
       const cl = xs.filter((x) => Math.abs(x) < e - 0.005).map((x) => [X(x), b - h / (Math.PI * Math.sqrt(e * e - x * x))]); k.g.save(); k.g.beginPath(); k.g.rect(0, b - 118, 900, 120); k.g.clip(); k.line(cl, k.soft, 2, [7, 6]); k.g.restore();
-      k.foot("beyond the ends of a ball's swing: " + (100 * beyond(s.n)).toFixed(0) + "% of the time (red)");
+      k.foot("beyond the ends of a ball's swing: " + (100 * beyond(s.n)).toFixed(1) + "% of the time (red)");
     } });
 
   const eV = (m) => m[2] * 1.239842e-4, up = (s) => Math.exp(-eV(M[s.m]) / (8.61733e-5 * s.T));
+  const lowest = (q) => (q < 5e-5 ? "more than 99.99" : (100 * (1 - q)).toFixed(q < 0.01 ? 2 : 0));      // percent on the lowest step; never 100, for some always climb
   Lab("fig2", { split: 526, h: 440, label: "Molecules shared out among their steps",
-    say: (s) => { const m = M[s.m]; return m[0] + " at " + s.T + " kelvin. One step is " + eV(m).toFixed(3) + " electronvolts, or light of " + (1e4 / m[2]).toFixed(1) + " micrometres" + (s.m === 0 || s.m === 3 ? ", but it takes in none. " : ". ") + (100 * (1 - up(s))).toFixed(up(s) < 0.001 ? 2 : 0) + " percent are on the lowest step. The atoms tremble by " + (100 * jit(m) / m[3]).toFixed(1) + " percent of their distance."; },
+    say: (s) => { const m = M[s.m]; return m[0] + " at " + s.T + " kelvin. One step is " + eV(m).toFixed(3) + " electronvolts, or light of " + (1e4 / m[2]).toFixed(1) + " micrometres" + (s.m === 0 || s.m === 3 ? ", but it takes in none. " : ". ") + "On the lowest step are " + lowest(up(s)) + " percent of the molecules. There the atoms tremble by " + (100 * jit(m) / m[3]).toFixed(1) + " percent of their distance."; },
     find: [["Find a molecule with a third of its members above the lowest step at room temperature.", (s) => Math.abs(s.T - 300) <= 20 && up(s) > 0.3], ["Heat carbon monoxide until one in ten has climbed.", (s) => s.m === 2 && Math.abs(up(s) - 0.1) < 0.012]],
     controls: [{ name: "m", label: "Molecule", options: M.map((q) => q[0]), value: 2 }, { name: "T", label: "Temperature", min: 20, max: 3000, step: 10, value: 300, show: (v) => v + " K" }],
     draw(k, s) {
       const m = M[s.m], q = up(s); let left = 100;
-      for (let n = 0; n < 8; n++) { const y = 370 - 44 * n, c = n === 7 ? left : Math.min(left, Math.round(100 * (1 - q) * q ** n)); left -= c; k.line([[40, y], [520, y]], k.soft, 2); for (let i = 0; i < c; i++) k.dot(48 + (i % 50) * 9.5, y - 9 - 11 * Math.floor(i / 50), 4, k.violet); }
+      for (let n = 0; n < 8; n++) { const y = 370 - 44 * n, c = n === 7 ? left : Math.round(100 * (1 - q ** (n + 1))) - (100 - left); left -= c; k.line([[40, y], [520, y]], k.soft, 2); for (let i = 0; i < c; i++) k.dot(48 + (i % 50) * 9.5, y - 9 - 11 * Math.floor(i / 50), 4, k.violet); }
       k.text("lowest step", 40, 396, { c: k.soft, size: 18 }); k.text("8th step and above", 40, 32, { c: k.soft, size: 18 });
       const row = (y, a, b) => { k.text(a, 570, y, { c: k.soft, size: 18 }); k.text(b, 570, y + 28, { bold: true, size: 22 }); };
-      const two = s.m === 0 || s.m === 3; row(70, two ? "size of one step, as light" : "light that lifts it one step", (1e4 / m[2]).toFixed(1) + (two ? " µm (but it takes in none)" : " µm, infrared")); row(150, "distance between the atoms", m[3].toFixed(0) + " pm"); row(230, "tremble on the lowest step", jit(m).toFixed(1) + " pm, or " + (100 * jit(m) / m[3]).toFixed(1) + "%"); row(310, "on the lowest step", (100 * (1 - q)).toFixed(q < 0.001 ? 2 : 0) + "%");
+      const two = s.m === 0 || s.m === 3; row(70, two ? "size of one step, as light" : "light that lifts it one step", (1e4 / m[2]).toFixed(1) + (two ? " µm (but it takes in none)" : " µm, infrared")); row(150, "distance between the atoms", m[3].toFixed(0) + " pm"); row(230, "tremble on the lowest step", jit(m).toFixed(1) + " pm, or " + (100 * jit(m) / m[3]).toFixed(1) + "%"); row(310, "on the lowest step", lowest(q) + "%");
     } });
 })();

@@ -19,7 +19,7 @@ A glass ring takes in light only in narrow ranges of colour. Each is called a *l
 ::: fig
 <div id="fig1"></div>
 
-[A laser's colour is swept across the line of a ring. Power is how far the line would move, in half-widths of the line, with the ring full. Dashed: a part the ring cannot stay on. The set-up is a drawing, not to scale, with the gap set so that a full ring takes all the light.]{.soft}
+[A laser's colour is swept across the line of a ring. Power is how far the line would move, in half-widths of the line, with the ring full; near 0 the light is too weak to warm it. The light in the ring is drawn as a share of the most it can hold at that power. Dashed: a part the ring cannot stay on. The set-up is a drawing, not to scale, with the gap set so that a full ring takes all the light.]{.soft}
 :::
 
 ::: txt
@@ -45,7 +45,7 @@ Sweep both ways. Then turn **Power** down and do it again.
 
 **Coming back, you meet it late.** From the long side the line moves towards the laser. They rush past each other: the ring fills suddenly. From there on it follows the same warmed curve as on the way out, back down.
 
-**It holds itself on the laser.** On the pushing side a small slip corrects itself. If the laser creeps towards the line, the ring warms and the line moves away again. No electronics are needed, though a long slow drift still wins. On the other side the same slip runs away. Combs of colours are usually started on the pushing side: [A ruler made of light](../a-ruler-made-of-light/index.html). Combs that make short pulses sit on the other side, which is harder to reach.
+**It holds itself on the laser.** On the pushing side a small slip corrects itself. If the laser creeps towards the line, the ring warms and the line moves away again. No electronics are needed, though a long slow drift still wins. Past the top, on the part drawn dashed, the same slip runs away. Combs of colours are usually started on the pushing side: [A ruler made of light](../a-ruler-made-of-light/index.html). Combs that make short pulses sit on the other side, which is harder to reach.
 
 **Another effect, much faster.** Bright light also changes the glass at once: the *Kerr effect*. It leans the line the same way, and it is what makes a comb's new colours. Heat is far slower, yet in a slow sweep it usually wins.
 
@@ -65,7 +65,7 @@ The ring stays at one warmth only where heat in equals heat out: where the two l
 
 <details><summary>Check your guess</summary>
 
-No. From the lowest and highest it comes back. From the middle one it runs away, up or down, to one of the others.
+No. From the lowest and highest it comes back. From the middle one it runs away, up to the highest. Nudge it colder instead, and it runs down to the lowest.
 
 </details>
 
@@ -85,7 +85,7 @@ At 1550 nm that is 11.5 pm, or 1.44 GHz, per degree. With $Q=10^7$ a line is 19 
 
 ### 2. The steady state
 
-Let $x$ be the laser's distance from the cold line and $y$ the light in the ring, 1 at most. The warming moves the line by $p\,y$, so
+Let $x$ be the laser's distance from the cold line and $y$ the light in the ring, as a share of the most it can hold at this power: 1 at most. The warming moves the line by $p\,y$, so
 $$y=\frac{1}{1+(x-py)^2},$$
 with $x$ and $p$ in half-widths.
 :::
@@ -142,7 +142,7 @@ The two sweeps give different curves. What does it mean?
 ::: quiz
 You double the power of a leaning line. What happens to its top?
 
-- It grows taller at the same colour. -> The top also moves.
+- It only grows taller, at the same colour. -> The ring does hold more light, but the top also moves.
 - It moves farther to longer waves. => More light means more warming, so the line moves farther.
 - It moves back to the cold colour. -> Heat only moves it away from there.
 :::
@@ -165,7 +165,7 @@ $0.10\times11.5=1.15$ pm. The width is $1550\ \text{nm}/10^7=0.155$ pm, so it mo
 
 <details><summary>Worked answer</summary>
 
-The width is 0.0155 pm, which is $0.0155/11.5=0.00134$ degrees. One hundredth of that is $1.3\times10^{-5}$ degrees.
+The width is 0.0155 pm, which is $0.0155/11.5=0.00135$ degrees. One hundredth of that is $1.3\times10^{-5}$ degrees.
 
 </details>
 :::

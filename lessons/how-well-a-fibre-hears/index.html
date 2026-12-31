@@ -31,7 +31,7 @@
 <div id="fig1">
 
 </div>
-<p><span class="soft">Left: the trench and the box, with two sources on the ground, and below them the signal against the distance between the marks. Right: 40 m of the fibre, with the wave of the ground in it and two marks. The wave is shown far slower than real.</span></p>
+<p><span class="soft">Left: the trench and the box, with a source on the ground, and below them the sum between the two marks now. Right: 40 m of the fibre, with the wave of the ground in it and the two marks, and below it the signal against the distance between the marks. The wave is shown far slower than real.</span></p>
 </div>
 <div class="txt">
 <p>The box compares the echoes from two points of the fibre. The length between them is the <em><button type="button" class="word" popovertarget="word-0">gauge length</button></em>. The ground’s wave stretches some of that length and squeezes some, and the box hears only the sum.</p>
@@ -63,7 +63,7 @@ Check your guess
 <div id="fig2">
 
 </div>
-<p><span class="soft">What the box reads along 100 m of fibre when two sources shake the ground, one weak. The red bar is the piece of fibre heard at one moment, drawn to the same scale. A simple model, with made-up noise. The marks are taken to be close together.</span></p>
+<p><span class="soft">What the box reads along 100 m of fibre when two sources shake the ground, one weak. The red bar is the piece of fibre heard at one moment, drawn to the same scale. A simple model, with made-up noise. The marks are taken to be close together, to show the blur of the flash alone. In a real fibre, marks closer than the red bar give a weaker signal, so they are set at least that far apart.</span></p>
 </div>
 <div class="txt">
 <p>A short flash separates places well. But it brings back little light, so the noise is large.</p>
@@ -92,8 +92,8 @@ For 10 km that is 5.1 kHz, for 50 km 1.02 kHz.</p>
 <h3>2. What the two marks feel</h3>
 <p>A wave of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo>=</mo><mi>v</mi><mi>/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\Lambda=v/f</annotation></semantics></math> stretches the fibre by a share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> at most. Adding it up over a gauge length <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>,</span> the largest signal is
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>G</mi><mspace width="0.167em"></mspace><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>G</mi><mi>/</mi><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><mrow><mi>π</mi><mi>G</mi><mi>/</mi><mi mathvariant="normal">Λ</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\varepsilon G\,\frac{|\sin(\pi G/\Lambda)|}{\pi G/\Lambda}.</annotation></semantics></math>
-The shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>x</mi><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x/x</annotation></semantics></math> is called <em><button type="button" class="word" popovertarget="word-1">sinc</button></em>.
-It is nothing when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi mathvariant="normal">Λ</mi><mo>,</mo><mn>2</mn><mi mathvariant="normal">Λ</mi><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">G=\Lambda,2\Lambda,\dots</annotation></semantics></math> and largest when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi mathvariant="normal">Λ</mi><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi mathvariant="normal">Λ</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">G=\Lambda/2,3\Lambda/2,\dots</annotation></semantics></math></p>
+The fraction is the share that is left after the sum. Its shape, <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo><mspace width="0.17em"/></mrow><mi>x</mi><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x/x</annotation></semantics></math>,</span> is called <em><button type="button" class="word" popovertarget="word-1">sinc</button></em>.
+The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> in front cancels the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> below, so the signal is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Λ</mi><mi>/</mi><mi>π</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>G</mi><mi>/</mi><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">\varepsilon\,(\Lambda/\pi)\,|\sin(\pi G/\Lambda)|</annotation></semantics></math>. This signal is nothing when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi mathvariant="normal">Λ</mi><mo>,</mo><mn>2</mn><mi mathvariant="normal">Λ</mi><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">G=\Lambda,2\Lambda,\dots</annotation></semantics></math> and largest when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi mathvariant="normal">Λ</mi><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi mathvariant="normal">Λ</mi><mi>/</mi><mn>2</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">G=\Lambda/2,3\Lambda/2,\dots</annotation></semantics></math></p>
 <p><strong>How faint?</strong> If the noise turns the echo’s arrow by 0.01 radians over 10 m, the smallest strain that shows is <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.1\times10^{-10}</annotation></semantics></math>.</span></p>
 </section>
 </div>
@@ -117,7 +117,7 @@ One possible answer
 <h2 id="try-it-on-paper">Try it on paper</h2>
 <div class="two">
 <div class="txt">
-<p><strong>1.</strong> Two sounds 2.0 m apart must be told apart, with marks closer than that. How long may the flash be?</p>
+<p><strong>1.</strong> Two sounds 2.0 m apart must be told apart, with marks 2.0 m apart. How long may the flash be?</p>
 <details>
 <summary>
 Worked answer

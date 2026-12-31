@@ -30,7 +30,7 @@ Press **Drop again** and watch the two magnets. The left pipe is plastic, the ri
 
 <details><summary>Check your guess</summary>
 
-It falls three times slower. A thicker wall carries more current, and the current is what holds the magnet back.
+In this simple picture of a thin wall, it falls three times slower. At the same speed a thicker wall carries more current, and the current is what holds the magnet back. So a slower fall is enough to carry its weight.
 
 </details>
 
@@ -62,7 +62,7 @@ No. If the magnet stops, the currents stop, and then nothing holds it. It settle
 :::
 
 ::: txt
-Follow the magnet through a single ring of the pipe.
+Follow the magnet through a single ring of the pipe. Each place of the slider is one moment of a steady fall: minus is above the ring, plus is below it.
 
 The field through the ring is strongest when the magnet is right in the middle. But there the push on the charges is **zero**, because for that moment the field is not changing.
 
@@ -117,7 +117,7 @@ It gets to this speed in a time $M/b=5$ ms, so you never see it speed up.
 
 ### What this picture leaves out
 
-The magnet here is a point, but a real one nearly fills the pipe. The currents also make a little field of their own that acts back on themselves. This matters only for fast magnets and thick walls.
+The magnet here is a point, but a real one nearly fills the pipe. The wall is taken as thin. The outer layers of a thick wall are farther from the magnet and brake it less: at 3 mm the drag is only about half of what is worked out here. The currents also make a little field of their own that acts back on themselves. This matters only for fast magnets and thick walls.
 
 ## Say it back
 

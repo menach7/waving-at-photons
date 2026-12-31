@@ -20,7 +20,7 @@ Each mirror lets only 1% of the light through. How can two of them, one behind t
 ::: fig
 <div id="fig1"></div>
 
-[A laser's light comes from the left. In the middle is the sum of all the trips between the mirrors, drawn slowed down, with its largest height as a faint line; the violet glow is how bright it is there. A real gap holds thousands of waves, not twenty. These mirrors lose no light.]{.soft}
+[A laser's light comes from the left. In the middle is the sum of all the trips between the mirrors, drawn slowed down, with its largest height as a faint line; the violet glow is how bright it is there. A real gap holds thousands of waves, not ten. These mirrors lose no light.]{.soft}
 :::
 
 ::: txt
@@ -64,7 +64,7 @@ This pair of mirrors is called a *Fabry-Perot cavity*. It needs light that keeps
 ::: fig
 <div id="fig2"></div>
 
-[Two mirrors 5 mm apart. The colours that fit make narrow lines, like the teeth of a comb.]{.soft}
+[Two mirrors 5 mm apart. The colours that fit make narrow lines, like the teeth of a comb. The width of a line is measured at half its height, where half the light gets through.]{.soft}
 :::
 
 ::: txt
@@ -98,7 +98,7 @@ For $L=5$ mm and 633 nm, $m$ is about 15 798.
 
 ### 2. Adding the trips
 
-Each mirror reflects the share $R$ of the power. In one round trip the wave is multiplied by $Re^{i\varphi}$, with $\varphi=2\pi\cdot2L/\lambda$. Through both mirrors passes $1-R$ of the first wave. All trips together send through the amplitude
+Each mirror reflects the share $R$ of the power. Power goes as the square of the wave's height, so one mirror multiplies the height by $\sqrt R$ when it reflects and by $\sqrt{1-R}$ when it lets through. A round trip has two reflections, and the way through has two mirrors to pass. In one round trip the wave is multiplied by $Re^{i\varphi}$, with $\varphi=2\pi\cdot2L/\lambda$. Through both mirrors passes $1-R$ of the first wave. All trips together send through the amplitude
 $$(1-R)\left(1+Re^{i\varphi}+R^2e^{2i\varphi}+\dots\right)=\frac{1-R}{1-Re^{i\varphi}},$$
 leaving out a common phase. It is the same sum as in [Light in circles](../light-in-circles/index.html).
 
@@ -116,7 +116,7 @@ What leaves through the second mirror is the share $1-R$ of the forward light in
 
 ### 5. Spacing and width
 
-The lines are at $f=mc/2L$, so they are $c/2L$ apart: 30 GHz, or 40 pm near 633 nm. The spacing divided by the width of a line is the *finesse*:
+The lines are at $f=mc/2L$, so they are $c/2L$ apart: 30 GHz, or 40 pm near 633 nm. The spacing divided by the width of a line at half its height is the *finesse*:
 $$\mathcal F\approx\frac{\pi\sqrt R}{1-R}.$$
 It is 30 for $R=0.9$, 313 for $R=0.99$ and 3140 for $R=0.999$. At 99% a line is 96 MHz wide, or 0.13 pm.
 
@@ -151,7 +151,7 @@ When the waves fit, light builds up between the mirrors until as much leaves as 
 ::: quiz
 Two mirrors each let 1% of the light through. How much gets through the pair?
 
-- Always 1% of 1%, which is one part in ten thousand. -> That would be true if the trips did not add. Waves do add, and in step they build up.
+- Always 1% of 1%, which is one part in ten thousand. -> That would be true if light went straight through once and never came back for another trip. Here it runs to and fro, and the trips add up or cancel.
 - It depends on the colour: from almost nothing to all of it. => The colour sets whether the trips add in step or cancel.
 - Always 2%, one from each mirror. -> What gets through the second mirror must first have passed the first.
 :::

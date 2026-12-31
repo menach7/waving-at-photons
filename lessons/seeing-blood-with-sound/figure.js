@@ -21,13 +21,13 @@
   const seeded = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   const CELLS = (() => { const r = seeded(9); return Array.from({ length: 90 }, () => { const q = Math.sqrt(r()), a = 2 * Math.PI * r(); return [q * Math.cos(a), q * Math.sin(a), r()]; }); })();
   const circle = (cx, cy, rad) => Array.from({ length: 73 }, (_, i) => [cx + rad * Math.cos(i * Math.PI / 36), cy + rad * Math.sin(i * Math.PI / 36)]);
-  const WHAT = ["artery", "vein", "skin without blood"];
+  const WHAT = ["artery", "vein", "flesh without blood"];
 
   Lab("fig1", { h: 520, animate: true, warm: 1.2, label: "An arm in water inside a ring of sound detectors: each detector's arcs are added until the blood vessels show",
-    say: (s) => s.n + (s.n === 1 ? " detector" : " detectors") + " around the arm, light of " + NM[s.c] + " nanometres. " + (picture(s.n, s.c).clear >= 2 ? "The three vessels stand clear." : "False spots are still as strong as half a true one."),
+    say: (s) => s.n + (s.n === 1 ? " detector" : " detectors") + " around the arm, light of " + NM[s.c] + " nanometres. " + (s.n === 1 ? "The screen shows only arcs: one detector knows how far, not which way." : picture(s.n, s.c).clear >= 2 ? "The three vessels stand clear." : "False spots are still as strong as half a true one."),
     find: [["Use a single detector. What can it tell?", (s) => s.n === 1], ["Add detectors until the three vessels stand clear of false spots.", (s) => s.n > 1 && picture(s.n, s.c).clear >= 2]],
     controls: [{ name: "n", label: "Detectors", min: 1, max: 64, step: 1, value: 3, show: (v) => String(v) },
-      { name: "p", label: "Look closely at", options: ["Artery", "Vein", "Skin without blood"], value: 0 },
+      { name: "p", label: "Look closely at", options: ["Artery", "Vein", "Flesh without blood"], value: 0 },
       { name: "c", label: "Colour of light", options: ["750 nm", "850 nm"], value: 0 }],
     draw(k, s, t) {
       const cx = 220, cy = 268, S = 3.5, X = (m) => cx + m * S, Y = (m) => cy + m * S, q = (t % 2.4) / 2.4;
@@ -36,9 +36,13 @@
       k.dot(cx, cy, 34 * S, "rgba(214, 150, 120, 0.45)"); k.line(circle(cx, cy, 34 * S), k.ink, 1.5);
       k.dot(X(5), Y(14), 6 * S, "rgba(110, 100, 110, 0.4)"); k.line(circle(X(5), Y(14), 6 * S), k.ink, 1.5, [4, 3]);      // ringed, so it shows on the dark page
       for (const u of [-34, 0, 34]) k.arrow(cx + u, 106, cx + u, 142, q < 0.18 ? RED(1) : DARK(0.55), 3);
-      k.text("light", cx + 50, 134, { size: 17, c: k.soft });
+      k.text("light", cx + 44, 142, { size: 17, c: k.soft });      // inside the ring of detectors
       const det = ring(s.n), sz = s.n > 32 ? 7 : 10;
-      if (s.n <= 8) for (const d of det) V.forEach((v) => { const R = Math.hypot(d[0] - v.x, d[1] - v.y), a = Math.atan2(v.y - d[1], v.x - d[0]); k.line(Array.from({ length: 21 }, (_, i) => { const b = a - 0.28 + i * 0.028; return [X(d[0] + R * Math.cos(b)), Y(d[1] + R * Math.sin(b))]; }), k.violet, 1.3); });
+      if (s.n <= 8) {      // whole arcs, right across the arm: a detector does not know the direction
+        k.g.save(); k.g.beginPath(); k.g.arc(cx, cy, 34 * S, 0, 2 * Math.PI); k.g.clip();
+        for (const d of det) V.forEach((v) => k.line(circle(X(d[0]), Y(d[1]), Math.hypot(d[0] - v.x, d[1] - v.y) * S), k.violet, 1.3));
+        k.g.restore();
+      }
       V.forEach((v) => k.dot(X(v.x), Y(v.y), v.r * S, v.oxy > 0.9 ? RED(1) : DARK(1)));
       for (const d of det) k.box(X(d[0]) - sz / 2, Y(d[1]) - sz / 2, sz, sz, k.ink);
       k.text("arm in water", 30, 48, { size: 17, c: k.soft }); k.text("ring of " + s.n + (s.n === 1 ? " detector" : " detectors"), 30, 496, { size: 17, c: k.soft });
@@ -54,7 +58,8 @@
         k.dot(zx, zy, rad, RED(0.22)); k.line(circle(zx, zy, rad), v.oxy > 0.9 ? RED(1) : DARK(1), 4);
         for (let i = 0; i < CELLS.length; i++) { const [u, w, r] = CELLS[i]; k.dot(zx + u * (rad - 9), zy + w * (rad - 9), 7, r < v.oxy ? RED(0.95) : DARK(0.95)); }
         k.g.save(); k.g.beginPath(); k.g.rect(468, 90, 420, 176); k.g.clip();
-        for (let i = 0; i < 3; i++) { const rr = rad + 8 + ((q + i / 3) % 1) * 130; k.line(circle(zx, zy, rr), "rgba(75, 70, 200, " + (L * (1 - (rr - rad) / 150)).toFixed(3) + ")", 3); }
+        { const rr = rad + 8 + q * 130; k.line(      // one flash, one click
+circle(zx, zy, rr), "rgba(75, 70, 200, " + (L * (1 - (rr - rad) / 150)).toFixed(3) + ")", 3); }
         k.g.restore();
         k.text("oxygen " + Math.round(100 * v.oxy) + "%", 878, 236, { align: "right", size: 17, bold: true });
         k.text("loudness " + Math.round(100 * L), 878, 260, { align: "right", size: 17, bold: true });

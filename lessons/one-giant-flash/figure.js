@@ -60,7 +60,7 @@
       const step = sh === 1 ? (T > 80 ? 40 : T > 40 ? 10 : T > 16 ? 5 : 2) : hold === 3 ? 3 : 0.2;
       const g = k.plot({ x: 80, y: 332, w: 780, h: 200, xr: [0, T], yr: [0, 50], xt: Array.from({ length: Math.floor(T / step) + 1 }, (_, i) => +(i * step).toFixed(1)), yt: [0, 10, 20, 30, 40, 50], xl: sh === 1 ? "time (ns)" : "time (thousandths of a second)", yl: "number" });
       const n = 200, N = [], Q = []; for (let i = 0; i <= n; i++) { const p = at(s, i / n); N.push([g.X(T * i / n), g.Y(10 * p.n)]); Q.push([g.X(T * i / n), g.Y(10 * p.q)]); }
-      k.line([[g.X(0), g.Y(10)], [g.X(T), g.Y(10)]], k.soft, 1.5, [6, 5]); k.text("all an open laser can hold", g.X(T), g.Y(10) - 7, { align: "right", c: k.soft, size: 15 });
+      k.line([[g.X(0), g.Y(10)], [g.X(T), g.Y(10)]], k.soft, 1.5, [6, 5]); k.line([[350, 322], [374, 322]], k.soft, 1.5, [6, 5]); k.text("all an open laser can hold", 382, 328, { c: k.soft, size: 15 });      // named above the graph, where no curve runs
       k.line(N, GOLD, 3.5); if (sh === 1) k.line(Q, RED, 3.5);
       if (u < 0.999) k.line([[g.X(T * u), g.Y(0)], [g.X(T * u), g.Y(50)]], k.ink, 1.5);
       k.line([[636, 322], [660, 322]], GOLD, 3.5); k.text("lifted atoms", 668, 328, { size: 16 }); k.line([[784, 322], [808, 322]], RED, 3.5); k.text("light", 816, 328, { size: 16 });
@@ -81,8 +81,8 @@
         k.dot(g.X(+s.r), g.Y(Math.min(yr[1], val)), 7, k.ink);
       };
       panel(56, "share used (%)", [0, 100], [0, 25, 50, 75, 100], (p) => 100 * p.used, 100 * f.used);
-      panel(356, "length (photon stays)", [0, 20], [0, 5, 10, 15, 20], (p) => p.length, f.length);
-      panel(656, "height of the flash", [0, 2.5], [0, 0.5, 1, 1.5, 2, 2.5], (p) => p.peak, f.peak);
-      k.foot(Math.round(100 * f.used) + "% used, " + f.length.toFixed(1) + " stays long (about " + Math.round(f.length * STAY) + " ns), height " + f.peak.toFixed(2));
+      panel(356, "length (photon stays)", [0, 25], [0, 5, 10, 15, 20, 25], (p) => p.length, f.length);
+      panel(656, "flash height (× the limit)", [0, 2.5], [0, 0.5, 1, 1.5, 2, 2.5], (p) => p.peak, f.peak);
+      k.foot(Math.round(100 * f.used) + "% used, " + f.length.toFixed(1) + " stays long (about " + Math.round(f.length * STAY) + " ns), height " + f.peak.toFixed(2) + " × the limit");
     } });
 })();

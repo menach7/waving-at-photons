@@ -55,11 +55,11 @@ Stand a wire upright on a metal roof. The roof acts as a mirror and supplies the
 ::: fig
 <div id="fig2"></div>
 
-[How strongly the aerial sends in each direction, as a shape around the wire. Dashed: something that sends the same everywhere. The size of the shape is not the size of the wire.]{.soft}
+[How the aerial shares out its power between the directions, as a shape around the wire. The total power sent is the same at every length. Dashed: something that sends that power evenly everywhere. The size of the shape is not the size of the wire.]{.soft}
 :::
 
 ::: txt
-**Guess first.** You make the aerial longer. Does it send more and more to the side?
+**Guess first.** You make the aerial longer, but it sends out the same power in all. Does more and more of it go to the side?
 
 <details><summary>Check your guess</summary>
 
@@ -77,15 +77,15 @@ Turn the shape and look along the wire.
 ::: txt
 ### 1. Adding up the wire
 
-On a thin wire of half-length $l$ the current is close to $I_0\sin k(l-|z|)$, with $k=2\pi/\lambda$. Each bit of wire sends its own small wave. Far away they add to a field
+On a thin wire of half-length $l$ the current at a distance $z$ from the middle is close to $I_0\sin k(l-|z|)$, with $k=2\pi/\lambda$. Each bit of wire sends its own small wave. Far away they add to a field
 $$E\propto\frac{\cos(kl\cos\theta)-\cos kl}{\sin\theta}$$
-at the angle $\theta$ from the wire. $E$ is the field; the second figure draws its square, the power.
+at the angle $\theta$ from the wire. $E$ is the field; the second figure draws its square, the power, divided by its average over all directions.
 :::
 
 ::: txt
 ### 2. How much goes out
 
-The power sent is $\tfrac12 I^2R$, where $R$ is the *radiation resistance*. It is not heat: it counts power that leaves. A half-wave aerial has $R\approx73$ Ω and sends 1.64 times as much to the side as the same everywhere would. A short one of length $L$ has
+The power sent is $\tfrac12 I^2R$, where $I$ is the peak current at the middle, where the radio feeds the wire (not $I_0$), and $R$ is the *radiation resistance*. It is not heat: it counts power that leaves. A half-wave aerial has $R\approx73$ Ω and sends 1.64 times as much to the side as the same power spread evenly would. A short one of whole length $L=2l$ has
 $$R\approx20\pi^2\left(\frac{L}{\lambda}\right)^2\ \Omega,$$
 only 2 Ω at a tenth of a wave.
 :::
@@ -149,7 +149,7 @@ The wave is $300/433=0.69$ m long, so half is about **35 cm**.
 :::
 
 ::: txt
-**2.** An aerial 0.05 of a wave long has 5.0 Ω of ordinary resistance in its wire. What share of the power goes out?
+**2.** An aerial is 0.05 of a wave long. Measured at the middle, where it is fed, its losses act like 5.0 Ω of ordinary resistance. What share of the power that enters the aerial goes out?
 
 <details><summary>Worked answer</summary>
 

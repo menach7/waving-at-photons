@@ -99,7 +99,7 @@ Each length of glass counts $n$ times, so less glass saves $(n-1)$ times this.
 
 The extra length must be paid by the saved glass, at every $y$. The $y^2/2$ cancels:
 $$\frac1d+\frac1i=(n-1)\left(\frac1{R_1}+\frac1{R_2}\right)=\frac1f.$$
-All ways fit at once. That is the lens formula, with its *focal length* $f$. From very far away, $1/d=0$ and $i=f$.
+All ways fit at once. That is the lens formula, with its *focal length* $f$. From very far away, $1/d=0$ and $i=f$. If the light still spreads after the lens, it seems to come from a point in front of it. The distance $i$ to that point then counts as negative.
 :::
 
 ::: txt
@@ -118,13 +118,13 @@ $$D\,\frac{|s-i|}i.$$
 
 Even at the right place, the spot is not a point. A lens is a round hole, and [light spreads behind a hole](../squeeze-light-and-it-spreads/index.html):
 $$\text{radius}=1.22\,\frac{\lambda f}D.$$
-For a wide camera lens with $f/D=2$ and green light, this is 1.3 µm, about one dot of the camera chip.
+Here $\lambda$ is the length of the light's wave, and the thing is far away, so that $i=f$. For a wide camera lens with $f/D=2$ and green light of 0.55 µm, this is 1.3 µm, about one dot of the camera chip.
 :::
 :::::
 
 ### What this picture leaves out
 
-Step 1 holds for small $y$. Far from the middle, the ways through a round face no longer take equal times, and the picture gets soft at the edge. Also, $n$ is not the same for all colours, so red and blue meet at slightly different places. Good lenses use several pieces of glass to cancel both faults.
+Step 1 holds for small $y$. Far from the middle of the lens, the ways through a round face no longer take equal times, and the whole picture gets a little soft. Also, $n$ is not the same for all colours, so red and blue meet at slightly different places. Good lenses use several pieces of glass to cancel both faults.
 
 ## Say it back
 
@@ -184,7 +184,7 @@ $1/i=1/50-1/2000$, so $i=51.3$ mm, 1.3 mm further back than for the stars. Heigh
 
 <details><summary>Worked answer</summary>
 
-Light from 25 cm must seem to come from 1.0 m. Before the glasses the light spreads with strength $1/0.25=4$ per metre, afterwards it should be $1/1.0=1$ per metre. The lens must take away 3 per metre: $f=33$ cm. The shop calls this +3.
+Light from 25 cm must seem to come from 1.0 m, so $d=0.25$ m and $i=-1.0$ m. Before the glasses the light spreads with strength $1/0.25=4$ per metre, afterwards it should be $1/1.0=1$ per metre. The lens must take away 3 per metre: $f=33$ cm. The shop calls this +3.
 
 </details>
 :::

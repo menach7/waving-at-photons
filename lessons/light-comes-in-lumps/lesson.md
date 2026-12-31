@@ -20,7 +20,7 @@ Shine light on clean metal and electrons can jump out. This is the *photoelectri
 ::: fig
 <div id="fig1"></div>
 
-[Each streak is one photon. In this drawing every photon with enough energy frees one electron. In a real metal only a small share do. Electrons come out with different speeds. A red dot is one that the voltage turns back. Atoms are drawn to scale; the light and the freed electrons are not.]{.soft}
+[Each streak is one photon. In this drawing every photon with enough energy frees one electron. In a real metal only a small share do. Electrons come out with different speeds. The very slowest are left out here; in a real metal even a small negative voltage turns some back. A red dot is one that the voltage turns back. Ultraviolet (UV), which no eye sees, is drawn violet. Atoms are drawn to scale; the light and the freed electrons are not.]{.soft}
 :::
 
 ::: txt
@@ -42,7 +42,7 @@ More electrons come out each second, but not one of them is faster. Brightness s
 
 </details>
 
-Now make the **voltage** negative. The collector pushes the electrons back, and the slowest turn round first. When even the fastest cannot cross, the current stops. So that voltage tells you their energy. With sodium at 400 nm it stops at about −0.65 V, and the fastest electrons keep 0.64 eV.
+Now make the **voltage** negative. The collector pushes the electrons back, and the slowest turn round first. When even the fastest cannot cross, the current stops. So that voltage tells you their energy. With sodium at 400 nm it stops at about −0.65 V, and the fastest electrons keep 0.64 eV. (An *electronvolt*, eV, is the energy an electron gains or loses over one volt: $1.602\times10^{-19}$ J.)
 :::
 :::::
 
@@ -64,7 +64,7 @@ Now make the **voltage** negative. The collector pushes the electrons back, and 
 :::
 
 ::: txt
-Plot the energy of the fastest electrons against the frequency of the light. Every metal gives a straight line. The lines start at different places, because the price of leaving differs. But they all have **the same slope**, and that slope is Planck's constant $h$.
+Plot the energy of the fastest electrons against the frequency of the light, $f=c/\lambda$: the speed of light over the wavelength. It is counted in terahertz, THz, a million million swings each second. Every metal gives a straight line. The lines start at different places, because the price of leaving differs. But they all have **the same slope**, and that slope is Planck's constant $h$: 0.00414 eV for each THz, which is $4.14\times10^{-15}$ eV s or $6.63\times10^{-34}$ J s.
 
 Robert Millikan measured such lines and published the result in 1916. He had hoped to prove the idea wrong.
 

@@ -13,13 +13,13 @@
   const sound = (mW, km, R, z) => {
     const C = 1 - R, G = gain(mW, km), x = (1 - Math.exp(-ALPHA * z)) / (ALPHA * leff(km)), e = Math.exp(-G * C * x);
     const Is = C * R * e / (C + R - R * e);
-    return mW * Math.sqrt(Math.max(0, (C + Is) * Is)) * Math.exp(-ALPHA * z);
+    return mW * Math.sqrt(Math.max(0, (C + Is) * Is));      // the loss of the one light and of the other cancel in the product
   };
   const RED = (a) => "rgba(230, 40, 60, " + a.toFixed(3) + ")";
   const mw = (v) => (v >= 0.1 ? v.toFixed(1) : v >= 0.005 ? v.toFixed(2) : "0.00") + " mW";
 
   Lab("fig1", { h: 528, foot: true, animate: true, warm: 1, label: "A laser sends light into a long fibre on a drum, two meters read what comes out and what comes back, and the first metres enlarged show the sound",
-    say: (s) => { const R = back(gain(s.P, s.L)); return (+s.P).toFixed(1) + " milliwatts into " + s.L + " kilometres. " + Math.round(100 * R) + " percent comes back."; },
+    say: (s) => { const R = back(gain(s.P, s.L)); return (+s.P).toFixed(1) + " milliwatts into " + s.L + (+s.L === 1 ? " kilometre. " : " kilometres. ") + Math.round(100 * R) + " percent comes back."; },
     find: [["Start the loop: get more than a tenth of the light back.", (s) => back(gain(s.P, s.L)) > 0.1]],
     controls: [{ name: "P", label: "Light sent in", min: 0, max: 15, step: 0.1, value: 2, show: (v) => (+v).toFixed(1) + " mW" },
       { name: "L", label: "Length of fibre", min: 1, max: 50, step: 1, value: 20, show: (v) => v + " km" }],
@@ -31,7 +31,7 @@
       const cx = 250, cy = 152, rr = 58;
       for (let i = 0; i < 6; i++) { const q = []; for (let j = 0; j <= 48; j++) { const w = 2 * Math.PI * j / 48; q.push([cx + (rr - 4 * i) * Math.cos(w), cy + (rr - 4 * i) * Math.sin(w)]); } k.line(q, k.cyan, 1.5); }
       k.line([[190, 119], [215, 106]], k.cyan, 3);
-      k.text(s.L + " km of fibre on a drum", cx, 238, { align: "center", c: k.soft, size: 17 });
+      k.text(s.L + " km of fibre on a drum", cx + 14, 238, { align: "center", c: k.soft, size: 17 });
       k.line([[cx + 40, cy + 42], [390, 215], [390, 272]], k.cyan, 3); k.line([[138, 119], [138, 272]], k.cyan, 3);
       const at = (t % 2) / 1.6;
       if (at <= 1 && s.P > 0) { k.dot(88 + 102 * at, 119, 3 + 0.3 * s.P, RED(1)); if (going) k.dot(190 - 52 * at, 119, 3 + 0.3 * s.P * R, "rgba(200, 150, 30, 1)"); }
@@ -58,7 +58,7 @@
       k.text(size > 0.3 ? "strong, even stripes of sound" : going ? "stripes of sound growing" : "only the glass's faint hum", L0 + 12, 242, { size: 16, c: k.soft });
       k.line([[L0, 56], [R0, 56], [R0, 250], [L0, 250], [L0, 56]], k.ink, 2);
       /* ---- the loop ---- */
-      k.foot(going ? "the loop feeds itself" : "the loop dies out");
+      k.foot(going ? "the loop feeds itself" : "the loop is still too weak to notice");
       const box = (x, y, name, on) => { k.box(x - 66, y - 22, 132, 44, on ? k.gold : k.soft, on ? 0.35 : 0.14); k.line([[x - 66, y - 22], [x + 66, y - 22], [x + 66, y + 22], [x - 66, y + 22], [x - 66, y - 22]], k.ink, 1.5); k.text(name, x, y + 6, { align: "center", size: 18, bold: true }); };
       const w = going ? 4 : 1.5, col = going ? k.ink : k.soft;
       box(592, 336, "light back", going); box(808, 336, "light in", P > 0); box(808, 444, "beat", going); box(592, 444, "sound", going);
@@ -68,7 +68,7 @@
     } });
 
   Lab("fig2", { h: 420, foot: true, label: "Light out and light back against light sent into the fibre",
-    say: (s) => { const R = back(gain(s.P, s.L)); return (+s.P).toFixed(1) + " milliwatts into " + s.L + " kilometres: " + out(s.P, s.L, R).toFixed(1) + " comes out and " + (s.P * R).toFixed(1) + " comes back."; },
+    say: (s) => { const R = back(gain(s.P, s.L)); return (+s.P).toFixed(1) + " milliwatts into " + s.L + (+s.L === 1 ? " kilometre: " : " kilometres: ") + out(s.P, s.L, R).toFixed(1) + " comes out and " + (s.P * R).toFixed(1) + " comes back."; },
     find: [["Send half of the light back.", (s) => back(gain(s.P, s.L)) >= 0.5], ["Find a length that takes 15 mW with less than 1% sent back.", (s) => s.P >= 14.95 && back(gain(s.P, s.L)) < 0.01]],
     controls: [{ name: "P", label: "Light sent in", min: 0, max: 15, step: 0.1, value: 4, show: (v) => (+v).toFixed(1) + " mW" },
       { name: "L", label: "Length of fibre", min: 1, max: 50, step: 1, value: 20, show: (v) => v + " km" }],

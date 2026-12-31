@@ -53,7 +53,7 @@
       lit(k, c, 408, 80, 464, 110, 928, (u) => I(s, (2 * u - 1) * SEEN));
       for (const q of [-1, 1]) for (const y of [68, 190]) k.line([[X(q * sh) + 2 * q, y], [X(q * sh) + 2 * q, y + 12]], k.ink, 2);      // above and below, not over the light
       k.text("straight lines would stay in here", 640, 64, { c: k.soft, size: 18, align: "center" });
-      const p = k.plot({ x: 408, y: 250, w: 464, h: 170, xr: [-SEEN, SEEN], yr: [0, 1.05], yl: "brightness", xl: "place on the screen (mm)", xt: [-80, -40, 0, 40, 80] }); p.curve((x) => I(s, x), k.violet, 3, [], 1200);
+      const p = k.plot({ x: 408, y: 250, w: 464, h: 170, xr: [-SEEN, SEEN], yr: [0, 1.05], yl: "brightness (middle = 1)", xl: "place on the screen (mm)", xt: [-80, -40, 0, 40, 80] }); p.curve((x) => I(s, x), k.violet, 3, [], 1200);
       k.foot("bright middle: " + band(s).toFixed(0) + " mm wide");
     } });
 
@@ -61,14 +61,14 @@
   const airy = (u) => { u = Math.abs(u) * 20; const i = Math.floor(u); return i >= 600 ? 0 : J[i] + (J[i + 1] - J[i]) * (u - i); }, limit = (s) => 1.22 * 550e-9 / (s.D * 1e-3), apart = (s) => 1.5 / (s.d * 1000);
   const N = 300, H = 120, buf = Object.assign(document.createElement("canvas"), { width: N, height: H }), bg = buf.getContext("2d"), img = bg.createImageData(N, H);
   Lab("fig2", { h: 500, foot: true, label: "Two far headlights seen through a round opening",
-    say: (s) => "Opening " + s.D.toFixed(1) + " millimetres, headlights " + s.d + (s.d === 1 ? " kilometre away. They are " : " kilometres away. They are ") + (apart(s) / limit(s)).toFixed(2) + " times the limit apart. " + (apart(s) >= limit(s) ? "You can tell them apart." : "They merge into one."),
-    find: [["With an eye of 3 mm, find how far away they merge.", (s) => Math.abs(s.D - 3) < 0.06 && s.d >= 6.5 && s.d <= 7.1], ["Tell them apart from 30 km.", (s) => s.d >= 30 && apart(s) >= limit(s)]],
+    say: (s) => "Opening " + s.D.toFixed(1) + " millimetres, headlights " + s.d + (s.d === 1 ? " kilometre away. They are " : " kilometres away. They are ") + (apart(s) / limit(s)).toFixed(2) + " times the limit apart. " + (apart(s) >= limit(s) ? "You can tell them apart." : apart(s) > 0.8 * limit(s) ? "They are hard to tell apart." : "They merge into one."),
+    find: [["With an eye of 3 mm, find how far away you can only just tell them apart.", (s) => Math.abs(s.D - 3) < 0.06 && s.d >= 6.5 && s.d <= 7.1], ["Tell them apart from 30 km.", (s) => s.d >= 30 && apart(s) >= limit(s)]],
     controls: [{ name: "D", label: "Opening", min: 1, max: 40, step: 0.5, value: 3, show: (v) => v.toFixed(1) + " mm" }, { name: "d", label: "Distance", min: 1, max: 60, step: 0.1, value: 3, show: (v) => v.toFixed(1) + " km" }],
     draw(k, s) {
       const half = Math.max(1.4 * apart(s), 2.2 * limit(s)), q = Math.PI * s.D * 1e-3 / 550e-9, h = apart(s) / 2, one = (x, y) => airy(q * Math.hypot(x - h, y)) + airy(q * Math.hypot(x + h, y)), d = img.data, top = Math.max(one(h, 0), one(0, 0));
       for (let j = 0, i = 0; j < H; j++) for (let n = 0; n < N; n++, i++) { const v = Math.min(1, one((n + 0.5 - N / 2) / (N / 2) * half, (j + 0.5 - H / 2) / (N / 2) * half) / top) ** 0.6; d[4 * i] = 11 + 244 * v * v; d[4 * i + 1] = 13 + 236 * v; d[4 * i + 2] = 28 + 130 * v; d[4 * i + 3] = 255; }
       bg.putImageData(img, 0, 0); k.g.drawImage(buf, 125, 20, 650, 260); const p = k.plot({ x: 125, y: 300, w: 650, h: 130, xr: [-half, half], yr: [0, 1.05] }); p.curve((x) => airy(q * (x - h)) / top, k.cyan, 1.5, [5, 5]); p.curve((x) => airy(q * (x + h)) / top, k.cyan, 1.5, [5, 5]); p.curve((x) => one(x, 0) / top, k.violet);
-      k.foot(apart(s) >= limit(s) ? "Two lights" : apart(s) > 0.8 * limit(s) ? "Only just one" : "One light"); k.text("each picture is scaled to fit", 880, 454, { c: k.soft, size: 17, align: "right" });
+      k.foot(apart(s) >= limit(s) ? "Two lights" : apart(s) > 0.8 * limit(s) ? "Hard to tell apart" : "One light"); k.text("each picture is scaled to fit", 880, 454, { c: k.soft, size: 17, align: "right" });
     } });
 
   const RW = 300, RH = 220, sea = Lab.ripples(RW, RH), PX = 2.9, LW = 14;    // seen from above; the wave is LW pixels long

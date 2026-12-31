@@ -67,7 +67,7 @@
   const D = (L, th) => { const key = L.toFixed(2); if (!norm.has(key)) norm.set(key, simp((t) => Math.pow(F(L, t), 2) * Math.sin(t), 0, PI)); return 2 * Math.pow(F(L, th), 2) / norm.get(key); };
 
   Lab("fig2", { split: 451, h: 420, foot: true, turn: true, label: "The strength sent in each direction by a straight aerial, as a shape in space around the wire and as a slice through it",
-    say: (s) => "An aerial " + (+s.L).toFixed(2) + " waves long sends " + D(+s.L, PI / 2).toFixed(1) + " times as much to the side as something that sends the same everywhere.",
+    say: (s) => "An aerial " + (+s.L).toFixed(2) + " waves long sends " + D(+s.L, PI / 2).toFixed(1) + " times as much to the side as something that sends the same power evenly everywhere.",
     find: [["Find the length that sends most to the side.", (s) => Math.abs(+s.L - 1.25) <= 0.051],
       ["Make the pattern break into several beams.", (s) => +s.L >= 1.34]],
     controls: [{ name: "L", label: "Length", min: 0.1, max: 1.5, step: 0.05, value: 0.5, show: (v) => (+v).toFixed(2) + " waves" }],
@@ -87,6 +87,6 @@
       k.line(Array.from({ length: 73 }, (_, i) => [cx + unit * Math.cos(i * PI / 36), cy + unit * Math.sin(i * PI / 36)]), k.soft, 1.5, [5, 5]);
       for (const side of [-1, 1]) k.line(Array.from({ length: 181 }, (_, i) => { const th = i * PI / 180, r = unit * D(L, th); return [cx + side * r * Math.sin(th), cy - r * Math.cos(th)]; }), k.violet, 3);
       k.text("dashed: the same everywhere", cx, 396, { align: "center", c: k.soft, size: 15 });
-      k.foot("to the side: " + D(L, PI / 2).toFixed(2) + " times", "", "nothing along the wire");
+      k.foot("to the side: " + D(L, PI / 2).toFixed(2) + " times an even share", "", "nothing along the wire");
     } });
 })();

@@ -51,7 +51,7 @@ Making the parts of a path fit like this, so that nothing turns back, is called 
 
 ### The same trick with light
 
-Light also turns back where it goes from air into glass. Bare glass of index 1.52 sends back 4.3% at each face. Coat it with magnesium fluoride, index 1.38, a quarter of a wave thick, and only 1.3% comes back, for the colour the coating is made for. Coatings of this kind are used on camera lenses and many glasses, and several layers cut the echo further. The echoes cancel as they do in [a soap film](../colours-of-a-soap-film/index.html). An ultrasound probe has a matching layer on its face too.
+Light also turns back where it goes from air into glass. Bare glass of index 1.52 sends back 4.3% at each face. Coat it with magnesium fluoride, index 1.38, a quarter of a wave thick (of the wave inside the coating), and only 1.3% comes back, for the colour the coating is made for. Coatings of this kind are used on camera lenses and many glasses, and several layers cut the echo further. Two echoes can cancel in [a soap film](../colours-of-a-soap-film/index.html) too, but at another thickness: there only one echo is turned upside down, here both are. An ultrasound probe has a matching layer on its face too.
 
 ## One frequency
 
@@ -59,7 +59,7 @@ Light also turns back where it goes from air into glass. Bare glass of index 1.5
 ::: fig
 <div id="fig2"></div>
 
-[The same antenna, with the piece of 100 Ω and 0.50 m. The curve shows how much power comes back at each frequency.]{.soft}
+[The same antenna, with the piece of 100 Ω and 0.50 m. The antenna is taken as 200 Ω at every frequency; a real one changes with frequency. The curve shows how much power comes back at each frequency.]{.soft}
 :::
 
 ::: txt
@@ -99,7 +99,7 @@ all upside down against the first, so $r-r=0$. Each round trip in the piece mult
 
 For light going straight in, the refractive index $n$ plays the part of one over $Z$. The best coating between air ($n_1$) and glass ($n_2$) then has
 $$n=\sqrt{n_1n_2},$$
-a quarter of a wavelength thick. For glass of 1.52 that is 1.23. No hard coating has so low an index, so magnesium fluoride, 1.38, is a good second best.
+and is a quarter of the wavelength inside the coating thick, $\lambda/(4n)$ with $\lambda$ the wavelength in air. For glass of 1.52 that is 1.23. No hard coating has so low an index, so magnesium fluoride, 1.38, is a good second best.
 :::
 :::::
 
@@ -142,7 +142,7 @@ The piece was made for 100 MHz. At 200 MHz it
 ::: quiz
 The coating on a lens is about
 
-- a quarter of a wavelength of light thick. => Then the two echoes are half a wave apart.
+- a quarter of a wavelength thick, for the light inside it. => Then the two echoes are half a wave apart.
 - as thick as the lens. -> It is far thinner than a hair.
 - one wavelength thick. -> Then the two echoes would not be opposed.
 :::

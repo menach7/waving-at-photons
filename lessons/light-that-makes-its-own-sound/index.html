@@ -71,7 +71,7 @@ Check your guess
 </div>
 </div>
 <h3 id="a-limit-for-cables-and-lasers">A limit for cables and lasers</h3>
-<p>This sets how much light of one pure colour a long cable or a strong fibre laser can carry. The loop needs a colour sharper than the sound’s line, about 30 MHz wide. So builders spread the colour, by shaking the light’s wave quickly, or use a fibre with a wider core.</p>
+<p>This sets how much light of one pure colour a long cable or a strong fibre laser can carry. The loop is strongest for a colour sharper than the sound’s line, about 30 MHz wide. The wider the colour, the more light it takes to start. So builders spread the colour, by shaking the light’s wave quickly, or use a fibre with a wider core.</p>
 <h2 id="the-maths">The maths</h2>
 <div class="two">
 <div class="txt">
@@ -82,7 +82,7 @@ So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics>
 <h3 id="the-loss-along-the-way">2. The loss along the way</h3>
 <p>The light fades, so only an effective length counts:
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>e</mi><mi>f</mi><mi>f</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>α</mi><mi>L</mi></mrow></msup></mrow><mi>α</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">L_{eff}=\frac{1-e^{-\alpha L}}{\alpha}.</annotation></semantics></math>
-With 0.2 dB/km, 20 km count as 13.1 km.</p>
+Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> is the share lost in each kilometre. A loss of 0.2 dB/km is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.2</mn><mo>×</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>10</mn><mo>=</mo><mn>0.046</mn></mrow><annotation encoding="application/x-tex">\alpha=0.2\times\ln(10)/10=0.046</annotation></semantics></math> per km, so 20 km count as 13.1 km.</p>
 </div>
 <div class="txt">
 <h3 id="the-threshold">3. The threshold</h3>
@@ -94,7 +94,7 @@ With <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Mat
 </div>
 </div>
 <h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
-<p>The right side is a sketch: the real sound has stripes half a micrometre apart, and the beat runs far too fast to see. The sum for the two meters takes a faint start of one part in a thousand million, and treats the loss only through the effective length. Published values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> differ by a factor of about three from fibre to fibre and book to book, so take each threshold as a guide. The light here has one pure colour and a polarisation that wanders.</p>
+<p>The right side is a sketch: the real sound has stripes half a micrometre apart, and the beat runs far too fast to see. The sum for the light back takes a faint start of one part in a thousand million, and treats the loss only through the effective length. The light out also has the fibre’s full loss taken off. Published values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> differ by a factor of about three from fibre to fibre and book to book, so take each threshold as a guide. The light here has one pure colour and a polarisation that wanders.</p>
 <h2 id="say-it-back">Say it back</h2>
 <p>How does a little light coming back turn into most of it?</p>
 <details>
@@ -108,7 +108,7 @@ One possible answer
 </div>
 <h2 id="check-yourself">Check yourself</h2>
 <div class="quiz" role="group" aria-labelledby="ask1"><p id="ask1">1. What makes the sound grow?</p><details name="q1" data-ok><summary>The push of the beat of the two lights.</summary><p><strong>Yes.</strong> It runs along in step with the sound.</p></details><details name="q1"><summary>Heat from the light.</summary><p><strong>Not quite.</strong> This push is by the light itself.</p></details><details name="q1"><summary>A sound maker at the end.</summary><p><strong>Not quite.</strong> There is none: it starts from the glass’s hum.</p></details></div>
-<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. A much shorter fibre needs, for the loop to start,</p><details name="q2" data-ok><summary>more light.</summary><p><strong>Yes.</strong> The sound has less length to grow in.</p></details><details name="q2"><summary>less light.</summary><p><strong>Not quite.</strong> Less length means less growth.</p></details><details name="q2"><summary>the same light.</summary><p><strong>Not quite.</strong> The growth depends on the length.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. A much shorter fibre needs, for the loop to start,</p><details name="q2" data-ok><summary>more light.</summary><p><strong>Yes.</strong> The light coming back has less length to grow in.</p></details><details name="q2"><summary>less light.</summary><p><strong>Not quite.</strong> Less length means less growth.</p></details><details name="q2"><summary>the same light.</summary><p><strong>Not quite.</strong> The growth depends on the length.</p></details></div>
 <div class="quiz" role="group" aria-labelledby="ask3"><p id="ask3">3. Of the energy of the light sent back, the sound keeps</p><details name="q3" data-ok><summary>a very small part.</summary><p><strong>Yes.</strong> The sound’s pitch is far below the light’s.</p></details><details name="q3"><summary>about half.</summary><p><strong>Not quite.</strong> Then half the light would vanish.</p></details><details name="q3"><summary>all of it.</summary><p><strong>Not quite.</strong> Then nothing would come back.</p></details></div>
 <h2 id="try-it-on-paper">Try it on paper</h2>
 <div class="two">

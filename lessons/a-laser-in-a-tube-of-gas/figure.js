@@ -23,7 +23,7 @@
       k.box(52, Y - half, 280, 2 * half, "rgba(240, 90, 60, " + (0.12 + +s.I / 60) + ")"); k.line([[52, Y - half], [332, Y - half], [332, Y + half], [52, Y + half], [52, Y - half]], k.ink, 1.5);
       k.box(30, Y - 34, 10, 68, k.ink); k.box(342, Y - 34, 10, 68, k.ink);
       k.text("mirror", 35, Y + 54, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 368, Y + 54, { align: "center", c: k.soft, size: 16 });
-      k.text("glass tube: helium and neon", 192, Y - 44, { align: "center", c: k.soft, size: 16 });
+      k.text(x > 0 ? "glass tube: helium and neon" : "glass tube: neon only", 192, Y - 44, { align: "center", c: k.soft, size: 16 });
       k.line([[90, Y + half], [90, 186], [144, 186]], k.ink, 2); k.line([[300, Y + half], [300, 186], [276, 186]], k.ink, 2);
       k.line([[144, 168], [276, 168], [276, 204], [144, 204], [144, 168]], k.ink, 2); k.text("power supply", 210, 192, { align: "center", size: 16 });
       if (more) { k.line([[40, Y], [342, Y]], RED, 3); k.line([[352, Y], [440, Y]], RED, 4); }
@@ -46,13 +46,13 @@
       const step = (x0, x1, y, label, c) => { k.line([[x0, y], [x1, y]], c, 4); k.text(label, x0, y - 9, { size: 16 }); };
       step(50, 250, G, "helium at rest", HE); step(50, 250, UP + 6, "lifted: 20.62 eV", HE);
       step(460, 660, G, "neon at rest", NE); step(460, 660, UP, "upper: 20.66 eV", NE); step(460, 660, LO, "lower: 18.70 eV", NE); step(460, 660, W8, "waiting", NE);
-      k.arrow(110, G - 26, 110, UP + 16, k.soft, 3); k.text("electron hits", 120, 500, { size: 16, c: k.soft });
-      if (x > 0) { k.arrow(262, UP + 6, 448, UP, HE, 2 + 4 * Math.min(1, r.passed / 8)); k.text("a knock passes it on", 355, UP + 36, { align: "center", size: 16 }); }
+      k.arrow(650, G - 6, 650, LO + 6, k.soft, 2); k.text("electron hits neon", 664, 474, { size: 16, c: k.soft });      // straight to the lower step
+      if (x > 0) { k.arrow(110, G - 26, 110, UP + 16, k.soft, 3); k.text("electron hits", 120, 500, { size: 16, c: k.soft }); k.arrow(262, UP + 6, 448, UP, HE, 2 + 4 * Math.min(1, r.passed / 8)); k.text("a knock passes it on", 355, UP + 36, { align: "center", size: 16 }); }
       k.arrow(674, UP + 4, 674, LO - 6, RED, more ? 6 : 2); k.text("red light, 633 nm", 688, (UP + LO) / 2 + 6, { size: 17, bold: more });
       k.arrow(690, W8 + 2, 830, W8 + 2, k.soft, 2); k.text("to the wall", 700, W8 - 8, { size: 16, c: k.soft });
       const pile = (n, y, c) => { for (let i = 0; i < Math.min(60, n); i++) k.dot(476 + 8.6 * (i % 20), y + 11 + 10 * Math.floor(i / 20), 4, c); };
       pile(r.nUp, UP, NE); pile(r.nLow, LO, NE); pile(Math.min(40, Math.round(2 * r.waiting)), W8, k.soft);
-      k.foot(r.nUp + " up, " + r.nLow + " down: " + (more ? "light grows" : "light is swallowed"));
+      k.foot(r.nUp + " up, " + r.nLow + " down: " + (more ? "light grows" : r.nUp === r.nLow ? "light passes unchanged" : "light is swallowed"));
     } });
 
   /* ---- fig2: a sketch of gain against the width of the tube ---- */
@@ -66,10 +66,10 @@
     draw(k, s) {
       ({ gold: HE, cyan: NE, red: RED } = k);
       const w = +s.w, on = gain(w) >= +s.loss;
-      const g = k.plot({ x: 80, y: 46, w: 780, h: 250, xr: [1, 10], yr: [0, 2], xt: [1, 2, 4, 6, 8, 10], yt: [0, 0.5, 1, 1.5, 2], xl: "width of the tube (mm)", yl: "gain (1 = a 2 mm tube)" });
+      const g = k.plot({ x: 80, y: 46, w: 780, h: 250, xr: [1, 10], yr: [0, 2], xt: [1, 2, 4, 6, 8, 10], yt: [0, 0.5, 1, 1.5, 2], xl: "width of the tube (mm)", yl: "gain and loss (1 = the gain of a 2 mm tube)" });
       g.curve(gain, RED, 3.5, null, 300);
       k.line([[g.X(1), g.Y(+s.loss)], [g.X(10), g.Y(+s.loss)]], k.ink, 2, [7, 5]); k.text("mirror loss", g.X(10) - 18, g.Y(+s.loss) - 9, { align: "right", size: 16 });
       k.dot(g.X(w), g.Y(gain(w)), 8, on ? RED : k.soft);
-      k.foot(on ? "gain above loss: it lasers" : "gain below loss: dark");
+      k.foot(on ? "gain covers the loss: it lasers" : "gain below loss: dark");
     } });
 })();

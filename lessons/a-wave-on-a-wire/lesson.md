@@ -23,7 +23,7 @@ At a green light the cars start one after another, so the last one waits, though
 :::
 
 ::: txt
-A *coaxial* cable is a wire, the *core*, inside a metal tube, the *shield*, with an *insulation* between. The current goes out in the core and comes back in the shield. Time here is counted in *ns*, thousand millionths of a second.
+A *coaxial* cable is a wire, the *core*, inside a metal tube, the *shield*, with an *insulation* between. The current goes out in the core and comes back in the shield. Time here is counted in *ns*, billionths of a second.
 
 **Guess first.** You close the switch on a cable 20 m long. Does the lamp at the far end light at the very same moment?
 
@@ -96,7 +96,7 @@ For 250 nH and 100 pF in each metre (nanohenry, the unit for the coil, and picof
 
 ### What this picture leaves out
 
-A real front is a little rounded, and loses some strength on the way, mostly to the resistance of the metals. 50 Ω is not a loss: it only says how much current goes with a voltage in a running wave. When the front reaches the end, part of it can turn back: the next lesson.
+A real front is a little rounded, and loses some strength on the way, mostly to the resistance of the metals. 50 Ω is not a loss: it only says how much current goes with a voltage in a running wave. When the front reaches the end, part of it can turn back: the next lesson. In the first figure the lamp is chosen to fit each cable, so that nothing turns back: 50 Ω with solid plastic, about 61 Ω with foam and 75 Ω with air.
 
 ## Say it back
 

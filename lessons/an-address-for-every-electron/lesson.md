@@ -63,7 +63,7 @@ In a sodium street lamp a 3s electron is lifted to 3p. When it falls back it giv
 ::: txt
 The table falls into four blocks. An element's block is the letter of the part that was being filled when it was reached.
 
-**Guess first.** How wide is the d block, counted in boxes?
+**Guess first.** How wide is the d block, counted in elements?
 
 <details><summary>Check your guess</summary>
 

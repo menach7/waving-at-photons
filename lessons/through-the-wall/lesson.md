@@ -20,7 +20,7 @@ A ball without enough energy never crosses a hill. An electron without enough en
 ::: fig
 <div id="fig1"></div>
 
-[Exact solution for a flat wall 5 eV high. The moving curve is the wave. The shaded curve is the chance of finding the electron. The bumps on the left come from the wave meeting its own reflection. *One electron* is a lump of many energies round the chosen one. The fast ones get through more easily, and a few even lie above the wall, so its share is not the same as for the steady stream. The strip above shows one thing such a wall can be: a narrow empty gap between two pieces of metal.]{.soft}
+[Exact solution for a flat wall 5 eV high. The moving curve is the wave. In a steady stream, the shaded curve is the chance of finding the electron; in *One electron*, the shaded band is the wave's outline. The bumps on the left come from the wave meeting its own reflection. *One electron* is a lump of many energies round the chosen one. The fast ones get through more easily, and a few even lie above the wall, so its share is not the same as for the steady stream. The strip above shows one thing such a wall can be: a narrow empty gap between two pieces of metal.]{.soft}
 :::
 
 ::: txt
@@ -30,7 +30,7 @@ The electron comes from the left with less energy than the wall. Inside the wall
 
 <details><summary>Check your guess</summary>
 
-Far fewer. Each extra slice of wall cuts the wave by the same *factor*. Twice the thickness squares the chance, or cuts it even more: one in a hundred becomes one in ten thousand or fewer.
+Far fewer. Each extra slice of wall cuts the wave by the same *factor*. Factors multiply. With twice the thickness, for a 3 eV electron, one in a hundred becomes about one in forty thousand.
 
 </details>
 
@@ -62,11 +62,11 @@ No. The wave on the right has the same length as on the left, so the energy is t
 :::
 
 ::: txt
-Hold a sharp metal tip just above a metal surface. The gap is a wall. Move the tip away by a tenth of a nanometre, less than the size of an atom, and the current falls about nine times.
+Hold a sharp metal tip just above a metal surface. The gap is a wall. Its height is the *work function* (the slider in the figure): the energy needed to pull an electron out of the metal. Move the tip away by a tenth of a nanometre, less than the size of an atom, and the current falls about nine times.
 
-So the current tells the height with great precision. Scan the tip along and you can feel single atoms. This is the scanning tunnelling microscope. Its inventors shared the Nobel Prize in Physics of 1986.
+So the current tells the size of the gap with great precision. Scan the tip along and you can feel single atoms. This is the scanning tunnelling microscope. Its inventors shared the Nobel Prize in Physics of 1986.
 
-**What if** the electron were a proton, 1836 times heavier? The fading is then about 43 times faster. That is why you do not see heavy things tunnel.
+**What if** the electron were a proton, 1836 times heavier? The fading is then about 43 times faster. It sits in the exponent, so a fading factor of one in ten becomes about one in $10^{43}$ (a 1 followed by 43 zeros). That is why you do not see heavy things tunnel.
 :::
 :::::
 
@@ -108,7 +108,7 @@ $$T\approx\frac{16E(V-E)}{V^2}\,e^{-2\kappa a}.$$
 
 ### 6. The microscope
 
-For an electron that is 1 eV short, $\kappa=\sqrt{2m\cdot1\ \text{eV}}/\hbar=5.12$ per nm, and it grows as the square root of the missing energy. For a metal the missing energy is about $\phi=4.5$ eV, so $\kappa=5.12\sqrt{4.5}=10.9$ per nm. Moving away by 0.1 nm changes the current by $e^{-2\times10.9\times0.1}=0.114$, about nine times less.
+For an electron that is 1 eV short, $\kappa=\sqrt{2m\cdot1\ \text{eV}}/\hbar=5.12$ per nm, and it grows as the square root of the missing energy. For a metal the missing energy is the work function, about $\phi=4.5$ eV, so $\kappa=5.12\sqrt{4.5}=10.9$ per nm. Moving away by 0.1 nm changes the current by $e^{-2\times10.9\times0.1}=0.114$, about nine times less.
 
 ### 7. Even hydrogen does it
 
@@ -159,7 +159,7 @@ The curve in the figure wiggles up and down. What does it show?
 
 - The path of the electron. -> The electron does not swing up and down. The page has no such direction.
 - The electron's energy, which is high at the tops. -> The energy is one fixed number everywhere.
-- The wave whose size gives the chance of finding the electron. => The shaded curve is that chance.
+- The wave whose size gives the chance of finding the electron. => In a steady stream, the shaded curve is that chance.
 :::
 
 ## Try it on paper

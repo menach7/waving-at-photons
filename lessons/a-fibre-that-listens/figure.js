@@ -43,7 +43,7 @@
         k.line([[xs - 8, gy - 28], [xs + 8, gy - 58], [xs + 4, gy - (hit ? 4 : 22)]], k.ink, 4); k.box(xs - 3, gy - (hit ? 8 : 26), 14, 9, k.ink);
       }
       if (sp) { k.arrow(xs + 14, gy - 64, xs + 50, gy - 64, k.soft, 2); k.text(sp.toFixed(sp < 10 ? 1 : 0) + " m/s", xs + 16, gy - 72, { c: k.soft, size: 15 }); }
-      k.text(src.name, xs, 36, { align: "center", c: k.soft, size: 17 });
+      k.text(src.name, s.src === 2 ? Math.min(xs, 372) : xs, 36, { align: "center", c: k.soft, size: 17 });      // the long name stays clear of the heading on its right
       Lab.parts.frame(k, [xs - 14, 170, xs + 14, 200], [466, 56], [466, 290]);
       /* ---- about 10 m of the fibre under the source, at this moment ---- */
       const shake = s.src === 0 && !sp ? () => 0 : src.shake;      // a walker who stands still shakes nothing
@@ -60,8 +60,8 @@
       k.text("how far it is stretched (drawn, not to scale)", L0 + 12, 174, { c: k.soft, size: 16 });
       const Y = (v) => 228 - v * 40, TX = (u) => L0 + 14 + u / 3 * 396;
       k.line([[TX(0), Y(0)], [TX(3), Y(0)]], k.soft, 1, [5, 5]);
-      k.line(Array.from({ length: 481 }, (_, i) => [TX(i / 160), Y(shake(i / 160))]), k.violet, 2.5);
-      k.dot(TX(tau % 3), Y(shake(tau % 3)), 6, k.violet);
+      k.line(Array.from({ length: 481 }, (_, i) => [TX(i / 160), Y(shake(tau - tau % 3 + i / 160))]), k.violet, 2.5);      // the three seconds that hold this moment
+      k.dot(TX(tau % 3), Y(shake(tau)), 6, k.violet);
       k.text("3 s", R0 - 12, 282, { align: "right", c: k.soft, size: 15 });
       k.line([[L0, 56], [R0, 56], [R0, 290], [L0, 290], [L0, 56]], k.ink, 2);
       /* ---- the record: place along the fibre across, time downwards ---- */

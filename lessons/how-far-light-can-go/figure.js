@@ -28,7 +28,7 @@
       k.text("meter: " + pct(got), 750, y + 7, { align: "center", bold: true, size: 19 });
       /* ---- inside the glass ---- */
       const cx = 205, cy = 318, R = 130;
-      k.ring(445, y, 11, k.ink, 1.5); k.line([[436, y + 7], [cx - 60, cy - R + 14]], k.soft, 1.5); k.line([[454, y + 7], [cx + R - 6, cy - 34]], k.soft, 1.5);
+      k.ring(185, y, 11, k.ink, 1.5); k.line([[176, y + 7], [cx - 60, cy - R + 14]], k.soft, 1.5); k.line([[194, y + 7], [cx + R - 6, cy - 34]], k.soft, 1.5);      // before the drum, where the light is still at full strength
       k.g.save(); k.g.beginPath(); k.g.arc(cx, cy, R, 0, 7); k.g.clip();
       k.box(cx - R, cy - R, 2 * R, 2 * R, k.wash);
       const amp = 7 * Math.sqrt(Math.min(1, shake(l) / 0.5));
@@ -68,6 +68,7 @@
       curve(loss, k.ink, 3.5); curve(scat, CYAN, 2.5, [8, 5]); curve(shake, RED, 2.5, [8, 5]);
       k.text("thrown aside", P.X(760), P.Y(lg(scat(0.76))) - 12, { c: CYAN, size: 16, bold: true });
       k.text("atoms shaking", P.X(1700), P.Y(lg(1.1)), { align: "right", c: RED, size: 16, bold: true });
+      k.line([[P.X(1680), P.Y(lg(1.1)) + 6], [P.X(1680), P.Y(lg(shake(1.68)))]], RED, 1.2);      // from the words down to their own curve
       k.text("both together", P.X(1000), P.Y(lg(loss(1))) - 14, { size: 16, bold: true });
       k.line([[P.X(nm), P.Y(-1.3) - (Math.abs(nm - 600) < 60 ? 32 : 0)], [P.X(nm), P.Y(lg(loss(nm / 1000)))]], k.soft, 1.5); k.dot(P.X(nm), P.Y(lg(loss(nm / 1000))), 7, GOLD);      // the line stops short of the word "visible"
       k.foot("loss " + loss(nm / 1000).toFixed(2) + " dB in each km", "half is left after " + km(10 * Math.log10(2) / loss(nm / 1000)), "");

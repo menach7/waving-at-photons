@@ -20,7 +20,7 @@ A half-mirror, or *beam splitter*, sends half of the light one way and half the 
 ::: fig
 <div id="fig1"></div>
 
-[Red light, 633 nm. The small waves show where the photon could be found, and how strongly. Each photon gives one click, never two. The chances are calculated and the clicks are drawn at random from them.]{.soft}
+[Red light, 633 nm, drawn in violet. The small waves show where the photon could be found, and how strongly. Each photon gives one click, never two. The chances are calculated and the clicks are drawn at random from them.]{.soft}
 :::
 
 ::: txt
@@ -72,7 +72,7 @@ Yes, for one photon in four. Closing a road lets photons arrive where none came 
 :::
 
 ::: txt
-Glass in the upper road turns the violet arrow. At one detector the two arrows start in line, at the other they start opposite.
+Glass in the upper road turns the violet arrow. With equal roads (0 nm), the two arrows are in line at one detector and opposite at the other.
 
 **Guess first.** Let the first mirror reflect only 10% of the light. Can one detector still be silent?
 
@@ -94,7 +94,7 @@ LIGO, which catches gravitational waves, is a close relative: two roads of 4 km 
 ::: txt
 ### 1. What a half-mirror does
 
-Going through multiplies the arrow by $1/\sqrt2$. Bouncing off multiplies it by $i/\sqrt2$: the same length, a quarter turn further. The quarter turn is needed so that the total chance stays 1, as step 3 shows.
+Going through multiplies the arrow by $1/\sqrt2$. Bouncing off multiplies it by $i/\sqrt2$: the same length, a quarter turn further. For a half-mirror that acts the same from both sides, the quarter turn is needed so that the total chance stays 1, as step 3 shows.
 
 ### 2. The two roads
 

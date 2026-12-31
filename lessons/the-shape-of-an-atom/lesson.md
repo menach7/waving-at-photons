@@ -5,7 +5,7 @@ time: 30
 needs: why-a-small-box-has-steps
 colour: ψ=violet u=violet
 goals:
-- Read n, ℓ and m from the shape of a cloud.
+- Read n, ℓ and m from a cloud and its wave.
 - Count the empty shells and empty cones of any hydrogen state.
 - Say what the cloud does and does not show.
 ---
@@ -36,7 +36,7 @@ Chemists write ℓ as a letter: s, p, d, f, g for 0, 1, 2, 3, 4. So n = 2, ℓ =
 
 <details><summary>Check your guess</summary>
 
-Two. The number of round empty shells is always $n-\ell-1$. All cuts together, shells and flat ones, make $n-1$.
+Two. The number of round empty shells is always $n-\ell-1$. All cuts together, shells, cones and flat ones, make $n-1$.
 
 </details>
 
@@ -62,6 +62,8 @@ Now choose n = 2, ℓ = 1, m = 1 and look at the small circle. The cloud stands 
 ::: txt
 The grey curve is the pull of the nucleus plus the cost of turning. The dashed line is the energy of the electron. Read the curve as a valley with a ball rolling in it. The ball turns back where the side of the valley is as high as its energy, the dashed line. A classical planet would move only between the two places where they cross. (For ℓ = 0 there is only one crossing, and it could fall right in to the nucleus.) Distances are in Bohr radii; one is 0.053 nm.
 
+The lower curve is the chance of finding the electron at each distance, in all directions together. It starts from zero even for ℓ = 0, because there is so little room close to the nucleus.
+
 The electron does not stop there. The red parts of its cloud lie **outside** the crossing points, where its wave fades just as it does inside a wall. For n = 1 that is 24% of the time.
 
 **Guess first.** Set n = 4 and raise ℓ from 0 to 3. Does the cloud get more humps, or fewer?
@@ -82,7 +84,7 @@ With ℓ = 3 and m = 3 the cloud is a flat ring, the closest an electron comes t
 ::: txt
 ### 1. Split the wave
 
-The pull depends only on the distance $r$, so try $\psi=R(r)\,\Theta(\theta)\,e^{im\varphi}$. After a full turn $e^{2\pi im}=1$, so $m$ is a whole number.
+The pull depends only on the distance $r$, so try $\psi=R(r)\,\Theta(\theta)\,e^{im\varphi}$. After a full turn $e^{2\pi im}=1$, so $m$ is a whole number: positive, negative or zero. With $-m$ the cloud is the same and the wave goes round the other way, so the figure shows only $m\ge0$.
 
 ### 2. The angles
 
@@ -120,7 +122,7 @@ Zeros of the polynomial are the empty shells. Zeros of $\Theta$ between the pole
 
 In units of $a$ and $\hbar^2/m_ea^2$, the energy is $-1/2n^2$. Setting $V_{\text{eff}}=E$ gives a quadratic in $r$ with
 $$r_\pm=n^2\left(1\pm\sqrt{1-\frac{\ell(\ell+1)}{n^2}}\right).$$
-For the largest allowed $\ell=n-1$ the root is $1/\sqrt n$, so for large $n$ the two crossings close in on $r=n^2$, Bohr's old orbit.
+For the largest allowed $\ell=n-1$ the root is $1/\sqrt n$, so for large $n$ the two crossings close in on $r=n^2$, Bohr's old orbit, compared with its size. (The gap in Bohr radii still grows.)
 :::
 :::::
 

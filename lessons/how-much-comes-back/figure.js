@@ -17,7 +17,7 @@
     find: [["Send no light back at all.", (s) => !+s.w && meet(STUFF[+s.m].n, +s.a).Rp < 0.0001],
       ["Send more than half of the light back.", (s) => { const q = meet(STUFF[+s.m].n, +s.a); return (+s.w ? q.Rs : q.Rp) > 0.5; }]],
     controls: [{ name: "m", label: "Surface", options: STUFF.map((q) => q.name), value: 1 },
-      { name: "w", label: "Field swings", options: ["in the page", "out of the page"], value: 0 },
+      { name: "w", label: "Field swings", options: ["in the page", "out of the page"], value: 1 },
       { name: "a", label: "Angle", min: 0, max: 89, step: 1, value: 30, show: (v) => v + "° from straight on" }],
     draw(k, s) {
       ({ gold: GOLD, cyan: CYAN, red: RED } = k);
@@ -65,8 +65,8 @@
   /* ---- fig2: both swings against the angle ---- */
   const avg = (n, i) => { const q = meet(n, i); return (q.Rs + q.Rp) / 2; };
   Lab("fig2", { h: 390, foot: true, label: "The share of light that comes back against the angle, for each way of swinging and for their average",
-    say: (s) => { const n = STUFF[+s.m].n, q = meet(n, +s.a); return STUFF[+s.m].name + " at " + s.a + " degrees: " + pct(q.Rs) + " swinging level with the surface, " + pct(q.Rp) + " the other way, " + pct((q.Rs + q.Rp) / 2) + " on average."; },
-    find: [["Find where window glass sends back ten times as much, on average, as straight on.", (s) => +s.m === 1 && Math.abs(+s.a - 80.5) < 0.3]],
+    say: (s) => { const n = STUFF[+s.m].n, q = meet(n, +s.a); return STUFF[+s.m].name + " at " + s.a + " degrees: " + pct(q.Rs) + " swinging out of the page, level with the surface, " + pct(q.Rp) + " swinging in the page, " + pct((q.Rs + q.Rp) / 2) + " on average."; },
+    find: [["Find the smallest angle at which window glass sends back at least ten times as much, on average, as straight on.", (s) => +s.m === 1 && Math.abs(+s.a - 80.5) < 0.3]],
     controls: [{ name: "m", label: "Surface", options: STUFF.map((q) => q.name), value: 1 },
       { name: "a", label: "Angle", min: 0, max: 90, step: 0.5, value: 45, show: (v) => v + "°" }],
     draw(k, s) {
@@ -76,7 +76,7 @@
       p.curve((v) => meet(n, v).Rs, CYAN, 3); p.curve((v) => meet(n, v).Rp, GOLD, 3); p.curve((v) => avg(n, v), k.ink, 2, [7, 6]);
       k.line([[p.X(a), p.Y(0)], [p.X(a), p.Y(1)]], k.soft, 1.5);
       for (const [v, c] of [[q.Rs, CYAN], [q.Rp, GOLD], [(q.Rs + q.Rp) / 2, k.ink]]) k.dot(p.X(a), p.Y(v), 6, c);
-      k.line([[110, 74], [140, 74]], CYAN, 3); k.text("swing level with the surface", 148, 80, { size: 16 });
+      k.line([[110, 74], [140, 74]], CYAN, 3); k.text("swing out of the page (level)", 148, 80, { size: 16 });
       k.line([[110, 100], [140, 100]], GOLD, 3); k.text("swing in the page", 148, 106, { size: 16 });
       k.line([[110, 126], [140, 126]], k.ink, 2, [7, 6]); k.text("average", 148, 132, { size: 16 });
       k.foot("average " + pct((q.Rs + q.Rp) / 2), ["level: " + pct(q.Rs), CYAN], ["in the page: " + pct(q.Rp), GOLD]);

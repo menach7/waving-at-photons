@@ -4,9 +4,9 @@
      Water: Pope and Fry, per metre. Blood: Prahl's table for haemoglobin full of oxygen, 150 g in a litre, per mm.
      Grey glass: chosen so that 2 mm lets half through, per mm. deep: the most the depth slider reaches. */
   const M = [
-    { name: "water", a: [0.29, 0.0092], deep: 20, unit: "m", slab: "one metre of water", tint: "water" },
-    { name: "blood", a: [0.327, 33.6], deep: 8, unit: "mm", slab: "one millimetre of blood", tint: "rgba(200, 40, 50, 0.16)" },
-    { name: "grey glass", a: [Math.LN2 / 2, Math.LN2 / 2], deep: 8, unit: "mm", slab: "one millimetre of the glass", tint: "rgba(120, 125, 140, 0.25)" }];
+    { name: "water", a: [0.29, 0.0092], deep: 20, unit: "m", slab: "one more metre of water", tint: "water" },
+    { name: "blood", a: [0.327, 33.6], deep: 8, unit: "mm", slab: "one more millimetre of blood", tint: "rgba(200, 40, 50, 0.16)" },
+    { name: "grey glass", a: [Math.LN2 / 2, Math.LN2 / 2], deep: 8, unit: "mm", slab: "one more millimetre of the glass", tint: "rgba(120, 125, 140, 0.25)" }];
   const COL = [[230, 40, 50], [40, 90, 230]], NAME = ["red", "blue"];
   const rgba = (c, a) => "rgba(" + COL[c].join(", ") + ", " + Math.max(0, Math.min(1, a)).toFixed(3) + ")";
   const left = (m, c, z) => Math.exp(-M[m].a[c] * z);
@@ -27,23 +27,23 @@
       const m = M[s.m], z = depth(s), q = left(s.m, s.c, z);
       /* ---- the set-up ---- */
       const x0 = 110, x1 = 330, top = 84, bot = top + 30 + 2.9 * +s.d;
-      k.box(x0 + 80, 26, 60, 34, k.gold, 0.95); k.text("lamp", x0 + 152, 49, { c: k.soft, size: 17 });
+      k.box(x0 + 30, 26, 160, 34, k.gold, 0.95); k.text("lamp", x0 + 198, 49, { c: k.soft, size: 17 });
       k.box(x0, top, x1 - x0, bot - top, m.tint === "water" ? k.see(k.water, 0.14) : m.tint);
-      for (let y = top; y < bot; y += 4) { const here = z * (y - top) / (bot - top); k.box(x0 + 86, y, 48, Math.min(4.6, bot - y), rgba(0, 0.55 * left(s.m, 0, here))); k.box(x0 + 134, y, 48, Math.min(4.6, bot - y), rgba(1, 0.55 * left(s.m, 1, here))); }
+      for (let y = top; y < bot; y += 4) { const here = z * (y - top) / (bot - top); k.box(x0 + 36, y, 48, Math.min(4.6, bot - y), rgba(0, 0.55 * left(s.m, 0, here))); k.box(x0 + 136, y, 48, Math.min(4.6, bot - y), rgba(1, 0.55 * left(s.m, 1, here))); }
       k.line([[x0, top], [x0, bot + 56], [x1, bot + 56], [x1, top]], k.ink, 2);
       k.text(m.name, x0, top - 10, { c: k.soft, size: 17 });
       k.line([[x0 - 16, top], [x0 - 16, bot]], k.ink, 2); k.line([[x0 - 24, top], [x0 - 8, top]], k.ink, 2); k.line([[x0 - 24, bot], [x0 - 8, bot]], k.ink, 2);
       k.text(where(s), x0 - 28, (top + bot) / 2 + 6, { align: "right", bold: true, size: 20 });
       [0, 1].forEach((c) => { const x = x0 + 30 + 100 * c, y = bot + 14, share = left(s.m, c, z); k.box(x, y, 60, 30, "#55586a"); k.box(x, y, 60, 30, rgba(c, share));
-        k.line([[x, y], [x + 60, y], [x + 60, y + 30], [x, y + 30], [x, y]], k.ink, 1.5); k.text(NAME[c] + " plate", x + 30, bot + 82, { align: "center", c: k.soft, size: 16 });
-        k.text((100 * share < 0.05 ? "0" : few(100 * share)) + " of 100", x + 30, bot + 104, { align: "center", size: 16 }); });
+        k.line([[x, y], [x + 60, y], [x + 60, y + 30], [x, y + 30], [x, y]], k.ink, 1.5); k.text(NAME[c] + " plate", x + 22 + 16 * c, bot + 82, { align: "center", c: k.soft, size: 16 });
+        k.text((100 * share < 0.05 ? "0" : few(100 * share)) + " of 100", x + 22 + 16 * c, bot + 104, { align: "center", size: 16 }); });
       if (s.m === 0) {                                             // the diver beside the plates
         const dx = x1 + 46, dy = bot + 22;
         k.dot(dx, dy - 2, 11, k.ink); k.line([[dx + 8, dy + 6], [dx + 46, dy + 22]], k.ink, 7); k.line([[dx + 46, dy + 22], [dx + 74, dy + 12]], k.ink, 4); k.line([[dx + 46, dy + 22], [dx + 70, dy + 36]], k.ink, 4);
         k.line([[dx + 16, dy + 10], [x1 - 34, dy + 14]], k.ink, 4);
         k.text("diver", dx + 40, dy + 60, { align: "center", c: k.soft, size: 16 });
       }
-      Lab.parts.frame(k, [x0 + 154, bot - 26, x0 + 182, bot + 2], [466, 56], [466, Math.min(320, bot + 2)]);     // the lower line stays above the plates
+      Lab.parts.frame(k, [x0 + 46 + 100 * s.c, bot - 14, x0 + 74 + 100 * s.c, bot + 13], [466, 56], [466, Math.min(320, bot + 2)]);     // the lower line stays above the plates
       /* ---- one slice, enlarged ---- */
       const L0 = 466, R0 = 890, a = 100 * q, p = 1 - left(s.m, s.c, 1), taken = a * p, y0 = 122, y1 = 254;
       k.box(L0, 56, R0 - L0, 264, k.paper); k.box(L0 + 2, y0, R0 - L0 - 4, y1 - y0, m.tint === "water" ? k.see(k.water, 0.14) : m.tint);
@@ -56,12 +56,12 @@
       }
       k.line([[L0, y0], [R0, y0]], k.ink, 1.5); k.line([[L0, y1], [R0, y1]], k.ink, 1.5);
       k.line([[L0, 56], [R0, 56], [R0, 320], [L0, 320], [L0, 56]], k.ink, 2);
-      k.text(m.slab + ", at that depth", 678, 38, { align: "center", bold: true, size: 20 });
+      k.text("what " + m.slab + " would take", 678, 38, { align: "center", bold: true, size: 20 });
       k.text(few(a) + " arrive", L0 + 10, 112, { bold: true, size: 19 });
       k.text(few(taken) + " taken", R0 - 10, 112, { align: "right", bold: true, size: 19 });
       k.text(few(a - taken) + " go on", L0 + 10, 284, { bold: true, size: 19 });
       k.text("of each 100 sent in", R0 - 10, 284, { align: "right", c: k.soft, size: 16 });
-      k.text("the share taken: " + (p > 0.999 ? "all" : (100 * p).toFixed(p < 0.095 ? 1 : 0) + "%"), 678, 312, { align: "center", bold: true, size: 20 });
+      k.text("the share taken: " + (p > 0.999 ? "over 99.9%" :(100 * p).toFixed(p < 0.095 ? 1 : 0) + "%"), 678, 312, { align: "center", bold: true, size: 20 });
       /* ---- what is left, against depth ---- */
       const g = k.plot({ x: 520, y: 358, w: 340, h: 120, xr: [0, m.deep], yr: [0, 100], xt: [0, m.deep / 2, m.deep], yt: [0, 50, 100], xl: "depth (" + m.unit + ")", yl: NAME[s.c] + " photons left" });
       g.curve((x) => 100 * left(s.m, s.c, x), rgba(s.c, 1), 3, null, 200);
@@ -72,7 +72,7 @@
   const through = (a, x) => Math.exp(-a / (1 + x * x));
   const half = (a) => Math.sqrt(Math.max(0, a / -Math.log((1 + Math.exp(-a)) / 2) - 1));       // half the width at half the depth; 1 for a thin layer
   Lab("fig2", { h: 420, foot: true, label: "One dark line in the colours that get through, for more and more material",
-    say: (s) => { const a = 10 ** s.u; return "Amount " + a.toFixed(a < 10 ? 1 : 0) + ". In the middle " + (100 * through(a, 0)).toFixed(0) + " percent gets through, and the line is " + half(a).toFixed(1) + " times as wide as that of a thin layer."; },
+    say: (s) => { const a = 10 ** s.u; return "Amount " + a.toFixed(a < 10 ? 1 : 0) + ". In the middle " + (100 * through(a, 0) >= 0.5 ? (100 * through(a, 0)).toFixed(0) : "under 1") + " percent gets through, and the line is " + half(a).toFixed(1) + " times as wide as that of a thin layer."; },
     find: [["Make the line black in the middle and three times as wide as a thin layer's.", (s) => through(10 ** s.u, 0) < 0.01 && Math.abs(half(10 ** s.u) - 3) < 0.15]],
     controls: [{ name: "u", label: "Amount of material", min: -1, max: 2, step: 0.01, value: -0.3, show: (v) => (10 ** v).toFixed(10 ** v < 10 ? 1 : 0) }],
     draw(k, s) {

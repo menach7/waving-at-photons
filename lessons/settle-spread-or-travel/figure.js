@@ -51,16 +51,16 @@
       for (const i of at) k.dot(p.X(30 * i), p.Y(V[i]), 5, k.ink);
       k.ring(p.X(1500), p.Y(V[50]), 13, k.ink, 2);
       /* ---- the three places ---- */
-      const mean = (V[40] + V[60]) / 2, d = V[50] - mean, lift = Math.max(-1, Math.min(1, d / 0.08));
+      const mean = (V[40] + V[60]) / 2, d = V[50] - mean, lift = Math.max(-1, Math.min(1, d / 0.08)), front = [...V.slice(40, 61)].some((v, i, q) => i && Math.abs(v - q[i - 1]) > 0.1), strong = Math.abs(lift) > 0.12;
       k.box(625, 172, 260, 286, k.paper); k.line([[625, 172], [885, 172], [885, 458], [625, 458], [625, 172]], k.ink, 2);
       k.text("at 1200, 1500, 1800 km", 755, 196, { align: "center", bold: true, size: 16 });
       const yA = 300, yB = 300 - 62 * lift;      // the middle one drawn above or below the line between its neighbours, much enlarged
       k.line([[660, yA], [850, yA]], k.soft, 2, [6, 5]); k.dot(660, yA, 8, k.ink); k.dot(850, yA, 8, k.ink); k.dot(755, yB, 9, RED);
-      if (Math.abs(lift) > 0.12) k.arrow(755, yB + (d > 0 ? 12 : -12), 755, yA, RED, 3);
+      if (!front && strong) k.arrow(755, yB + (d > 0 ? 12 : -12), 755, yA, RED, 3);
       k.text("average of the outer two", 755, 390, { align: "center", c: k.soft, size: 15 });
-      const flat = Math.abs(d) < 0.004;
+      const flat = Math.abs(d) < 0.0003;
       k.text(flat ? "middle = average:" : d < 0 ? "middle below average:" : "middle above average:", 755, 422, { align: "center", size: 16, bold: true });
-      k.text(flat ? "nothing pushes it" : d < 0 ? "it is pushed up" : "it is pushed down", 755, 444, { align: "center", size: 16 });
+      k.text(front ? "a sharp front is between them" : flat ? "nothing pushes it" : (d < 0 ? "it is pushed up" : "it is pushed down") + (strong ? "" : " a little"), 755, 444, { align: "center", size: 16 });
       k.foot(words(time(+s.u)) + " after the key", "far end: current at " + Math.round(100 * V[N] / settled(+s.r, 1)) + "% of its last value");
     } });
 

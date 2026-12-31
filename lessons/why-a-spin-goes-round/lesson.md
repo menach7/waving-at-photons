@@ -20,7 +20,7 @@ Push the top of a spinning toy and it does not fall over. It goes sideways. An e
 ::: fig
 <div id="fig1"></div>
 
-[The arrow is the average spin of one electron or proton in the sample, the line the path of its tip. The field points up. On screen the electron is slowed down about 125 billion times, the proton about 190 million. Nothing is to scale, and the turning push is drawn far too strong. The coil's field swings to and fro; only the half that turns with the spin is drawn, as only that half does the work.]{.soft}
+[The arrow is the average spin of one electron or proton in the sample, the line the path of its tip. The field points up. On screen the electron is slowed down about 125 billion times, the proton about 190 million. Nothing is to scale, and the turning push is made far too strong, so here a push 1 or 2% out of step still nearly works. The coil's field swings to and fro; only the half that turns with the spin is drawn, as only that half does the work.]{.soft}
 :::
 
 ::: txt
@@ -30,7 +30,7 @@ In a **steady field** the tip goes round in a circle. It never gets closer to th
 
 <details><summary>Check your guess</summary>
 
-Neither. The push and the size of the circle change by the same factor. The rate depends only on the field. This is what makes it a perfect clock.
+Neither. The push and the size of the circle change by the same factor. The rate depends only on the field. So in a field that stays the same, it keeps perfect time.
 
 </details>
 
@@ -40,7 +40,7 @@ Now choose **with a turning push**: a second, weak field that goes round in step
 
 <details><summary>Check your guess</summary>
 
-It starts well, then falls behind and undoes its own work. The arrow never gets all the way. Only the right rhythm turns a spin over.
+It starts well, then drifts out of step and undoes its own work. The arrow never gets all the way. Only the right rhythm turns a spin over.
 
 </details>
 :::
@@ -121,7 +121,7 @@ In step, $\Delta=0$ and $P=\sin^2(\omega_1t/2)$. However weak the push, it reach
 
 ### What this picture leaves out
 
-In a real piece of matter the spins slowly lose step with each other and settle along the field. In the body this takes from hundredths of a second to a few seconds, and it differs between kinds of tissue. That difference is what gives an MRI picture its contrast.
+In a real piece of matter the spins slowly lose step with each other, and their average settles along the line of the field (electron spins against it, proton spins with it). In the body this takes from hundredths of a second to a few seconds, and it differs between kinds of tissue. That difference is what gives an MRI picture its contrast.
 
 ## Say it back
 
@@ -129,7 +129,7 @@ Why does a field not simply pull a spin into line, the way it lines up a compass
 
 <details><summary>One possible answer</summary>
 
-The spin already has angular momentum. The torque adds a small sideways piece to it, so the arrow moves sideways and goes round the field. To line up it would have to lose energy, and an undisturbed spin has nowhere to put it.
+The spin already has angular momentum. The torque adds a small sideways piece to it, so the arrow moves sideways and goes round the field. To change its tilt it would have to gain or lose energy, and an undisturbed spin has nothing to trade energy with.
 
 </details>
 

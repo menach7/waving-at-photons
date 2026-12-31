@@ -16,7 +16,7 @@
     k.text("oven", 22, 312, { align: "center", c: k.soft, size: 17 });
   }
   Lab("fig1", { h: 470, animate: true, warm: 6, label: "A beam of atoms passes two or three magnets",
-    say: (s) => { const n = s.n[0] + s.n[1]; return (s.k ? "Three magnets: upright, turned by " + s.th + " degrees, upright." : "Two magnets, the second turned by " + s.th + " degrees.") + (n ? " Of " + n + " atoms, " + Math.round(100 * s.n[0] / n) + " percent said up at the end and the rest down." : " Atoms are on their way."); },
+    say: (s) => { const n = s.n[0] + s.n[1]; return (s.k ? "Three magnets: upright, turned by " + s.th + " degrees, upright." : "Two magnets, the second turned by " + s.th + " degrees.") + (n ? " Of " + n + " atoms, " + Math.round(100 * s.n[0] / n) + " percent said up at the end and the rest down." : s.k && s.th === 180 ? " No atoms pass the second magnet." : " Atoms are on their way."); },
     find: [["Find the angle where one atom in four says “up”.", (s) => !s.k && s.th === 120], ["Send in only “up” atoms and still get “down” from the same question.", (s) => s.k === 1 && s.n[1] > 0]],
    
     controls: [{ name: "k", options: ["Two magnets", "Three magnets"], value: 0 }, { name: "th", label: "Second magnet turned by", min: 0, max: 180, step: 5, value: 0, show: (v) => v + "°" }],
@@ -52,7 +52,7 @@
       const x = s.k ? 800 : 760, y = s.k ? [40, 190] : [80, 260], n = s.n[0] + s.n[1], pc = (i) => (n ? (100 * s.n[i] / n).toFixed(0) : 0) + "%";
       if (s.k) { magnet(615, 100, 0, "upright"); k.box(540, 236, 10, 48, k.soft); k.text("stopped", 560, 266, { c: k.soft, size: 17 }); }
       ["up", "down"].forEach((w, i) => { k.box(x, y[i] - 26, 8, 52, i ? k.cyan : k.red); k.text(w, x + 18, y[i] - 2, { bold: true }); k.text(pc(i), x + 18, y[i] + 22); });
-      k.box(0, 412, 900, 58, k.wash); k.text("calculated: " + (100 * chance(s)).toFixed(0) + "% up, " + (100 - 100 * chance(s)).toFixed(0) + "% down", 24, 448, { bold: true }); k.text(n + (n === 1 ? " atom counted" : " atoms counted"), 876, 448, { align: "right" });
+      k.box(0, 412, 900, 58, k.wash); k.text(s.k && s.th === 180 ? "calculated: no atoms reach the third magnet" : "calculated" + (s.k ? " at magnet 3: " : ": ") + (100 * chance(s)).toFixed(0) + "% up, " + (100 - 100 * chance(s)).toFixed(0) + "% down", 24, 448, { bold: true }); k.text(n + (n === 1 ? " atom counted" : " atoms counted"), 876, 448, { align: "right" });
     } });
 
   Lab("fig2", { h: 420, label: "The chance of each answer against the angle",
@@ -62,7 +62,7 @@
     draw(k, s) {
       const p = k.plot({ x: 60, y: 50, w: 540, h: 290, xr: [0, 180], yr: [-1, 1], xl: "angle (degrees)", yl: "average of many answers, up = 1, down = −1", xt: [0, 45, 90, 135, 180], yt: [-1, 0, 1] }), c = Math.cos(s.th * Math.PI / 180), u = chance(s);
       p.curve((a) => Math.cos(a * Math.PI / 180)); k.dot(p.X(s.th), p.Y(c), 8, k.violet);
-      k.text("what 100 atoms say", 650, 80, { c: k.soft });
+      k.text("100 atoms, on average", 650, 80, { c: k.soft });
       for (let i = 0; i < 100; i++) k.dot(660 + 22 * (i % 10), 110 + 22 * Math.floor(i / 10), 8, i < Math.round(100 * u) ? k.red : k.cyan);
       k.dot(660, 352, 8, k.red); k.text("up " + (100 * u).toFixed(0), 676, 358); k.dot(766, 352, 8, k.cyan); k.text("down " + (100 - 100 * u).toFixed(0), 780, 358);
     } });

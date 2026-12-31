@@ -19,7 +19,7 @@ A turnstile lets you in but not out. With mirrors and glass, if you can see me, 
 ::: fig
 <div id="fig1"></div>
 
-[Top: a laser, a filter, a crystal inside a ring magnet, a filter turned by 45°, and a mirror that sends the light back. Not to scale. The circles show the direction of swing as seen by someone facing the laser. Below: inside the crystal.]{.soft}
+[Top: a laser, a filter, a crystal inside a ring magnet, a filter turned by 45°, and a mirror that sends the light back. Not to scale. The circles show the direction of swing as seen by someone facing the laser. Below: inside the crystal. Coming back, 100% stands for the light that has come back through the second filter, however much that is.]{.soft}
 :::
 
 ::: txt
@@ -33,7 +33,7 @@ It turns on, the same way round as before. It arrives at the first filter lying 
 
 </details>
 
-Set the field so that the swing turns by 45°. Then try sugar water.
+Set the field so that the swing turns by 45°. Then try sugar water. This much of it turns the swing by only 6°. Coming back, the swing starts at the second filter's 45°, and the sugar water turns it 6° back towards upright, not on.
 :::
 :::::
 
@@ -57,7 +57,7 @@ Light that comes back into a laser can make it unsteady, or damage it. So many l
 ::: fig
 <div id="fig2"></div>
 
-[The turn in a TGG crystal, and the share of the light that passes going and leaks back.]{.soft}
+[The turn in a TGG crystal, the share of the light that passes the second filter going, and the share of the returning light that leaks back through the first.]{.soft}
 :::
 
 ::: txt
@@ -83,7 +83,7 @@ with $V$ the material's Verdet constant. For TGG at 633 nm its size is 134 rad/(
 
 ### 2. Going and coming back
 
-With the second filter at 45°, the share that passes going is $\cos^2(45^\circ-\theta)$, and the share that leaks back is $\cos^2(45^\circ+\theta)$.
+With the second filter at 45°, the share that passes going is $\cos^2(45^\circ-\theta)$. Of the light that comes back through the second filter, the share that leaks through the first is $\cos^2(45^\circ+\theta)$.
 :::
 
 ::: txt

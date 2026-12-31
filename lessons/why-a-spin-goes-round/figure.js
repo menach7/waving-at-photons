@@ -28,7 +28,7 @@
     k.arrow(162, 346, 162, 150, k.soft, 3); k.line([[298, 346], [298, 260]], k.soft, 3); k.arrow(298, 214, 298, 150, k.soft, 3);      // the field, where it is: between the pole faces
     name("field", 129, 242, { c: k.soft });
     name("magnet", 40, 476, { align: "left" });
-    if (s.p) name("(an MRI scanner has a far larger one)", 118, 476, { align: "left", c: k.soft, size: 17 });
+    if (s.p) name("(an MRI scanner has a far larger one)", 126, 476, { align: "left", c: k.soft, size: 17 });
     // the coil, behind the sample
     const turnsAt = s.p ? [196, 210, 224, 238, 252, 266] : [SX], wide = s.p ? 4 : 13, half = (x, front) => k.line(oval(x, s.p ? 8 : 16, 40, front ? -Math.PI / 2 : Math.PI / 2, front ? Math.PI / 2 : 1.5 * Math.PI), copper, wide);
     if (s.on) { k.g.globalAlpha = 0.45; for (const x of turnsAt) half(x, false); k.g.globalAlpha = 1; }
@@ -77,7 +77,7 @@
       Lab.parts.ball(k, cx, cy, R, (v) => [...P(v), 0.34 * v[2] - 0.94 * v[1]]);
       k.arrow(cx, cy + 150, cx, cy - 150, k.soft, 3); k.text("field", cx + 12, cy - 136, { c: k.soft, size: 18 });
       Lab.parts.trail(k, s.path.map(P), k.cyan, 3);
-      if (s.on) { const a = P([0.45 * Math.cos(s.ph), 0.45 * Math.sin(s.ph), 0]); k.arrow(cx, cy, a[0], a[1], k.red, 4); k.text("the turning", 892, 66, { size: 17, align: "right" }); k.text("push", 892, 88, { size: 17, align: "right" }); k.dot(778, 61, 7, k.red); }
+      if (s.on) { const a = P([0.45 * Math.cos(s.ph), 0.45 * Math.sin(s.ph), 0]); k.arrow(cx, cy, a[0], a[1], k.red, 4); k.text("the turning", 892, 66, { size: 17, align: "right" }); k.text("push", 892, 88, { size: 17, align: "right" }); k.dot(768, 61, 7, k.red); }
       const tip = P(s.v); k.arrow(cx, cy, tip[0], tip[1], k.violet, 7);
       const down = (1 - s.v[2]) / 2;
       k.text("chance of each answer", cx + 10, 414, { c: k.soft, align: "center", size: 18 });
@@ -91,9 +91,10 @@
    
     controls: [{ name: "len", label: "Length of the push", min: 1, max: 8, step: 0.1, value: 1, show: (v) => v.toFixed(1) + " ×" }],
     draw(k, s) {
-      const T = Math.PI * s.len, w = 1 / s.len, p = k.plot({ x: 60, y: 50, w: 800, h: 270, xr: [-5, 5], yr: [0, 1.02], xl: "push too slow  |  in step  |  push too fast", yl: "chance of turning over", yt: [0, 0.5, 1] });
+      const T = Math.PI * s.len, w = 1 / s.len, p = k.plot({ x: 60, y: 50, w: 800, h: 270, xr: [-5, 5], yr: [0, 1.02], yl: "chance of turning over", yt: [0, 0.5, 1] });
       p.curve((d) => { const O = Math.hypot(w, d); return (w / O * Math.sin(O * T / 2)) ** 2; }, k.violet, 3, [], 900);
       k.line([[p.X(0), 50], [p.X(0), 320]], k.soft, 1.5, [4, 5]);
+      [["push too slow", -3], ["in step", 0], ["push too fast", 3]].forEach(([n, d]) => k.text(n, p.X(d), 346, { align: "center", c: k.soft, size: 18 }));
       k.text("strength of the push: " + (1 / s.len).toFixed(2) + " ×", 860, 80, { align: "right" }); k.text("(just enough to turn it once)", 860, 106, { align: "right", c: k.soft, size: 18 });
     } });
 })();

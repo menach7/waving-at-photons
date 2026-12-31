@@ -56,7 +56,7 @@ Almost nothing. At the horizon the light crosses about 38 times as much air as f
 ::: fig
 <div id="fig2"></div>
 
-[One molecule in sunlight. Slowed down enormously. The wave that comes to you is drawn taller where more power goes. The eye marks where you look from. The wave is always drawn in the page; its real swing is given by the two bars.]{.soft}
+[One molecule in sunlight. Slowed down enormously. The wave that comes to you is drawn taller where more power goes. The eye marks where you look from. The wave is always drawn in the page. Really there are two swings, and the two bars say what share of its full power each one sends to you.]{.soft}
 :::
 
 ::: txt
@@ -104,13 +104,13 @@ For air, $n=1.000293$ and $N=2.69\times10^{25}$ per m³. At 550 nm, $\sigma=4.3\
 ::: txt
 ### 5. From one molecule to the sky
 
-The weight of the air gives its pressure, so we can count it: about $2.15\times10^{29}$ molecules stand above each square metre. Multiply by $\sigma$:
-$$t=4.3\times10^{-31}\times2.15\times10^{29}=0.092 .$$
+The weight of the air gives its pressure, so we can count it: about $2.15\times10^{29}$ molecules stand above each square metre. Multiply by $\sigma$ and you get the *optical depth* $\tau$, which says how strongly the air thins the beam:
+$$\tau=4.3\times10^{-31}\times2.15\times10^{29}=0.092 .$$
 The full calculation gives 0.097. The rest is because the molecules are not round. In other colours,
-$$t=0.097\left(\frac{550\ \text{nm}}\lambda\right)^4,$$
+$$\tau=0.097\left(\frac{550\ \text{nm}}\lambda\right)^4,$$
 so 0.216 at 450 nm and 0.050 at 650 nm. The share left in the straight beam is
-$$e^{-t\,m}.$$
-Here $m$, the *air mass*, says how much air the light crosses, compared with straight down. For the Sun at a height of $h$ degrees a good fit is
+$$e^{-\tau\,m}.$$
+Here $m$ is no longer the electron's mass of step 1. It is the *air mass*, which says how much air the light crosses, compared with straight down. For the Sun at a height of $h$ degrees a good fit is
 $$m=\frac1{\sin h+0.50572\,(h+6.07995)^{-1.6364}} .$$
 It is 1 overhead and 38 at the horizon, not endless, since the Earth is round.
 
@@ -183,7 +183,7 @@ The power goes as $1/\lambda^4$, so $(650/450)^4=4.35$ times.
 
 <details><summary>Worked answer</summary>
 
-At 450 nm, $t=0.216$ and $e^{-0.216\times38}=2.7\times10^{-4}$. At 650 nm, $t=0.050$ and $e^{-0.050\times38}=0.15$. The red share is about 560 times the blue one.
+At 450 nm, $\tau=0.216$ and $e^{-0.216\times38}=2.7\times10^{-4}$. At 650 nm, $\tau=0.050$ and $e^{-0.050\times38}=0.15$. The red share is about 560 times the blue one.
 
 </details>
 :::

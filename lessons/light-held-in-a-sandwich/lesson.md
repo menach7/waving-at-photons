@@ -76,7 +76,7 @@ Find the thickness that needs the least.
 ::: txt
 ### 1. Holding the light
 
-With the layer $d$ thick, indices $n_1$ inside and $n_2$ outside, a good rule for the share of light inside is
+With the layer $d$ thick, light of wavelength $\lambda$, and indices $n_1$ inside and $n_2$ outside, a good rule for the share of light inside is
 $$\Gamma\approx\frac{D^2}{2+D^2},\quad D=\frac{2\pi d}{\lambda}\sqrt{n_1^2-n_2^2}.$$
 With 3.6, 3.4, 850 nm and 0.1 µm: $\Gamma=0.28$.
 :::
@@ -85,8 +85,10 @@ With 3.6, 3.4, 850 nm and 0.1 µm: $\Gamma=0.28$.
 ### 2. The current
 
 The layer must be filled until it is clear, then give gain $g$ through only the share $\Gamma$ of the light:
-$$J=\frac{ed}{\tau}\left(n_0+\frac{g}{\Gamma a}\right).$$
-With $\tau=2$ ns, $n_0=1.5\times10^{18}$ per cm³, $a=2.5\times10^{-16}$ cm², $g=48$ per cm and 0.1 µm: 1.76 kA/cm².
+$$J=\frac{ed}{\tau}\left(N_0+\frac{g}{\Gamma a}\right).$$
+Here $e=1.6\times10^{-19}$ C is the charge of an electron and $\tau$ the time it stays before it drops. $N_0$ is how many electrons in each cm³ make the layer clear, and $a$ the gain that each further one adds.
+
+With $\tau=2$ ns, $N_0=1.5\times10^{18}$ per cm³, $a=2.5\times10^{-16}$ cm², $g=48$ per cm and 0.1 µm: 1.76 kA/cm².
 
 ### 3. The power
 

@@ -48,13 +48,13 @@
   const sup = (e) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[e];
   const big = (Q) => { const e = Math.floor(Math.log10(Q) + 1e-9); return (Q / 10 ** e).toFixed(1) + " × 10" + sup(e); };
   Lab("fig2", { h: 444, foot: true, label: "The splitting and the width of the line, side by side",
-    say: (s) => { const v = q(s); return "A speck of radius " + v.r.toFixed(0) + " nanometres, Q " + big(v.Q) + ". The splitting is " + mhz(v.S) + " and the line width " + mhz(v.w) + (v.S > v.w ? ": you can see it." : ": hidden inside the line."); },
+    say: (s) => { const v = q(s); return "A speck of radius " + v.r.toFixed(0) + " nanometres, Q " + big(v.Q) + ". The splitting is " + mhz(v.S) + " and the line width with no speck is " + mhz(v.w) + (v.S > v.w ? ": you can see it." : ": hidden inside the line."); },
     find: [["See a 25 nm speck split the line.", (s) => { const v = q(s); return v.r >= 24 && v.r <= 25.5 && v.S > v.w; }],
       ["At Q = 10⁸, see a speck that Q = 10⁷ would hide.", (s) => { const v = q(s); return Math.abs(s.lq - 8) < 0.015 && v.S > v.w && v.S < widthAt(1e7); }]],
     controls: [{ name: "lr", label: "Speck radius", min: 1, max: 2.176, step: 0.002, value: 1.778, show: (v) => (10 ** v).toFixed(0) + " nm" },
       { name: "lq", label: "Q of the ring", min: 7, max: 9, step: 0.01, value: 7.5, show: (v) => big(10 ** v) }],
     draw(k, s) {
-      const v = q(s), lo = -(v.S + 3 * v.w), hi = 3 * v.w, span = hi - lo;
+      const v = q(s), lo = -(v.S + 3 * (v.w + more(v.r))), hi = 3 * v.w, span = hi - lo;
       const step = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find((d) => span / d <= 5) || 100, ticks = [];
       for (let i = Math.ceil(lo / step); i * step <= hi; i++) ticks.push(Math.round(i * step * 10) / 10);
       const p = k.plot({ x: 60, y: 90, w: 500, h: 290, xr: [lo, hi], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: ticks, yt: [0, 0.5, 1] });
@@ -63,7 +63,7 @@
       /* two bars, on a scale that goes up by tens */
       const base = 380, top = 100, Y = (m) => base - (Math.log10(Math.max(0.01, Math.min(100, m))) + 2) / 4 * (base - top);
       for (const m of [0.01, 0.1, 1, 10, 100]) { k.line([[660, Y(m)], [870, Y(m)]], k.line_, 1); k.text(String(m), 650, Y(m) + 6, { align: "right", c: k.soft, size: 18 }); }
-      for (const [x, m, c, name] of [[690, v.S, k.violet, "splitting"], [790, v.w, k.gold, "width"]]) {
+      for (const [x, m, c, name] of [[680, v.S, k.violet, "splitting"], [806, v.w, k.gold, "width"]]) {
         k.box(x, Y(m), 56, base - Y(m), c);
         k.text(name, x + 28, base + 28, { align: "center", bold: true });
         k.text(mhz(m), x + 28, base + 52, { align: "center", c: k.soft, size: 18 });

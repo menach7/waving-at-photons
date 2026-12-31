@@ -3,8 +3,8 @@
   const need = (s) => (100 - s.R) / 10, seed = 0.0004;                     // lifted atoms needed for growth, and the share of light that starts by itself
   const steady = (p, a) => { const b = p / a - 1 + seed * p, d = b * b + 4 * seed * p; return Math.max(0, (b + Math.sqrt(d)) / 2); };    // photons, for pump p and threshold a
   Lab("fig1", { h: 560, foot: true, animate: true, warm: 3, label: "A lamp pumps a rod of atoms between two mirrors, and the beam falls on a screen",
-    say: (s) => "Pump " + s.p.toFixed(2) + ", right mirror sends back " + s.R + " percent. The threshold is " + need(s).toFixed(2) + ". " + (s.p < need(s) ? "Below it: only a faint glow." : "Above it: a beam comes out, and the number of lifted atoms no longer grows."),
-    find: [["Find the smallest pump that gives a beam with a 90% mirror.", (s) => s.R === 90 && s.p >= 1.04 && s.p <= 1.2], ["Get a beam with half that pump.", (s) => s.p <= 0.55 && s.p > need(s) * 1.08]],
+    say: (s) => "Pump " + s.p.toFixed(2) + ", right mirror sends back " + s.R + " percent. The threshold is " + need(s).toFixed(2) + ". " + (s.p <= need(s) ? "Not above it: only a faint glow." : "Above it: a beam comes out, and the number of lifted atoms no longer grows."),
+    find: [["Find the smallest pump that gives a beam with a 90% mirror.", (s) => s.R === 90 && s.p > 1 && s.p <= 1.2], ["Get a beam with half that pump.", (s) => s.p <= 0.55 && s.p > need(s) * 1.08]],
     controls: [{ name: "p", label: "Pump", min: 0, max: 3, step: 0.02, value: 0.6, show: (v) => v.toFixed(2) }, { name: "R", label: "Right mirror sends back", min: 75, max: 98, step: 1, value: 90, show: (v) => v + "%" }],
     init(s) { s.n = 0; s.q = 0; s.at = Array.from({ length: 60 }, () => [Math.random(), Math.random(), Math.random()]); },
     step(s, dt) { for (let i = 0; i < 30; i++) { const h = dt / 30 * 2; s.n += h * (s.p - s.n - s.n * s.q); s.q += h * 12 * ((s.n / need(s) - 1) * s.q + seed * s.n); s.q = Math.max(0, s.q); } },
@@ -30,11 +30,11 @@
       const card = [[842, 90], [886, 74], [886, 204], [842, 220]]; k.area(card, k.paper); k.line([...card, card[0]], k.ink, 2);
       if (out > 0.05) { const spot = (r) => Array.from({ length: 33 }, (_, i) => [864 + 9 * r * Math.cos(i * Math.PI / 16), y + 22 * r * Math.sin(i * Math.PI / 16)]); k.area(spot(0.4 + 0.6 * out), k.red, Math.min(1, 0.3 + out)); }
       name("screen", 862, 244);
-      k.dot(300, 270, 6, k.violet); k.text("lifted atom", 314, 276, { c: k.soft, size: 18 }); k.dot(460, 270, 6, k.line_); k.text("low atom", 474, 276, { c: k.soft, size: 18 });
+      k.dot(300, 270, 6, k.violet); k.text("lifted atom", 314, 276, { c: k.soft, size: 18 }); k.dot(460, 270, 6, k.line_); k.text("atom at rest", 474, 276, { c: k.soft, size: 18 });
       const T = need(s), p = k.plot({ x: 60, y: 300, w: 470, h: 190, xr: [0, 3], yr: [0, 3], xl: "pump", yl: "light coming out", xt: [0, 1, 2, 3] }), f = (v) => steady(v, T) * T;
       p.curve(f, k.violet); k.dot(p.X(s.p), p.Y(Math.min(3, f(s.p))), 8, k.red); if (T <= 3) { k.line([[p.X(T), 300], [p.X(T), 490]], k.soft, 1.5, [6, 6]); k.text("threshold " + T.toFixed(2), p.X(T) + (T > 1.8 ? -8 : 8), 316, { size: 18, align: T > 1.8 ? "right" : "left" }); }
       k.text("lifted atoms", 600, 330, { c: k.soft }); k.box(600, 344, 260, 26, k.wash); k.box(600, 344, 260 * Math.min(1, s.n / 3), 26, k.violet); k.line([[600 + 260 * T / 3, 338], [600 + 260 * T / 3, 376]], k.ink, 3);
-      k.text("the mark: enough", 600, 402, { c: k.soft, size: 18 }); k.text("to beat the losses", 600, 426, { c: k.soft, size: 18 }); k.foot(s.p < T ? "Only a faint glow" : "A laser beam");
+      k.text("the mark: enough", 600, 402, { c: k.soft, size: 18 }); k.text("to beat the losses", 600, 426, { c: k.soft, size: 18 }); k.foot(s.p <= T ? "Only a faint glow" : "A laser beam");
     } });
 
   const G = 3, grow = (f, z) => Math.exp(G * (2 * f - 1) * z);

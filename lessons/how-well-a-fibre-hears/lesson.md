@@ -19,7 +19,7 @@ Try to read raised letters with your whole palm and they blur together; a finger
 ::: fig
 <div id="fig1"></div>
 
-[Left: the trench and the box, with two sources on the ground, and below them the signal against the distance between the marks. Right: 40 m of the fibre, with the wave of the ground in it and two marks. The wave is shown far slower than real.]{.soft}
+[Left: the trench and the box, with a source on the ground, and below them the sum between the two marks now. Right: 40 m of the fibre, with the wave of the ground in it and the two marks, and below it the signal against the distance between the marks. The wave is shown far slower than real.]{.soft}
 :::
 
 ::: txt
@@ -55,7 +55,7 @@ In rock: the wave goes faster, so it gets further in one swing.
 ::: fig
 <div id="fig2"></div>
 
-[What the box reads along 100 m of fibre when two sources shake the ground, one weak. The red bar is the piece of fibre heard at one moment, drawn to the same scale. A simple model, with made-up noise. The marks are taken to be close together.]{.soft}
+[What the box reads along 100 m of fibre when two sources shake the ground, one weak. The red bar is the piece of fibre heard at one moment, drawn to the same scale. A simple model, with made-up noise. The marks are taken to be close together, to show the blur of the flash alone. In a real fibre, marks closer than the red bar give a weaker signal, so they are set at least that far apart.]{.soft}
 :::
 
 ::: txt
@@ -95,8 +95,8 @@ For 10 km that is 5.1 kHz, for 50 km 1.02 kHz.
 
 A wave of length $\Lambda=v/f$ stretches the fibre by a share $\varepsilon$ at most. Adding it up over a gauge length $G$, the largest signal is
 $$\varepsilon G\,\frac{|\sin(\pi G/\Lambda)|}{\pi G/\Lambda}.$$
-The shape $\sin x/x$ is called *sinc*.
-It is nothing when $G=\Lambda,2\Lambda,\dots$ and largest when $G=\Lambda/2,3\Lambda/2,\dots$
+The fraction is the share that is left after the sum. Its shape, $\sin x/x$, is called *sinc*.
+The $G$ in front cancels the $G$ below, so the signal is $\varepsilon\,(\Lambda/\pi)\,|\sin(\pi G/\Lambda)|$. This signal is nothing when $G=\Lambda,2\Lambda,\dots$ and largest when $G=\Lambda/2,3\Lambda/2,\dots$
 
 **How faint?** If the noise turns the echo's arrow by 0.01 radians over 10 m, the smallest strain that shows is $1.1\times10^{-10}$.
 :::
@@ -150,7 +150,7 @@ A longer fibre can follow
 
 ::::: two
 ::: txt
-**1.** Two sounds 2.0 m apart must be told apart, with marks closer than that. How long may the flash be?
+**1.** Two sounds 2.0 m apart must be told apart, with marks 2.0 m apart. How long may the flash be?
 
 <details><summary>Worked answer</summary>
 

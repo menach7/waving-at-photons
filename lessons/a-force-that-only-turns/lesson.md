@@ -90,7 +90,7 @@ It turns faster and faster, and the motion along the field gets slower, since th
 
 A charge $q$ with velocity $\vec v$ in a field $\vec B$ feels
 $$\vec F=q\,\vec v\times\vec B,\qquad F=qvB\sin\alpha,$$
-where $\alpha$ is the angle between path and field.
+where $\alpha$ is the angle between path and field. For sizes, here and in the steps below, take $q$ without its sign.
 
 ### 2. No work
 
@@ -119,7 +119,7 @@ Travel along with the circle. The field through it grows, and a changing field m
 $$\Delta K_\perp=q\,\pi r^2\,\frac{\Delta B}t=\frac{q^2Br^2}{2m}\,\Delta B=K_\perp\frac{\Delta B}B,$$
 where we used $r=mv_\perp/qB$ from step 3, so that $K_\perp=\tfrac12mv_\perp^2=q^2B^2r^2/2m$. Hence
 $$\frac{K_\perp}B=\text{constant}.$$
-The total $K$ is constant too (step 2). So what $K_\perp$ wins, $K_\parallel$ loses.
+Now stand still beside the bottle. The sideways speed is the same, so this still holds. But here the field does not change in time, so the total $K$ is constant too (step 2). What $K_\perp$ wins, $K_\parallel$ loses.
 
 ### 7. Who is turned back
 
@@ -131,7 +131,7 @@ With ends four times as strong, everything above 30° is held.
 
 ### What this picture leaves out
 
-A charge that goes in a circle sends out a little light and slowly loses energy. For fast electrons in large rings this is so strong that it is used as a lamp for X-rays. Near the speed of light, the mass in these formulas must be replaced by $\gamma m$, and the turns get slower. In the sky, electric fields also take part.
+A charge that goes in a circle sends out a little light and slowly loses energy. For fast electrons in large rings this is so strong that it is used as a lamp for X-rays. Near the speed of light, the mass in the formulas for $r$ and $t$ must be replaced by $\gamma m$, and the turns get slower. In the sky, electric fields also take part.
 
 ## Say it back
 

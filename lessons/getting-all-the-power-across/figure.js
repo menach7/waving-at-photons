@@ -9,7 +9,7 @@
     const re = (a * p + b * q) / d, im = (b * p - a * q) / d;
     return { r1, second: (1 - r1 * r1) * r2, m: Math.hypot(re, im), ph: Math.atan2(im, re) };
   }
-  const share = (q) => Math.round(100 * q.m * q.m);
+  const share = (q) => (100 * q.m * q.m).toFixed(1);
   function meter(k, x, y, v, label) {      // a dial whose needle shows v, from 0 to 0.4
     k.box(x - 62, y - 64, 124, 84, k.paper); k.line([[x - 62, y - 64], [x + 62, y - 64], [x + 62, y + 20], [x - 62, y + 20], [x - 62, y - 64]], k.ink, 2);
     k.line(Array.from({ length: 33 }, (_, i) => { const a = (-55 + 110 * i / 32) * Math.PI / 180; return [x + 52 * Math.sin(a), y + 10 - 52 * Math.cos(a)]; }), k.soft, 1.5);
@@ -46,7 +46,7 @@
       rows.forEach(([name, f, c], i) => { const y = 242 + 54 * i;
         k.text(name, 514, y + 5, { c: k.soft, size: 16 }); k.line([[620, y], [870, y]], k.line_, 1.5);
         k.line(Array.from({ length: 151 }, (_, j) => [620 + 250 * j / 150, y - 38 * f(4 * Math.PI * j / 150)]), c, 3); });
-      k.foot(share(q) + "% of the power comes back", (100 - share(q)) + "% goes on to the antenna");
+      k.foot(share(q) + "% of the power comes back", (100 - share(q)).toFixed(1) + "% goes on to the antenna");
     } });
 
   /* ---- fig2: the same piece, 100 Ω and 0.50 m, at other frequencies ---- */

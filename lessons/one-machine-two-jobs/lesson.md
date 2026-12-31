@@ -92,8 +92,8 @@ An electric car uses the same trick. To brake, it runs its motor as a generator 
 ::: txt
 ### 1. The voltage of a turning coil
 
-A coil of $N$ turns and area $A$ turns at the rate $\omega$, in radians per second, in a field $B$. The field through it is $BA\cos\omega t$. By Faraday's law
-$$V=N\left|\frac{d\Phi}{dt}\right|\quad\Rightarrow\quad V=NBA\,\omega\sin\omega t .$$
+A coil of $N$ turns and area $A$ turns at the rate $\omega$, in radians per second, in a field $B$. The *flux* through it, the field times the area that faces it, is $\Phi=BA\cos\omega t$. By Faraday's law
+$$V=-N\frac{d\Phi}{dt}\quad\Rightarrow\quad V=NBA\,\omega\sin\omega t .$$
 
 ### 2. The push on it
 
@@ -110,7 +110,7 @@ The electrical power on one side is exactly the mechanical power on the other. T
 ::: txt
 ### 4. A steady motor
 
-With many coils and a split ring, the push and the back voltage stay steady: $\tau=kI$ and $V_\text{back}=k\omega$, with the **same** number $k$. The battery voltage is shared between the resistance and the back voltage:
+With many coils, and a ring split into many parts instead of two, the push and the back voltage stay steady: $\tau=kI$ and $V_\text{back}=k\omega$, with the **same** number $k$. From here on $V$ is the battery voltage, not the coil's. It is shared between the resistance and the back voltage:
 $$V=IR+k\omega .$$
 With $V=6$ V, $R=2$ ohm and $k=0.020$ V s, the free speed is $V/k=300$ radians per second, 2865 turns a minute, with no current. Held still, the current is $V/R=3.0$ A, the torque 0.060 N m, and all 18 W become heat.
 
@@ -184,11 +184,11 @@ $NBA\,\omega=100\times0.10\times0.0020\times2\pi\times50=6.3$ V.
 :::
 
 ::: txt
-**2.** A 12 V motor with 1.5 ohm draws 2.0 A while running. Find the back voltage, the heat, the work and the share that is useful. What if it is held still?
+**2.** A 12 V motor with 1.5 ohm draws 2.0 A while running. Find the back voltage, the heat and the work each second, and the share that is useful. What if it is held still?
 
 <details><summary>Worked answer</summary>
 
-Back voltage $12-2.0\times1.5=9.0$ V. Heat $2.0^2\times1.5=6$ W. Work $9.0\times2.0=18$ W, which is 75% of the 24 W from the battery. Held still: $12/1.5=8.0$ A, and $12\times8.0=96$ W of heat.
+Back voltage $12-2.0\times1.5=9.0$ V. Heat each second $2.0^2\times1.5=6$ W. Work each second $9.0\times2.0=18$ W, which is 75% of the 24 W from the battery. Held still: $12/1.5=8.0$ A, and $12\times8.0=96$ W of heat.
 
 </details>
 :::

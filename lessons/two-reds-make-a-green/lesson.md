@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Turn a small loudspeaker up too far and you hear tones that were never in the music. Most green laser pointers do something like that with light: there is no green laser inside.
+Turn a small loudspeaker up too far and you hear tones that were never in the music. Most green laser pointers do something like that with light: there is no green laser inside. The two "reds" are infrared, beyond the red that an eye can see.
 :::
 
 ## See it
@@ -57,7 +57,7 @@ A filter after the crystal stops the leftover infrared. Cheap pointers may leave
 ::: fig
 <div id="fig2"></div>
 
-[A crystal that turns 2% green for each watt, when the light is weak. Left: the share turned green. Right: the green power. Each step on the infrared scale is ten times; each step on the green scale is a hundred times.]{.soft}
+[A crystal that turns 2% green for each watt, when the light is weak. Left: the share turned green. Right: the green power; the violet dot is for twice the infrared. Each step on the infrared scale is ten times; each step on the green scale is a hundred times.]{.soft}
 :::
 
 ::: txt
@@ -77,13 +77,13 @@ More. While little is used up, each green photon needs two infrared ones to meet
 ::: txt
 ### 1. A bent swing
 
-Take a swing that answers a push $E$ as
-$$P=\chi_1E+\chi_2E^2.$$
-With $E=\cos\omega t$, the second term is
+Take a swing $x$ that answers a push $E$ as
+$$x=\chi_1E+\chi_2E^2.$$
+The numbers $\chi_1$ and $\chi_2$ belong to the crystal. With $E=\cos\omega t$, the second term is
 $$\chi_2\cos^2\omega t=\tfrac12\chi_2\,(1+\cos2\omega t):$$
 a steady shift, and a swing at $2\omega$.
 
-In an even crystal, turning $E$ round must turn $P$ round, so $\chi_2=0$.
+In an even crystal, turning $E$ round must turn $x$ round, so $\chi_2=0$.
 :::
 
 ::: txt

@@ -85,7 +85,7 @@
       }
       const stream = (pts, weak) => {
         const L = []; let n = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); n += d; }
-        k.line(pts, weak ? k.line_ : k.soft, weak ? 1 : 1.5, weak ? [3, 6] : undefined);
+        k.line(pts, k.soft, 1.5, weak ? [3, 6] : undefined);
         if (weak || n < 1) return;
         for (let d = (t * 500 * R.v) % R.gap; d < n; d += R.gap) {
           let i = 0, e = d; while (i < L.length - 1 && e > L[i]) e -= L[i++];
@@ -106,8 +106,8 @@
       k.text(R.before[0], C[0], 176, { size: 16, align: "center" });
       k.arrow(C[0], 186, C[0], 212, k.ink, 2);
       Lab.parts.nucleus(k, C[0] - 26, 252, R.after[1], R.after[2], 4);
-      if (s.ray == 0) Lab.parts.nucleus(k, C[0] + 68, 244, 2, 2, 5.5);
-      else if (s.ray == 1) { k.dot(C[0] + 56, 238, 6, red(k)); k.ring(C[0] + 74, 268, 4.5, k.soft, 1.5); }
+      if (s.ray == 0) Lab.parts.nucleus(k, C[0] + 68, 244, 2, 2, 4);
+      else if (s.ray == 1) { k.dot(C[0] + 44, 238, 2.5, k.ink); k.text("electron", C[0] + 54, 243, { size: 16 }); k.ring(C[0] + 44, 266, 2.5, k.soft, 1.5); k.text("neutrino", C[0] + 54, 271, { size: 16 }); }      // both far smaller than a proton, and not in its colour
       else { const wave = []; for (let u = 0; u <= 56; u += 2) wave.push([C[0] + 34 + u, 248 + 7 * Math.sin(u * Math.PI / 9)]); k.line(wave, red(k), 2.5); k.arrow(C[0] + 88, 248, C[0] + 106, 248, red(k), 2.5); }
       k.text(R.after[0], C[0], 296, { size: 16, align: "center" });
       k.text(R.out, C[0], 320, { size: 16, align: "center" });

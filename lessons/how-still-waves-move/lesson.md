@@ -20,7 +20,7 @@ The nitrogen atom in an ammonia molecule can swing from one side to the other an
 ::: fig
 <div id="fig1"></div>
 
-[An electron in a box one nanometre wide, slowed down about a million billion times. Shaded: the chance of finding it. The red dot is the average place, and the curve below shows where it has been. Above the box, a chain molecule about as long, drawn: it is only roughly such a box. *The wave itself* has a size at every place and also a phase, like the angle of a clock hand. So it is drawn as an arrow that turns round the line of the box. The arrow does not point anywhere in the room. Its length squared is the chance.]{.soft}
+[An electron in a box one nanometre wide, slowed down about a million billion times. Shaded: the chance of finding it. The red dot is the average place, and the curve below shows where it has been. Above the box, a chain molecule about as long, drawn: it is only roughly such a box. *The wave itself* has a size at every place and also a phase, like the angle of a clock hand. So it is drawn as an arrow that turns round the line of the box. The arrow does not point anywhere in the room. Its length squared says how thickly the chance lies at that place: it is the height of the shaded curve, and the shaded area is the chance.]{.soft}
 :::
 
 ::: txt
@@ -96,7 +96,7 @@ $$\Psi(x,t)=\sum_nc_n\,\psi_n(x)\,e^{-iE_nt/\hbar}.$$
 
 ### 2. Two parts
 
-With real $a$ and $b$, and $\omega=(E_2-E_1)/\hbar$,
+Take $\Psi=a\,\psi_1e^{-iE_1t/\hbar}+b\,\psi_2e^{-iE_2t/\hbar}$, with real $a$ and $b$. The two chances add up to 1, so $a^2+b^2=1$. With $\omega=(E_2-E_1)/\hbar$,
 $$|\Psi|^2=a^2\psi_1^2+b^2\psi_2^2+2ab\,\psi_1\psi_2\cos\omega t .$$
 
 ### 3. The average place
@@ -105,7 +105,7 @@ Here $\langle x\rangle$ is the average of $x$ over many tries. In a box of width
 $$\langle x\rangle=\frac L2+2ab\,x_{12}\cos\omega t,\qquad x_{12}=\frac2L\int_0^Lx\sin\frac{\pi x}L\sin\frac{2\pi x}L\,dx .$$
 Use $2\sin A\sin B=\cos(A-B)-\cos(A+B)$ and $\int_0^L x\cos\frac{q\pi x}L\,dx=-\frac{2L^2}{q^2\pi^2}$ for odd $q$:
 $$x_{12}=\frac1L\left(-\frac{2L^2}{\pi^2}+\frac{2L^2}{9\pi^2}\right)=-\frac{16L}{9\pi^2}=-0.18\,L .$$
-For even $q$ the integral is zero. That is why steps 1 and 3 do not swing.
+For even $q$ (2, 4 and so on) the integral is zero. That is why steps 1 and 3 do not swing.
 :::
 
 ::: txt

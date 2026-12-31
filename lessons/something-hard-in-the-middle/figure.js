@@ -33,7 +33,7 @@
     say: (s) => "An alpha particle of " + s.E + " MeV, aimed " + s.b + " femtometres off the middle of a gold nucleus is turned by " + Math.round(turnOf(+s.b, +s.E)) + " degrees. It comes no closer than " + Math.round(nearest(+s.b, +s.E)) + " femtometres.",
     find: [["Send one straight back.", (s) => +s.b === 0],
       ["Find the aim that turns it by 90°.", (s) => Math.abs(turnOf(+s.b, +s.E) - 90) < 1.5]],
-    controls: [{ name: "b", label: "Aim, off centre", min: 0, max: 180, step: 1, value: 60, show: (v) => v + " fm" },
+    controls: [{ name: "b", label: "Aim, off centre", min: 0, max: 180, step: 0.5, value: 60, show: (v) => v + " fm" },
       { name: "E", label: "Energy", min: 3, max: 8, step: 0.5, value: 5, show: (v) => v + " MeV" }],
     draw(k, s, t) {
       const b = +s.b, E = +s.E, th = turnOf(b, E), R = 210, O = [640, 215], m = 0.9, Rf = R / m;      // m: units of the drawing to one fm
@@ -71,7 +71,7 @@
       if (b > 3) k.line([px([-half, b]), px([half, b])], k.soft, 1.5, [7, 6]);
       k.line([px([-Rf, 0]), px([-14, 0])], k.line_, 1.5, [3, 5]);
       if (b >= 12) { k.arrow(O[0] - 105, O[1], O[0] - 105, O[1] - m * b, k.soft, 2); k.arrow(O[0] - 105, O[1] - m * b, O[0] - 105, O[1], k.soft, 2); }
-      k.text("aim: " + b + " fm", O[0] - 105, O[1] + 24, { c: k.soft, size: 17, align: "center" });
+      k.text("aim: " + b + " fm", O[0] - 105, O[1] + 30, { c: k.soft, size: 17, align: "center" });
       /* the path, the closest point, the particle */
       k.line(P.pts.filter((q) => inside(q.p)).map((q) => px(q.p)), k.gold, 3);
       k.line([O, px(P.close)], k.violet, 2.5);
@@ -84,8 +84,8 @@
       k.line([[O[0] - 8, O[1] + 6], [Z[0] - 50, Z[1] - 16]], k.line_, 1.5); k.line([[O[0] + 8, O[1] + 6], [Z[0] + 50, Z[1] - 16]], k.line_, 1.5);
       k.ring(Z[0], Z[1], 52, k.ink, 1.5);
       Lab.parts.nucleus(k, Z[0], Z[1], 79, 118, 4.9);
-      k.text("its nucleus, larger still:", Z[0], Z[1] + 68, { c: k.soft, size: 15, align: "center" });
-      k.text("79 protons, 118 neutrons", Z[0], Z[1] + 88, { c: k.soft, size: 15, align: "center" });
+      k.text("79 protons, 118 neutrons:", Z[0], Z[1] + 68, { c: k.soft, size: 15, align: "center" });      // the longer line where the circle is wider
+      k.text("its nucleus, larger still", Z[0], Z[1] + 88, { c: k.soft, size: 15, align: "center" });
       k.dot(758, 414, 7, k.gold); k.text("alpha particle", 772, 420, { c: k.soft, size: 16 });
 
       k.foot("turned by " + Math.round(th) + "°", ["closest it comes: " + Math.round(nearest(b, E)) + " fm", k.violet], "the nucleus reaches about 7 fm");
@@ -120,8 +120,8 @@
     draw(k, s) {
       if (!counted) count();
       const i = Math.round((+s.n - 2) * 4), N = MANY[i], bins = counted[i];
-      const P = k.plot({ x: 90, y: 60, w: 772, h: 276, xr: [0, 180], yr: [-0.3, 6.3], xl: "turned by (degrees)", yl: "particles in each 10° (each line up: ten times more)", xt: [0, 30, 60, 90, 120, 150, 180] });
-      for (let p = 0; p <= 6; p++) { if (p) k.line([[90, P.Y(p)], [862, P.Y(p)]], k.line_, 1); k.text(spaced(10 ** p), 80, P.Y(p) + 6, { c: k.soft, size: 15, align: "right" }); }
+      const P = k.plot({ x: 102, y: 60, w: 760, h: 276, xr: [0, 180], yr: [-0.3, 6.3], xl: "turned by (degrees)", yl: "particles in each 10° (each line up: ten times more)", xt: [0, 30, 60, 90, 120, 150, 180] });
+      for (let p = 0; p <= 6; p++) { if (p) k.line([[102, P.Y(p)], [862, P.Y(p)]], k.line_, 1); k.text(spaced(10 ** p), 92, P.Y(p) + 6, { c: k.soft, size: 15, align: "right" }); }
       const base = P.Y(-0.3), red = parseInt(k.paper.slice(1, 3), 16) < 128 ? "#ff8a9c" : "#7f1230";
       bins.forEach((n, j) => { if (n) k.box(P.X(EDGES[j]) + 3, P.Y(Math.log10(n)) - (n === 1 ? 3 : 0), P.X(10) - P.X(0) - 6, base - P.Y(Math.log10(n)) + (n === 1 ? 3 : 0), red, 0.85); });
       /* what the law of the hard speck expects, above 10 degrees */

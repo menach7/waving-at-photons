@@ -57,7 +57,7 @@ The loss of power with distance is called *attenuation*.
 ::: fig
 <div id="fig2"></div>
 
-[Very clean glass. Dashed: the two causes. Full line: both together. Each level line is ten times the one below.]{.soft}
+[Very clean glass. Dashed: the two causes. Full line: both together. Each level line is ten times the one below. The coloured strip starts at green, 500 nm; blue and violet lie further left, off the picture.]{.soft}
 :::
 
 ::: txt
@@ -87,7 +87,7 @@ $$\text{loss in dB}=10\log_{10}\frac{P_\text{in}}{P_\text{out}}.$$
 ::: txt
 ### 2. The two causes
 
-For very clean glass, with $\lambda$ in µm, in dB/km:
+Let $\alpha$ be the loss in dB/km and $\lambda$ the wavelength in micrometres, µm (1 µm is 1000 nm, so 1550 nm is 1.55 µm). For very clean glass:
 $$\alpha\approx\frac{0.8}{\lambda^4}+7.8\times10^{11}\,e^{-48.5/\lambda}.$$
 The lowest value is 0.16, at 1.54 µm. Common cable is a little above: about 0.2 dB/km at 1550 nm and 0.4 at 1310 nm. Thick-core fibre loses 2.5 to 3 dB/km at 850 nm.
 :::

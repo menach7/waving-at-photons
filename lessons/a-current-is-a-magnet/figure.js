@@ -34,8 +34,8 @@
       k.g.save(); k.g.beginPath(); k.g.rect(0, 0, 900, 529); k.g.clip();
       if (!s.cut) {                                                  // the same lines, turned round the axis
         const cam = k.camera(450, 275, 92, s.yaw, s.pitch, 14), hs = heights(s.n), R = 40;
-        const wire = (front) => { for (const h of hs) { let run = []; const end = () => { if (run.length > 1) { k.g.globalAlpha = front ? 1 : 0.45; k.line(run, k.copper, 7); if (front) k.line(run, k.copperLit, 2); k.g.globalAlpha = 1; } run = []; }; for (let i = 0; i <= R; i++) { const f = 2 * Math.PI * i / R, p = cam(Math.cos(f), Math.sin(f), h); (p[2] > 0) === front ? run.push(p) : end(); } end();
-          for (let i = 0; i < 6; i++) { const f = i * Math.PI / 3 + 0.9 * t, p = cam(Math.cos(f), Math.sin(f), h); if ((p[2] > 0) === front) k.dot(p[0], p[1], front ? 5 : 3.5, k.red); } } };
+        const wire = (front) => { for (const h of hs) { const axis = cam(0, 0, h)[2]; let run = []; const end = () => { if (run.length > 1) { k.g.globalAlpha = front ? 1 : 0.45; k.line(run, k.copper, 7); if (front) k.line(run, k.copperLit, 2); k.g.globalAlpha = 1; } run = []; }; for (let i = 0; i <= R; i++) { const f = 2 * Math.PI * i / R, p = cam(Math.cos(f), Math.sin(f), h); (p[2] > axis) === front ? run.push(p) : end(); } end();
+          for (let i = 0; i < 6; i++) { const f = i * Math.PI / 3 + 0.9 * t, p = cam(Math.cos(f), Math.sin(f), h); if ((p[2] > axis) === front) k.dot(p[0], p[1], front ? 5 : 3.5, k.red); } } };
         const lines = []; s.lines.forEach((L, i) => { if (i % 4 < 2) return; for (let q = 0; q < 8; q++) { const f = q * Math.PI / 4, c = Math.cos(f), d = Math.sin(f), P = L.filter((_, j) => j % Math.max(1, Math.floor(L.length / 60)) === 0 || j === L.length - 1).map(([x, z]) => cam(x * c, x * d, z)); lines.push([P.reduce((u, p) => u + p[2], 0) / P.length, P, i]); } });
         lines.sort((a, b) => a[0] - b[0]); const show = (part) => part.forEach(([n, P, i]) => { k.g.globalAlpha = Math.max(0.16, Math.min(0.95, 0.5 + 0.28 * n)); k.line(P, k.violet, 2); k.g.globalAlpha = 1; const q = ((0.12 * t + i * 0.137) % 1) * (P.length - 1), j = Math.floor(q); if (n > -0.6 && P[j + 1]) k.dot(P[j][0], P[j][1], 3.2, k.ink, 0.8); });
         const mid = lines.length / 2; show(lines.slice(0, mid)); wire(false); magnetArrow(k, cam(0, 0, -reach(s.n)), cam(0, 0, reach(s.n))); wire(true); show(lines.slice(mid));
@@ -57,7 +57,7 @@
 
   Lab("fig2", { h: 466, label: "Field on the axis against distance",
     say: (s) => "At " + s.z.toFixed(1) + " radii the field is " + (100 * (1 + s.z * s.z) ** -1.5).toFixed(1) + " percent of the field at the centre.",
-    find: [["Find where the field is one eighth of the field at the centre.", (s) => s.z > 1.65 && s.z < 1.85], ["Find where the far rule is less than 5% off.", (s) => s.z ** -3 * (1 + s.z * s.z) ** 1.5 < 1.05]],
+    find: [["Find where the field is one eighth of the field at the centre.", (s) => s.z > 1.65 && s.z < 1.85], ["Find where the far rule is less than 5% off.", (s) => s.z ** -3 * (1 + s.z * s.z) ** 1.5 < 1.0495]],
    
     controls: [{ name: "z", label: "Distance", min: 0.5, max: 8, step: 0.1, value: 2, show: (v) => v.toFixed(1) + " radii" }],
     draw(k, s) {
@@ -65,6 +65,7 @@
       const exact = (z) => (1 + z * z) ** -1.5, far = (z) => z ** -3;
       p.curve(far, k.red, 2, [8, 6]); p.curve(exact); k.dot(p.X(s.z), p.Y(exact(s.z)), 8, k.violet);
       k.line([[440, 90], [490, 90]], k.violet, 3); k.text("the loop", 502, 97); k.line([[440, 124], [490, 124]], k.red, 2, [8, 6]); k.text("far-away rule, 1 over the cube", 502, 131);
-      k.box(0, 418, 900, 48, k.wash); k.text("here the field is " + (100 * exact(s.z)).toFixed(exact(s.z) < 0.01 ? 2 : 1) + "% of the centre", 24, 449, { bold: true }); k.text("the rule is " + (100 * (far(s.z) / exact(s.z) - 1)).toFixed(0) + "% too high", 876, 449, { align: "right" });
+      const over = 100 * (far(s.z) / exact(s.z) - 1);
+      k.box(0, 418, 900, 48, k.wash); k.text("here the field is " + (100 * exact(s.z)).toFixed(exact(s.z) < 0.01 ? 2 : 1) + "% of the centre", 24, 449, { bold: true }); k.text("the rule is " + over.toFixed(over < 10 ? 1 : 0) + "% too high", 876, 449, { align: "right" });
     } });
 })();

@@ -17,7 +17,7 @@
 
   Lab("fig1", { h: 500, animate: true, label: "A thin fibre beside a glass ball",
     say: (s) => { const q = state(s.g, s.d); return "Gap " + s.g + " nanometres, colour " + s.d.toFixed(1) + " megahertz from the ring's own. " + pct(q.T) + " of the light leaves by the fibre and " + pct(1 - q.T) + " is lost in the ring. The light going round is " + times(q.held * FSR) + " times what arrives."; },
-    find: [["Make the light at the end of the fibre vanish.", (s) => state(s.g, s.d).T < 0.001], ["Closer than that, find a gap where half of the light gets through again.", (s) => Math.abs(s.d) < 0.05 && s.g < 541 && Math.abs(state(s.g, 0).T - 0.5) < 0.03]],
+    find: [["Make the light at the end of the fibre vanish.", (s) => state(s.g, s.d).T < 0.001], ["Closer than that, on the ring's own colour, find a gap where half of the light gets through again.", (s) => Math.abs(s.d) < 0.05 && s.g < 541 && Math.abs(state(s.g, 0).T - 0.5) < 0.03]],
     controls: [{ name: "g", label: "Gap", min: 0, max: 1200, step: 1, value: 900, show: (v) => v + " nm" },
       { name: "d", label: "Colour, from the ring's own", min: -10, max: 10, step: 0.1, value: 0, show: (v) => (v > 0.05 ? "+" : "") + v.toFixed(1).replace("-", "−") + " MHz" }],
     draw(k, s, t) {
@@ -30,11 +30,11 @@
       k.line(Array.from({ length: 361 }, (_, i) => { const a = i * Math.PI / 180, rr = R - 20 + amp * Math.cos(22 * a + wt); return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; }), k.violet, 3);
       k.text("going round", cx, cy - 28, { align: "center", c: k.soft, size: 19 });
       k.text("× " + times(q.held * FSR), cx, cy + 10, { align: "center", bold: true, size: 34 });
-      k.text(word(q.ke), cx, cy + 46, { align: "center", size: 19 });
+      k.text(word(q.ke) + (Math.abs(s.d) < 0.05 ? "" : " at 0 MHz"), cx, cy + 46, { align: "center", size: 19 });
       /* the fibre: light arrives from the left; past the ball it is what is left */
       k.box(20, top, 860, 24, k.cyan, 0.16); k.line([[20, top], [880, top]], k.line_, 1.5); k.line([[20, top + 24], [880, top + 24]], k.line_, 1.5);
       const run = (from, to, size, turn, c) => k.line(Array.from({ length: 201 }, (_, i) => { const x = from + (to - from) * i / 200; return [x, mid - 9 * size * Math.cos((x - cx) / 7 - wt + turn)]; }), c, 3);
-      run(82, cx, 1, 0, k.red); run(cx, 818, Math.sqrt(q.T), Math.atan2(q.ti, q.tr), k.gold);
+      run(82, cx, 1, 0, k.red); run(cx, 818, Math.sqrt(q.T), -Math.atan2(q.ti, q.tr), k.gold);      // minus: the maths writes the wave as e^(+iwt), here it is cos(kx - wt)
       Lab.parts.laser(k, 51, mid, k.red); Lab.parts.detector(k, 849, mid);
       k.text("laser", 20, mid - 32, { c: k.soft, size: 18 }); k.text("detector", 880, mid - 32, { align: "right", c: k.soft, size: 18 });
       k.text("gap " + s.g + " nm", cx + R + 40, cy + 70, { c: k.soft, size: 18 });

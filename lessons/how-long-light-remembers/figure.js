@@ -9,8 +9,9 @@
     { name: "sodium lamp", lam: 589.3e-9, len: 589.3e-9 ** 2 / 0.6e-9, own: 0.067, rgb: [255, 180, 30] },
     { name: "helium-neon laser", lam: 633e-9, len: C / 1.5e9, rgb: [240, 50, 50] }];
   /* how clear the stripes are, 0 to 1, when one way is x metres longer */
+  const fade = (x, len) => Math.exp(-((Math.PI * x / len) ** 2) / (4 * Math.LN2));      // one colour of some width: the same rule for every source
   const clear = (m, x) => { const s = SRC[m]; x = Math.abs(x);
-    return s.own ? Math.abs(Math.cos(Math.PI * x / s.len)) * Math.exp(-x / s.own) : Math.exp(-((Math.PI * x / s.len) ** 2) / (4 * Math.LN2)); };
+    return s.own ? Math.abs(Math.cos(Math.PI * x / s.len)) * fade(x, s.own) : fade(x, s.len); };
   const long = (x) => { const [f, u] = x < 1e-6 ? [1e9, "nm"] : x < 1e-3 ? [1e6, "µm"] : x < 1 ? [1e3, "mm"] : x < 1000 ? [1, "m"] : [1e-3, "km"], v = x * f; return (v < 9.95 ? v.toFixed(1) : v.toFixed(0)) + " " + u; };
   const rgb = (c, a) => "rgb(" + c.map((v) => Math.round(v * Math.max(0, Math.min(1, a)))).join(",") + ")";
   const INK = [(a) => "rgba(150, 150, 170, " + a + ")", (a) => "rgba(40, 170, 70, " + a + ")", (a) => "rgba(220, 140, 0, " + a + ")", (a) => "rgba(230, 40, 60, " + a + ")"];
@@ -20,7 +21,7 @@
   const wave = (p, M) => Math.cos(2 * Math.PI * p + phase(p, M));
 
   Lab("fig1", { h: 540, animate: true, warm: 2, label: "A lamp, a half mirror, two mirrors and a screen with stripes; and the two waves that meet at the screen",
-    say: (s) => "The " + SRC[s.src].name + ", one way longer by " + long(10 ** s.u) + ". The stripes are " + Math.round(100 * clear(s.src, 10 ** s.u)) + " percent clear.",
+    say: (s) => "The " + SRC[s.src].name + ", one way longer by " + long(10 ** s.u) + ". At the marked spot the stripes are " + Math.round(100 * clear(s.src, 10 ** s.u)) + " percent clear.",
     find: [["Get clear stripes with the white lamp.", (s) => s.src === 0 && clear(0, 10 ** s.u) > 0.5], ["Find where the green lamp's stripes fade out: under 10% clear.", (s) => s.src === 1 && clear(1, 10 ** s.u) < 0.1]],
     controls: [{ name: "src", label: "Source", options: ["White lamp", "Green lamp", "Sodium lamp", "Laser"], value: 1 },
       { name: "u", label: "One way longer by", min: -7, max: 3, step: 0.02, value: -6.3, show: (v) => long(10 ** v) }],
@@ -44,20 +45,20 @@
         k.box(X0 + i, Y0, 2.6, 120, s.src === 0 ? "rgb(" + [630e-9, 540e-9, 460e-9].map((l) => Math.round(235 * I(l))).join(",") + ")" : rgb(S.rgb, I(S.lam)));
       }
       k.text("screen", X0 + 90, Y0 + 148, { align: "center", c: k.soft, size: 17 });
-      k.text(V > 0.5 ? "clear stripes" : V > 0.1 ? "faint stripes" : "no stripes: even light", X0 + 90, Y0 + 182, { align: "center", bold: true, size: 21 });
+      k.text((V > 0.5 ? "clear stripes" : V > 0.1 ? "faint stripes" : "no stripes") + " at the marked spot", X0 + 90, Y0 + 182, { align: "center", bold: true, size: 21 });
       Lab.parts.frame(k, [bx - 14, Y0 + 46, bx + 14, Y0 + 74], [466, 260], [466, 330]);
       /* ---- the two waves where they meet ---- */
       const L0 = 466, R0 = 890, M = (s.src === 2 ? 0.067 : S.len) / S.lam, D = x / S.lam, run = t * 1.2;
       k.box(L0, 56, R0 - L0, 274, k.paper);
       const trace = (y, f, c, w) => { const q = []; for (let px = 0; px <= 400; px += 2.5) q.push([L0 + 12 + px, y - f(px / 400 * 12 - run)]); k.line(q, c, w); };
-      trace(112, (p) => 24 * wave(p, M), col(1), 3);
+      trace(106, (p) => 20 * wave(p, M), col(1), 3);
       /* the waves run to the right, so the one that arrives D later is the first one at p + D. Later than the memory, the step between the two never holds still */
-      const kept = S.own ? Math.exp(-x / S.own) : V, slip = (1 - kept) * phase(t, 1);
+      const kept = S.own ? fade(x, S.own) : V, slip = (1 - kept) * phase(t, 1);
       const later = (p) => Math.cos(2 * Math.PI * (p + D) + phase(p + D, M) + slip);
-      trace(184, (p) => 24 * later(p), col(1), 3);
-      trace(284, (p) => 22 * (wave(p, M) + later(p)), k.ink, 3);
-      k.text("by one mirror", L0 + 10, 76, { size: 16, c: k.soft }); k.text("by the other, later", L0 + 10, 154, { size: 16, c: k.soft }); k.text("together", L0 + 10, 232, { size: 16, c: k.soft });
-      k.line([[L0, 220], [R0, 220]], k.ink, 1);
+      trace(178, (p) => 20 * later(p), col(1), 3);
+      trace(284, (p) => 20 * (wave(p, M) + later(p)), k.ink, 3);
+      k.text("by one mirror", L0 + 10, 75, { size: 16, c: k.soft }); k.text("by the other, later", L0 + 10, 147, { size: 16, c: k.soft }); k.text("together", L0 + 10, 229, { size: 16, c: k.soft });
+      k.line([[L0, 208], [R0, 208]], k.ink, 1);
       k.line([[L0, 56], [R0, 56], [R0, 330], [L0, 330], [L0, 56]], k.ink, 2);
       k.text("the two waves at one spot of the screen", 678, 38, { align: "center", bold: true, size: 20 });
       if (s.src === 2) { const off = (x / S.len) % 1; k.text("its two colours' stripes: " + Math.min(off, 1 - off).toFixed(2) + " of a stripe apart", 678, 354, { align: "center", size: 17 }); }
@@ -65,7 +66,7 @@
       /* ---- how clear, against how much longer ---- */
       const g = k.plot({ x: 520, y: 402, w: 350, h: 90, xr: [-7, 3], yr: [0, 1], xt: [], yt: [0, 1], xl: "", yl: "how clear the stripes are" });
       if (s.src === 2) {                 // too many ups and downs to draw one by one: shade them
-        for (let u = -2.5; u < 3; u += 0.02) k.line([[g.X(u), g.Y(0)], [g.X(u), g.Y(Math.exp(-(10 ** u) / S.own))]], col(0.3), 2);
+        for (let u = -2.5; u < 3; u += 0.02) k.line([[g.X(u), g.Y(0)], [g.X(u), g.Y(fade(10 ** u, S.own))]], col(0.3), 2);
         const q = []; for (let u = -7; u <= -2.5; u += 0.006) q.push([g.X(u), g.Y(clear(2, 10 ** u))]); k.line(q, col(1), 3);
       } else g.curve((u) => clear(s.src, 10 ** u), col(1), 3, null, 900);
       [[-6, "1 µm"], [-3, "1 mm"], [0, "1 m"], [3, "1 km"]].forEach(([u, name]) => { k.line([[g.X(u), g.Y(0)], [g.X(u), g.Y(0) + 6]], k.soft, 1.5); k.text(name, g.X(u), g.Y(0) + 26, { align: "center", c: k.soft, size: 16 }); });

@@ -30,7 +30,7 @@ Far apart, the electron has a wave round each nucleus. The two waves can be **in
 
 <details><summary>Check your guess</summary>
 
-It grows. Where two waves in step overlap, they add up, and the electron is found there more often than round two separate atoms.
+It grows. Where two waves in step overlap, they add up, and the electron is found there more often than if it sat at one nucleus or the other.
 
 </details>
 
@@ -48,7 +48,7 @@ No. Exactly in the middle the waves cancel, and the electron is never found ther
 
 **The electron between the nuclei pulls on both.** It is attracted by the left one and by the right one. In step, there is more of it in between.
 
-**The wave also gets more room.** A wave that spreads over two atoms is less squeezed than a wave round one, so it needs less energy of motion. You met this in [the box](../why-a-small-box-has-steps/index.html).
+**The wave also gets more room.** A wave that spreads over two atoms is less squeezed than a wave round one, so at first it needs less energy of motion. You met this in [the box](../why-a-small-box-has-steps/index.html). That lets the cloud shrink closer to the nuclei, and in the end the motion goes up again, as the bars in the next picture show.
 
 **Too close is no good either.** The two nuclei push each other away. The bond has the length at which the pushes and pulls balance: the bottom of the valley in the next picture.
 
@@ -62,7 +62,7 @@ No. Exactly in the middle the waves cancel, and the electron is never found ther
 ::: fig
 <div id="fig2"></div>
 
-[Energy of two nuclei and one electron, compared with a hydrogen atom and a far-away nucleus. The ring marks the measured bond. The bars compare the deepest point with a lone atom.]{.soft}
+[Energy of two nuclei and one electron, compared with a hydrogen atom and a far-away nucleus. The ring marks the exact answer for nuclei held still. The bars compare the deepest point with a lone atom. The cloud keeps the chosen tightness at every distance, so unless that is 1.00 the curves level off above zero.]{.soft}
 :::
 
 ::: txt
@@ -114,7 +114,7 @@ $$K=\int\frac{\psi_A\psi_B}{r_A}=(1+R)\,e^{-R}.$$
 
 $\psi_A$ is a solution for a lone atom, so most terms give just $-\tfrac12$. What is left is
 $$E_\pm=-\frac12+\frac1R-\frac{J\pm K}{1\pm S}.$$
-The $1/R$ is the push between the nuclei. The part with $J$ almost cancels it. The bond comes from $K$, the *overlap*.
+The $1/R$ is the push between the nuclei. On its own, $J$ almost cancels it. The bond comes from $K$, the pull on the *overlap* cloud.
 
 In step, the lowest point is at $R=2.49$ (0.132 nm), 1.76 eV below a lone atom. Out of step there is no valley at all.
 
@@ -122,7 +122,7 @@ In step, the lowest point is at $R=2.49$ (0.132 nm), 1.76 eV below a lone atom. 
 
 Use $e^{-\zeta r}$ instead. Squeezing lengths by $\zeta$ multiplies the energy of motion $T$ by $\zeta^2$ and the energy of position $V$ (the attraction together with the push between the nuclei) by $\zeta$:
 $$E=\zeta^2\,T(\zeta R)+\zeta\,V(\zeta R).$$
-The best is $\zeta=1.24$, $R=2.00$ (0.106 nm), with a depth of 2.35 eV. Measured: 0.106 nm and 2.79 eV. A trial wave can never go below the true energy, so we know we are still too high.
+The best is $\zeta=1.24$, $R=2.00$ (0.106 nm), with a depth of 2.35 eV. The exact answer, with the nuclei held still, is 0.106 nm and 2.79 eV. A trial wave can never go below the true energy, so we know we are still too high.
 
 ### 6. Why the motion goes up
 
@@ -184,7 +184,7 @@ Why does one pair of electrons make a bond, and not three electrons?
 
 <details><summary>Worked answer</summary>
 
-$\lambda=1240/4.48=277$ nm, in the ultraviolet. The ozone layer stops nearly all sunlight below about 290 nm, so no. (H~2~ also hardly absorbs at 277 nm, since a single photon there does not lead to a shining swing.)
+$\lambda=1240/4.48=277$ nm, in the ultraviolet. The ozone layer stops nearly all sunlight below about 290 nm, so no. (H~2~ also hardly absorbs at 277 nm: the first jump that light drives well needs about 11 eV.)
 
 </details>
 :::

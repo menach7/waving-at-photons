@@ -11,7 +11,7 @@
     return [a * c - b * s, a * s + b * c]; };
   const kind = (deg, w) => { const f = ((w % 1) + 1) % 1, half = Math.abs(f - 0.5) < 0.03, none = f < 0.03 || f > 0.97;
     if (none || deg < 2 || deg > 88) return "the same swing as before";
-    if (half) return "a swing turned by " + Math.round(2 * deg) + "°";
+    if (half) return "a swing turned by " + Math.round(Math.min(2 * deg, 180 - 2 * deg)) + "°";      // a line turned by 120° lies as if turned by 60° the other way
     if (Math.abs(deg - 45) < 3 && (Math.abs(f - 0.25) < 0.03 || Math.abs(f - 0.75) < 0.03)) return "the tip goes in a circle";
     return "the tip goes in an oval"; };
 
@@ -69,8 +69,8 @@
   /* ---- fig2: the swing before and after a sheet, drawn in depth ---- */
   Lab("fig2", { h: 420, animate: true, label: "A light wave before and after a crystal sheet, its swing drawn as arrows, and seen head on",
     say: (s) => "Sheet turned by " + s.a + " degrees, delay " + (+s.w).toFixed(2) + " of a wave: " + kind(+s.a, +s.w) + ".",
-    find: [["Turn the swing by a right angle.", (s) => Math.abs(s.w - 0.5) < 0.02 && Math.abs(s.a - 45) < 2],
-      ["Make the tip of the arrow go round in a circle.", (s) => (Math.abs(s.w - 0.25) < 0.02 || Math.abs(s.w - 0.75) < 0.02) && Math.abs(s.a - 45) < 2]],
+    find: [["Turn the swing by a right angle.", (s) => kind(+s.a, +s.w) === "a swing turned by 90°"],
+      ["Make the tip of the arrow go round in a circle.", (s) => kind(+s.a, +s.w) === "the tip goes in a circle"]],
     controls: [{ name: "a", label: "Sheet turned by", min: 0, max: 90, step: 1, value: 20, show: (v) => v + "°" },
       { name: "w", label: "Delay", min: 0, max: 1, step: 0.01, value: 0.1, show: (v) => (+v).toFixed(2) + " wave" }],
     draw(k, s, t) {
@@ -89,7 +89,7 @@
       for (const q of [th, th + Math.PI / 2]) k.line([at(290, -0.95 * Math.cos(q), -0.95 * Math.sin(q)), at(290, 0.95 * Math.cos(q), 0.95 * Math.sin(q))], k.cyan, 2, [5, 4]);
       wave(352, 560, (p) => out(th, -w, p));      // here p = kx - wt, so a delay has the other sign
       k.text("before", 130, 60, { align: "center", bold: true, size: 20 }); k.text("sheet", 290, 60, { align: "center", bold: true, size: 20 }); k.text("after", 470, 60, { align: "center", bold: true, size: 20 });
-      k.text("light goes this way →", 130, 392, { align: "center", c: k.soft, size: 17 }); k.text("dashed: the sheet's own two directions", 420, 392, { align: "center", c: k.soft, size: 17 });
+      k.text("light goes this way →", 130, 392, { align: "center", c: k.soft, size: 17 }); k.text("dashed: the sheet's own two directions", 450, 392, { align: "center", c: k.soft, size: 17 });
       /* head on */
       const cx = 750, cy = y0, r = 84, head = (e) => [cx + r * e[1], cy - r * e[0]];
       k.line([head([-1, 0]), head([1, 0])], k.soft, 3);

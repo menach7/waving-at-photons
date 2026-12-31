@@ -20,11 +20,11 @@ Water waves are moving water. Sound is moving air. But light crosses empty space
 ::: fig
 <div id="fig1"></div>
 
-[A light wave going to the right. Violet: the electric field. Blue: the magnetic field. Drag to look from another side.]{.soft}
+[A light wave going to the right. Violet: the electric field. Blue: the magnetic field. The drawing is scaled to fit, so it looks the same at every wavelength and power. Drag to look from another side.]{.soft}
 :::
 
 ::: txt
-The arrows are *fields*: the electric arrow gives the push on any charge put there, the magnetic one only on a charge that moves.
+The arrows are *fields*: the electric arrow gives the push on any charge put there, the magnetic one pushes only a charge that moves, and at right angles to the arrow.
 
 **Guess first.** The picture looks like a snake. Is a ray of light a wiggly thing that is so wide?
 
@@ -60,7 +60,7 @@ The frequency, by the opposite factor. The speed does not. Radio, light and X-ra
 ::: fig
 <div id="fig2"></div>
 
-[Lines of the electric field of one charge. The speed of light is slowed down so that you can watch. The shape on the right shows how much light goes each way.]{.soft}
+[Lines of the electric field of one charge. The speed of light is slowed down so that you can watch. So the charge here is fast beside its light: up to two fifths of the speed of light when it shakes, and nine tenths in "One push". That makes its kinks lean forward. The shape on the right shows how much light a slow charge sends each way.]{.soft}
 :::
 
 ::: txt
@@ -82,7 +82,7 @@ Up and down. Those lines are only pushed along themselves, so they get no kink. 
 
 </details>
 
-**Follow a message.** A mast drives charges up and down a wire, and the kinks run out. Changes in the shaking carry the message. At your phone the passing field pushes charges in its aerial, in step, and the phone reads the changes. The push lies along the field arrows, so an upright sender is best caught by an upright wire, and a level one by a level wire. [An atom that shines](../how-atoms-make-light/index.html) sends too, in its own way.
+**Follow a message.** A mast drives charges up and down a wire, and the kinks run out. Changes in the shaking carry the message. At your phone the passing field pushes charges in its aerial, in step, and the phone reads the changes. The push lies along the electric arrows, so an upright sender is best caught by an upright wire, and a level one by a level wire. [An atom that shines](../how-atoms-make-light/index.html) sends too, in its own way.
 :::
 :::::
 
@@ -114,7 +114,7 @@ Put $E=E_0\cos k(x-ct)$ into the first rule: $B=E/c$. Both peak at the same plac
 
 The energy per volume is $\tfrac12\varepsilon_0E^2+B^2/2\mu_0$. With $B=E/c$ the two parts are equal. It moves with speed $c$, and the mean of $\cos^2$ is one half:
 $$I=\tfrac12\,c\,\varepsilon_0E_0^2.$$
-Light that is absorbed pushes with the pressure $I/c$. This is what holds [a bead](../holding-a-bead/index.html).
+Light that is absorbed pushes with the pressure $I/c$. Light that is bent pushes too, and that is what holds [a bead](../holding-a-bead/index.html).
 
 ### 5. How strong is the kink?
 

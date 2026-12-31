@@ -19,7 +19,7 @@ A glass fibre on a bridge can tell how much the bridge stretches, if you know wh
 ::: fig
 <div id="fig1"></div>
 
-[A press squeezes a small block, whose sides are held. Infrared light, which eyes cannot see, goes through it between two crossed filters. Left: the set-up. Right: a sketch of the atoms at the middle, and what the light meets there.]{.soft}
+[A press squeezes a small block, whose sides are held. Infrared light, which eyes cannot see, goes through it between two crossed filters, both set at 45° to the press. Left: the set-up. Right: a sketch of the atoms at the middle, and what the light meets there.]{.soft}
 :::
 
 ::: txt
@@ -100,21 +100,21 @@ $$p_{44}=\tfrac12(p_{11}-p_{12}).$$
 
 A squeeze $e$ along the press, at an angle $\theta$ to a cube edge, splits the two swings by
 $$\Delta n=\tfrac12n^3e\,\sqrt{(p_{11}-p_{12})^2\cos^{2}2\theta+(2p_{44})^2\sin^{2}2\theta}.$$
-For gallium arsenide $2p_{44}$ is 5.8 times as large as $p_{11}-p_{12}$. With $e=0.0001$ and 2 mm of block, one swing falls behind by 102 nm at 0° and 586 nm at 45°. In glass it is 45 nm at every angle.
+For gallium arsenide $n=3.44$, $p_{11}=-0.165$, $p_{12}=-0.140$ and $p_{44}=-0.072$, so $2p_{44}$ is 5.8 times as large as $p_{11}-p_{12}$. With $e=0.0001$ and 2 mm of block, one swing falls behind by 102 nm at 0° and 586 nm at 45°. In glass ($n=1.45$ for this infrared light) it is 45 nm at every angle. Between 0° and 45° the crystal's egg also leans away from the press, and that too changes how much light gets through.
 
-At 0° only $p_{11}-p_{12}$ counts, at 45° only $p_{44}$. In glass this is the $C$ of the [last lesson](../squeezed-plastic-shows-colours/index.html), told in strain. There the sides are free, so a stress $\sigma$ makes the strains along and across differ by $(1+\nu)\,\sigma/Y$, where $Y$ is the stiffness of the glass (Young's modulus). So $C=n^3(p_{12}-p_{11})(1+\nu)/2Y$. For silica ($n=1.46$, $\nu=0.17$, $Y=73$ GPa) that is $3.7\times10^{-12}$ per pascal.
+At 0° only $p_{11}-p_{12}$ counts, at 45° only $p_{44}$. In glass this is the $C$ of the [last lesson](../squeezed-plastic-shows-colours/index.html), told in strain. There the sides are free, so a stress $\sigma$ makes the strains along and across differ by $(1+\nu)\,\sigma/Y$, where $Y$ is the stiffness of the glass (Young's modulus). So $C=n^3(p_{12}-p_{11})(1+\nu)/2Y$. For silica ($n=1.46$ for light we can see, $\nu=0.17$, $Y=73$ GPa) that is $3.7\times10^{-12}$ per pascal.
 
 ### 4. The stretched fibre
 
-For silica, $p_{11}=0.121$, $p_{12}=0.270$, $p_{44}=-0.075$. Stretched by 0.001 with its sides held, its index drops by 0.00019 for light swinging along and 0.00043 across. A free fibre also gets thinner, by $\nu=0.17$ times the stretch. Then light along the fibre sees $\Delta n/n=-p_e\,\varepsilon$, with
-$$p_e=\tfrac12n^2\left[p_{12}-\nu\,(p_{11}+p_{12})\right]=0.22$$
-for $n=1.468$. The colour sent back moves by $(1-p_e)\,\varepsilon=0.78\,\varepsilon$.
+For silica, $p_{11}=0.121$, $p_{12}=0.270$, $p_{44}=-0.075$. For light in a telecom fibre take $n=1.468$. Stretched by 0.001 with its sides held, its index drops by 0.00019 for light swinging along and 0.00043 across. A free fibre also gets thinner, by $\nu=0.17$ times the stretch. Then light along the fibre sees $\Delta n/n=-p_e\,\varepsilon$, with
+$$p_e=\tfrac12n^2\left[p_{12}-\nu\,(p_{11}+p_{12})\right]=0.22.$$
+The colour sent back moves by $(1-p_e)\,\varepsilon=0.78\,\varepsilon$.
 :::
 :::::
 
 ### What this picture leaves out
 
-A real press does not squeeze a block evenly, and its sides are never held perfectly. The numbers change with the colour of the light; the gallium arsenide ones are for 1150 nm. Not every cube crystal is as symmetric as this: some keep four numbers. Crystals that grow an electric charge when squeezed, as gallium arsenide does, have a second, smaller effect that the sketch leaves out.
+A real press does not squeeze a block evenly, and its sides are never held perfectly. The numbers change with the colour of the light; the gallium arsenide ones are for 1150 nm. Not every cube crystal is as symmetric as this: some keep four numbers. Crystals that grow an electric charge when squeezed, as gallium arsenide does, have a second, smaller effect that the sketch leaves out. And strictly, a quarter turn brings gallium arsenide back to itself only if each atom is then also moved to the opposite side of the centre. That second move changes no stretch, no slide and no egg, so the table is the same as for a full cube.
 
 ## Say it back
 

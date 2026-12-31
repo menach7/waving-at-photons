@@ -41,7 +41,7 @@ Change the delay, then follow the satellite.
 
 **Many small aerials send the same wave**, each a little later than the one beside it.
 
-**The waves are in step in one direction only.** There they add up. In other directions they largely cancel, as [waves do](../two-ways-at-once/index.html).
+**In front of the panel, the waves are in step in one direction only.** There they add up. In other directions they largely cancel, as [waves do](../two-ways-at-once/index.html).
 
 **Change the delays and the beam turns**, with nothing moving. This is a *phased array*.
 
@@ -90,14 +90,14 @@ The strength in the figures is the square of this, divided by $N^2$ so that the 
 Straight ahead the beam, measured between the places where the strength has fallen to half, is about $0.886\,\lambda/(Nd)$ radians wide: 6.3° for 16 aerials half a wave apart, 3.2° for 32. Aimed to the side it widens: 7.3° at 30°.
 
 A second beam has room when
-$$d>\frac{\lambda}{1+|\sin\theta_0|}.$$
-Aimed at 45°, that is 0.59 of a wave; with sixteen aerials its edge shows from about 0.57.
+$$d\ge\frac{\lambda}{1+|\sin\theta_0|}.$$
+Aimed at 45°, that is 0.59 of a wave. With sixteen aerials its edge already shows at 0.56 (13% of the beam) and is half as strong at 0.57. Even before that, a row has small side bumps beside the beam, about 5% of it with sixteen aerials. They are not a second beam.
 :::
 :::::
 
 ### What this picture leaves out
 
-Each small aerial has a pattern of its own, and neighbours disturb one another. A real panel is a square, steered both ways. A delay given in degrees is right for one frequency only. The energy is only moved: in the middle of the beam $N$ aerials give $N^2$ times the strength of one, for $N$ times the power, because other directions get less.
+Each small aerial has a pattern of its own, and neighbours disturb one another. A bare row sends an equally strong beam backwards too; a real panel has a reflecting plate behind it to keep that from going out the back. A real panel is a square, steered both ways. A delay given in degrees is right for one frequency only. The energy is only moved: in the middle of the beam $N$ aerials give $N^2$ times the strength of one, for $N$ times the power, because other directions get less.
 
 ## Say it back
 

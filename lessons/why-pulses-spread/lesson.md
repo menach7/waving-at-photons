@@ -19,7 +19,7 @@ A short flash goes into 100 km of fibre and comes out more than twice as long. N
 ::: fig
 <div id="fig1"></div>
 
-[A laser gives one short flash, which runs through fibre to a detector. Below: the flash as it passes the end, enlarged. The stripes stand for colours very close together, all of them infrared; stripes stacked on each other pass at the same moment.]{.soft}
+[A laser gives one short flash, which runs through fibre to a detector. Below: what the detector records as the flash passes the end, enlarged. Time runs to the right, so what comes out first is at the left. The stripes stand for colours very close together, all of them infrared; stripes stacked on each other pass at the same moment.]{.soft}
 :::
 
 ::: txt
@@ -41,7 +41,7 @@ Change the length of the fibre and watch the colours. Then change the flash.
 
 **A flash holds many colours.** A short burst of wave cannot be one pure colour: it is [many steady waves added](../how-still-waves-move/index.html). The shorter the burst, the wider the band of colours.
 
-**In glass each colour has its own speed.** This is *dispersion*. In ordinary fibre at 1550 nm the shorter wavelengths run faster. So they lead, and the longer ones trail.
+**In glass each colour has its own speed.** This is *dispersion*. The speed meant here is the *group speed*: that of a packet of waves of nearly one colour, not that of the crests inside it. In ordinary fibre at 1550 nm the shorter wavelengths run faster. So they lead, and the longer ones trail.
 
 **No colour is lost.** None is made or taken away. They only change their order in time.
 
@@ -81,7 +81,7 @@ Find the start that gives the shortest arrival.
 ::: txt
 ### 1. The colours
 
-A bell-shaped (*Gaussian*) flash $T$ long holds a band of frequencies about $\Delta\nu=0.44/T$ wide, a band of wavelengths $\Delta\lambda=\lambda^2\Delta\nu/c$. For 50 ps at 1550 nm that is 0.07 nm. (1 ps, a picosecond, is a thousandth of a nanosecond.)
+A bell-shaped (*Gaussian*) flash $T$ long, with all its colours starting together, holds a band of frequencies about $\Delta\nu=0.44/T$ wide, a band of wavelengths $\Delta\lambda=\lambda^2\Delta\nu/c$. For 50 ps at 1550 nm that is 0.07 nm. (1 ps, a picosecond, is a thousandth of a nanosecond.)
 
 The fibre's *dispersion* $D$ says how much longer one wavelength takes than another in a fibre of length $L$ (this $D$ is not the $D$ of spreading heat):
 $$\Delta t=D\,L\,\Delta\lambda.$$
@@ -91,9 +91,9 @@ With $D=17$ ps/(nm km), light 1 nm wide is spread over 1.7 ns by 100 km.
 ::: txt
 ### 2. The whole flash
 
-A Gaussian flash stays Gaussian and grows:
-$$T(L)=T\sqrt{1+(L/L_D)^2},\qquad L_D=\frac{T^2}{1.665^2\,|\beta_2|},$$
-with $\beta_2=-D\lambda^2/2\pi c=-21.7$ ps²/km. For 50 ps, $L_D=41.6$ km: 78 ps after 50 km and 130 ps after 100 km. A 25 ps flash is 242 ps after 100 km.
+A Gaussian flash whose colours start together stays Gaussian and grows:
+$$T(L)=T\sqrt{1+(L/L_D)^2},\qquad L_D=\frac{T^2}{1.665^2\,|\beta_2|}.$$
+Here $\beta_2=-D\lambda^2/(2\pi c)=-21.7$ ps²/km is the same dispersion, counted by frequency instead of wavelength. After the length $L_D$ the flash is $\sqrt2$ times as long. The number $1.665=2\sqrt{\ln2}$ is there because $T$ is measured at half height. Always count $L$ from where the colours were together. For 50 ps, $L_D=41.6$ km: 78 ps after 50 km and 130 ps after 100 km. A 25 ps flash is 242 ps after 100 km.
 :::
 :::::
 

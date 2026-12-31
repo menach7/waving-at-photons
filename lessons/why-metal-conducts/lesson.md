@@ -20,7 +20,7 @@ Copper and glass are both packed with electrons. Copper lets them run. Glass hol
 ::: fig
 <div id="fig1"></div>
 
-[A rod 5 cm long and 5 mm thick, in the circuit of a 6 V lamp. Only outer electrons are shown, not to scale. In copper the drift is really tiny beside the jiggling. Glass is drawn flat, with one bond of each silicon left out. Gaps on the ladder are to scale, bands are not.]{.soft}
+[A rod 5 cm long and 5 mm thick, in the circuit of a 6 V lamp. Only outer electrons are shown, not to scale. In copper the drift is really tiny beside the jiggling. Glass is drawn flat, with one bond of each silicon left out. In pure silicon each upright line is two bonds, one behind the other. Even when it is hot, it has only one free electron for more than a million atoms, so none shows in the circle. Gaps on the ladder are to scale, bands are not.]{.soft}
 :::
 
 ::: txt
@@ -50,7 +50,7 @@ At about 300 °C it starts to glow. Heat has lifted some electrons over the gap,
 ::: fig
 <div id="fig2"></div>
 
-[A simple model: atoms in a row, each with two energy levels, −5 eV and +2 eV. The left side shows how the levels spread as the atoms come closer. The right side shows the levels at the chosen spacing, filled from the bottom.]{.soft}
+[A simple model: atoms in a row, each with two energy levels, −5 eV and +2 eV. The left side shows how the levels spread as the atoms come closer. The right side shows the levels at the chosen spacing, filled from the bottom. A level that is red for half its length holds one electron, a full red one holds two.]{.soft}
 :::
 
 ::: txt
@@ -89,6 +89,8 @@ No. The lower band is exactly full. The next free place is across the gap, far o
 ::::: two
 ::: fig
 <div id="fig3"></div>
+
+[The factor from step 6 of the maths. The true share of electrons is thousands of times smaller, because few places lie close to the edges of the bands.]{.soft}
 :::
 
 ::: txt
@@ -209,11 +211,11 @@ $1239.8/1.12=1107$ nm. Longer waves pass straight through. Silicon looks like me
 :::
 
 ::: txt
-**2.** About what share of electrons does heat lift across the gap of germanium (0.66 eV) at 300 K? Use $e^{-E_g/2k_BT}$.
+**2.** Heat lifts electrons across the gap of germanium (0.66 eV) at 300 K. How small is the factor $e^{-E_g/2k_BT}$?
 
 <details><summary>Worked answer</summary>
 
-$2k_BT=0.0517$ eV, so $e^{-0.66/0.0517}=e^{-12.77}=2.9\times10^{-6}$: about three in a million. For silicon it is under one in a billion.
+$2k_BT=0.0517$ eV, so $e^{-0.66/0.0517}=e^{-12.77}=2.9\times10^{-6}$: about three in a million. For silicon it is under one in a billion. The true shares of electrons are thousands of times smaller still.
 
 </details>
 :::

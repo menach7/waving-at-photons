@@ -55,7 +55,7 @@ In one kind of operation to mend sight, a thin flap is cut in the front of the e
 ::: fig
 <div id="fig2"></div>
 
-[The shortest flash, shaped like a bell, that a band of colours around 800 nm can make. The bar marks its length.]{.soft}
+[The shortest flash, shaped like a bell, that a band of colours around 800 nm can make. The curve is the light's electric field; its square is the strength. The bar marks the length: the time for which the strength is more than half its highest.]{.soft}
 :::
 
 ::: txt
@@ -92,7 +92,7 @@ Helium-neon, 1.5 GHz wide: about 300 ps at best. Titanium-sapphire, 128 THz wide
 
 ### 3. Numbers for one laser
 
-A band 100 nm wide at 800 nm is 47 THz: at best 9.4 fs, a piece of light 2.8 µm long. In a laser 1.5 m long it holds about 470 000 colours and flashes 100 million times a second. At 1 W on average, each flash then carries 10 nJ, about 1 MW while it lasts.
+A band 100 nm wide at 800 nm is 47 THz: at best 9.4 fs, a piece of light 2.8 µm long. In a laser 1.5 m long it holds about 470 000 colours and flashes 100 million times a second. At 1 W on average, each flash then carries 10 nJ, about 1 MW while it lasts. That is about twice 470 000 times the average, because a bell-shaped band also has weaker colours outside the 100 nm, and they add to the peak too.
 :::
 :::::
 

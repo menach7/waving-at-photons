@@ -54,7 +54,7 @@ No. A mark is an echo that *changed* since the flash before. A fibre at rest sen
 
 ### Guarding pipes and rails, and listening to the sea floor
 
-A fibre laid along a pipeline can report digging or a leak anywhere along it. A fibre beside a railway can follow the trains. Telephone cables on the sea floor have spare fibres, and 20 km of one has been used to record a small earthquake.
+A fibre laid along a pipeline can report digging or a leak anywhere along it. A fibre beside a railway can follow the trains. Cables on the sea floor can listen too: 20 km of fibre in a research cable off California, borrowed while the cable was being serviced, has recorded a small earthquake.
 
 ### How large a stretch
 
@@ -62,7 +62,7 @@ A fibre laid along a pipeline can report digging or a leak anywhere along it. A 
 ::: fig
 <div id="fig2"></div>
 
-[Two spots 10 m apart. Left: each sends back an echo, and the arrows show the step of the two waves. Right: the light on the detector when the two echoes fall on it together.]{.soft}
+[Two spots 10 m apart. Left: each sends back an echo, and the arrows show the step of the two waves. With no stretch they are drawn lined up; real ones start at any angle, and only the turn counts. Right: the light on the detector when the box holds the near echo back a little, so that the two fall on it together.]{.soft}
 :::
 
 ::: txt

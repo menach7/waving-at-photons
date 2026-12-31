@@ -75,12 +75,12 @@
   }
 
   Lab("fig1", { h: 478, foot: true, animate: true, warm: 2.5, label: "The whole experiment, with the metal's surface enlarged",
-    say: (s) => metals[s.m][0] + " under light of " + s.nm + " nanometres, brightness " + s.b + ", collector at " + volts(s.v) + ". " + verdict(s),
-    find: [["Find the longest wavelength that frees electrons from sodium.", (s) => s.m === 0 && s.nm >= 500 && s.nm <= 503], ["Free electrons, then stop the current with the voltage.", (s) => fastest(s) > 0.3 && share(s) === 0]],
+    say: (s) => metals[s.m][0] + " under light of " + s.nm + " nanometres" + (s.nm < 380 ? ", ultraviolet" : "") + ", brightness " + s.b + ", collector at " + volts(s.v) + ". " + verdict(s),
+    find: [["Find the longest wavelength that frees electrons from sodium.", (s) => s.m === 0 && s.nm >= 500 && s.nm <= 503], ["Free electrons, then stop the current with the voltage.", (s) => fastest(s) > 0 && share(s) === 0]],
     controls: [{ name: "m", label: "Metal", options: metals.map((x) => x[0]), value: 0 },
-      { name: "nm", label: "Wavelength", min: 200, max: 700, step: 1, value: 650, show: (v) => v + " nm" },
+      { name: "nm", label: "Wavelength", min: 200, max: 700, step: 1, value: 650, show: (v) => v + (v < 380 ? " nm, UV" : " nm") },
       { name: "b", label: "Brightness", min: 1, max: 10, step: 1, value: 4 },
-      { name: "v", label: "Voltage", min: -3, max: 3, step: 0.05, value: 0, show: volts }],
+      { name: "v", label: "Voltage", min: -4, max: 3, step: 0.05, value: 0, show: volts }],
     change(s, name) {
       if (!name) { clear(s); s.I = 0; return; }
       if (name === "nm" || name === "m") clear(s);        // what is in flight belongs to the old light or metal

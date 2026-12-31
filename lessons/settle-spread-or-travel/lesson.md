@@ -19,7 +19,7 @@ In 1858 it took 16 hours to send 98 words through the first telegraph cable unde
 ::: fig
 <div id="fig1"></div>
 
-[Not to scale. A key joins a battery to 3000 km of cable in the sea. At the far end a tiny mirror turns with the current. Red: the voltage along the cable. Dashed: where it ends up. Right: three places, much enlarged. The instrument joins the core to the sea, so at 2 Ω/km the voltage there stays near zero; it reads the current. The current comes back through the sea.]{.soft}
+[Not to scale. A key joins a battery to 3000 km of cable in the sea. At the far end a tiny mirror turns with the current. Red: the voltage along the cable. Dashed: where it ends up. Right: three places, much enlarged, with the two outer ones drawn level. The instrument joins the core to the sea, so at 2 Ω/km the voltage there stays near zero; it reads the current. The current comes back through the sea.]{.soft}
 :::
 
 ::: txt
@@ -94,7 +94,7 @@ $$0=\frac{\partial^2u}{\partial x^2}\qquad\text{(Laplace)}$$
 
 With $R$, $L$ and $C$ for each metre,
 $$LC\,\frac{\partial^2V}{\partial t^2}+RC\,\frac{\partial V}{\partial t}=\frac{\partial^2V}{\partial x^2}.$$
-Fast changes, above about $f=R/(2\pi L)$, travel as waves. Slow ones spread, with $D=1/(RC)$. On a very long line a battery switched on then gives
+Fast changes, above about $f=R/(2\pi L)$, travel as waves, though the resistance still weakens them on the way. Slow ones spread, with $D=1/(RC)$. On a very long line a battery switched on then gives
 $$V=V_0\,\text{erfc}\!\left(\frac{x}{2}\sqrt{\frac{RC}{t}}\right),$$
 where erfc is a standard curve falling from 1 to 0.
 
@@ -104,7 +104,7 @@ A wave goes a distance $vt$. A spreading bump grows to a width of about $\sqrt{2
 
 ### What this picture leaves out
 
-The cable's 2 Ω and 0.2 µF for each kilometre are round values chosen for the model, not measurements of the 1858 cable. A real cable also leaks a little. The times above are for a point on a very long line; at an open end the voltage would be twice as high. In the diffusion equation there is no front: a tiny bit is everywhere at once. Ink in a real glass moves faster than diffusion, because the water flows.
+The cable's 2 Ω and 0.2 µF for each kilometre are round values chosen for the model, not measurements of the 1858 cable. A real cable also leaks a little. The times above are for a point on a very long line; at an open end the voltage would at first be twice as high. In the first figure the far end is joined to the sea, and the current there builds up sooner: at 2 Ω/km it is half way after about 0.5 s. In the diffusion equation there is no front: a tiny bit is everywhere at once. Ink in a real glass moves faster than diffusion, because the water flows.
 
 ## Say it back
 

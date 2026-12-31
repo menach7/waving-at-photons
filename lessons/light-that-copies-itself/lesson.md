@@ -20,7 +20,7 @@ Light from a lamp goes everywhere, in many colours, like a crowd leaving a stati
 ::: fig
 <div id="fig1"></div>
 
-[Two mirrors with atoms between them. The right mirror lets a little light out. The curve shows how much comes out for each pump strength. Brightness is in units chosen for the drawing. The set-up is a drawing, not to scale.]{.soft}
+[Two mirrors with atoms between them. The right mirror lets a little light out. The curve shows how much comes out for each pump strength. Brightness is in units chosen for the drawing. The set-up is a drawing, not to scale. The grey atoms are at rest, in a state so low that they do not swallow this light. So a few lifted atoms are enough here.]{.soft}
 :::
 
 ::: txt
@@ -69,6 +69,8 @@ The third was Einstein's idea, in 1917. It is what the letters S and E stand for
 Heat always leaves more atoms low than high. Even at an enormous temperature it only gets close to half and half. So a hot gas can swallow light, or at best let it through. It can never make it grow.
 
 A laser needs a trick: a third state. Lift atoms to a high state from which they quickly fall into a middle one, and stay there a while. There they pile up.
+
+Many lasers, like the one in the first figure, use a fourth state too. The drop that gives the light ends in a low state that empties at once into the state of rest. Then hardly any atom is left to swallow the light, and a few lifted atoms are already more than the low ones.
 :::
 :::::
 
@@ -117,7 +119,7 @@ $$R_1R_2\,e^{2gL}\ge1\quad\Rightarrow\quad g\ge\frac1{2L}\ln\frac1{R_1R_2}.$$
 
 ### 6. Pumping harder
 
-Let $n$ be the number of high atoms (few are low), $q$ the number of photons, $P$ the pump, $\tau$ the time an atom stays up, $\tau_c$ the time a photon stays between the mirrors, and $G$ the strength of copying:
+Take a laser with four states, whose low state empties at once, so that $N_1\approx0$. Let $n$ be the number of high atoms, $q$ the number of photons, $P$ the pump, $\tau$ the time an atom stays up, $\tau_c$ the time a photon stays between the mirrors, and $G$ the strength of copying:
 $$\frac{dn}{dt}=P-\frac n\tau-Gnq,\qquad\frac{dq}{dt}=Gnq-\frac q{\tau_c}.$$
 When things are steady and there is light, the second equation gives $n=1/G\tau_c$: a fixed number, whatever the pump. The first then gives
 $$q=\tau_c\left(P-P_0\right),\qquad P_0=\frac1{G\tau\tau_c}.$$
@@ -140,7 +142,7 @@ It is a copy of the photon that passed: same colour, same direction, in step wit
 </details>
 
 ::: card
-Lift more atoms than you leave, put mirrors round them, and light copies itself.
+Keep more atoms high than low, put mirrors round them, and light copies itself.
 :::
 
 ## Check yourself

@@ -8,7 +8,7 @@
   /* going m metres back along the line, towards the source, turns the dot clockwise: once round each metre (half a wave) */
   const back = ([u, v], m) => { const a = Math.atan2(v, u) - 2 * PI * m, s = Math.hypot(u, v); return [s * Math.cos(a), s * Math.sin(a)]; };
   const swing = (g, m) => { const b = back(g, m); return Math.hypot(1 + b[0], b[1]); };      // how far the voltage swings, m metres from the end
-  const share = (g) => { const p = 100 * size(g) * size(g); return (p < 0.5 ? "0" : p < 9.95 ? p.toFixed(1) : Math.round(p)) + "%"; };
+  const share = (g) => { const p = 100 * size(g) * size(g); return (p < 0.05 ? "0" : p < 9.95 ? p.toFixed(1) : Math.round(p)) + "%"; };
   const swr = (g) => (size(g) > 0.999 ? "endless" : ((1 + size(g)) / (1 - size(g))).toFixed(size(g) > 0.9 ? 0 : 2));
   const looks = (z) => {
     if (!z || Math.hypot(z[0], z[1]) > 40) return "an open end";
@@ -36,7 +36,7 @@
     k.ring(cx, cy, 4, k.ink, 1.5);
     return P;
   }
-  const middle = (k, cx, cy) => { k.box(cx - 68, cy - 22, 61, 18, k.paper, 0.9); k.text("no echo", cx - 10, cy - 8, { align: "right", size: 14, bold: true }); };      // drawn over the paths, under the dots
+  const middle = (k, cx, cy) => { k.box(cx - 66, cy - 24, 76, 18, k.paper, 0.9); k.text("no echo", cx + 8, cy - 8, { align: "right", size: 14, bold: true }); };      // drawn over the paths, under the dots
   const arc = (P, x) => Array.from({ length: 61 }, (_, i) => P(i < 60 ? toG(i / (60 - i), x) : [1, 0]));      // equal reactance x, from no resistance to endless
   const turn = (P, g, m) => Array.from({ length: 101 }, (_, i) => P(back(g, m * i / 100)));                  // the walk of m metres
   const head = (k, pts, c) => { const n = pts.length - 1; let i = n - 1; while (i > 0 && Math.hypot(pts[n][0] - pts[i][0], pts[n][1] - pts[i][1]) < 9) i--; if (Math.hypot(pts[n][0] - pts[i][0], pts[n][1] - pts[i][1]) >= 9) k.arrow(pts[i][0], pts[i][1], pts[n][0], pts[n][1], c, 3); };
@@ -49,10 +49,10 @@
   }
   /* the source, the line up to x = 300, and the end: a resistor and one part, joined back to the line's other side */
   function circuit(k, Y, R, X) {
-    k.line([[10, Y - 22], [50, Y - 22], [50, Y + 22], [10, Y + 22], [10, Y - 22]], k.ink, 2);
-    k.text("100", 30, Y - 3, { align: "center", size: 14 }); k.text("MHz", 30, Y + 14, { align: "center", size: 14 });
+    k.line([[2, Y - 26], [50, Y - 26], [50, Y + 26], [2, Y + 26], [2, Y - 26]], k.ink, 2);
+    k.text("100", 26, Y - 4, { align: "center", size: 14 }); k.text("MHz", 26, Y + 17, { align: "center", size: 14 });
     k.line([[50, Y - 9], [318, Y - 9]], k.gold, 3); k.line([[50, Y + 14], [318, Y + 14]], k.soft, 3);
-    k.line([[318, Y - 9], [354, Y - 9], [354, Y - 1], [318, Y - 1], [318, Y - 17], [354, Y - 17], [354, Y - 9]], k.ink, 2);
+    k.line([[318, Y - 1], [318, Y - 17], [354, Y - 17], [354, Y - 1], [318, Y - 1]], k.ink, 2);
     k.line([[354, Y - 9], [366, Y - 9]], k.ink, 2.5); part(k, 366, Y - 9, X); k.line([[402, Y - 9], [414, Y - 9], [414, Y + 14], [318, Y + 14]], k.ink, 2.5);
     k.text(R + " Ω", 330, Y + 36, { align: "center", size: 15 });
     if (X) k.text(Math.abs(X) + " Ω", 390, Y + 36, { align: "center", size: 15 });
@@ -119,7 +119,7 @@
       if (Xa) { const way = Array.from({ length: 81 }, (_, i) => P(toG(f.z[0], f.z[1] + Xa / 50 * i / 80))); k.line(way, k.violet, 4.5); head(k, way, k.violet); }
       middle(k, cx, cy);
       const a = P(END), b = P(back(END, d)), c = P(f.g); k.dot(a[0], a[1], 9, k.ink); k.dot(b[0], b[1], 7, k.red); if (Xa) k.dot(c[0], c[1], 6, k.violet);
-      k.foot("comes back " + share(f.g), "there: " + looks(f.z), value(Xa));
+      k.foot("comes back " + share(f.g), "after step 1: " + looks(f.z), value(Xa));
     } });
 
   /* ---- fig3: read an aerial: the thin wire of the lesson before, 1.44 m, on a 50 Ω cable ---- */
@@ -151,7 +151,7 @@
       k.line(trace.map(P), k.violet, 3.5);
       for (const m of [80, 90, 100, 110, 120]) {      // each mark's number stands on the inner side of the curve, clear of it
         const q = P(dot3(m)), o = P([0.5, 0]), away = Math.hypot(o[0] - q[0], o[1] - q[1]);
-        const at = m === 100 ? [q[0] - 12, q[1] - 12] : [q[0] + 19 * (o[0] - q[0]) / away - (m === 110 ? 7 : 0), q[1] + 19 * (o[1] - q[1]) / away + (m === 120 ? 13 : 5)];      // 100 sits above the level line, off the chart's numbers
+        const at = m === 100 ? [q[0] - 20, q[1] + 32] : [q[0] + 19 * (o[0] - q[0]) / away - (m === 110 ? 7 : 0), q[1] + 19 * (o[1] - q[1]) / away + (m === 120 ? 13 : 5)];      // 100 sits under the chart's numbers, clear of "no echo"
         k.dot(q[0], q[1], 4, k.violet); k.text(String(m), at[0], at[1], { align: "center", c: k.violet, size: 14, bold: true });
       }
       middle(k, cx, cy);

@@ -57,7 +57,7 @@ Hold your flat hand like an aeroplane, the fingers as its nose, pointing away fr
 
 The step to an electron rests on a rule of quantum physics, stated here and not proved. A spin has a sure answer about an axis only if turning it about that axis, by any angle, leaves it the same. Only its *phase* may change, the clock hand of its wave, and no measurement of the spin shows that. "Up" stays "up" when turned about the upright axis. Turned about a sideways axis, it becomes something else.
 
-For an electron's spin no state stays the same under both, so none has a sure answer to both. You can know the spin along one direction, never along two.
+Now the order of turns comes in. If some state stayed the same under turns about both lines, their order would not matter to it. Then the turn that is left over, about the third line, would have to do nothing to it either. Only a thing with no spin at all is like that. So for an electron's spin no state stays the same under both, and none has a sure answer to both. You can know the spin along one direction, never along two.
 
 ### The leftover shrinks as the square
 
@@ -91,7 +91,7 @@ In $R_xR_y-R_yR_x$ everything cancels up to second order except one term:
 $$R_xR_y-R_yR_x=\varepsilon\eta\,(L_xL_y-L_yL_x).$$
 Multiply the matrices:
 $$L_xL_y-L_yL_x=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}=L_z .$$
-The mismatch is a turn about $z$ by the angle $\varepsilon\eta$. For $10^\circ$ each, $\varepsilon\eta=(0.1745)^2=0.0305$ rad, which is $1.7^\circ$.
+$L_z$ does for $z$ what $L_x$ does for $x$: a small turn by $\alpha$ about $z$ is $1+\alpha L_z$. So, to second order, $R_xR_y=(1+\varepsilon\eta L_z)\,R_yR_x$. The mismatch is a turn about $z$ by the angle $\varepsilon\eta$. For $10^\circ$ each, $\varepsilon\eta=(0.1745)^2=0.0305$ rad, which is $1.7^\circ$.
 :::
 
 ::: txt

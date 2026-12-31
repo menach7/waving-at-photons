@@ -7,7 +7,7 @@
 
   Lab("fig1", { h: 500, animate: true, label: "Light and two mirrors",
     say: (s) => (s.two ? "Two mirrors, each reflecting " + s.r + " percent. " + s.w.toFixed(2) + " waves fit in a round trip. " : "One mirror reflecting " + s.r + " percent. ") + pct(through(s)) + " of the light is sent through and " + pct(1 - through(s)) + " is sent back." + (s.two ? " The light moving forward inside is " + inside(s).toFixed(1) + " times what comes in." : ""),
-    find: [["Let all the light through.", (s) => s.two === 1 && through(s) > 0.999], ["Build up the light inside at least 20 times.", (s) => s.two === 1 && inside(s) >= 20]],
+    find: [["Let all the light through.", (s) => s.two === 1 && through(s) > 0.999], ["Build up the light inside at least 20 times.", (s) => s.two === 1 && inside(s) > 19.99]],
     controls: [{ name: "two", label: "Second mirror", options: ["Away", "In place"], value: 0 },
       { name: "r", label: "Each mirror reflects", min: 50, max: 99, step: 1, value: 90, show: (v) => v + "%" },
       { name: "w", label: "Waves in a round trip", min: 20, max: 22, step: 0.01, value: 20.4, show: (v) => v.toFixed(2), when: (s) => s.two === 1 }],
@@ -44,7 +44,7 @@
       const bar = (yy, name, part, text, col) => { k.text(name, 30, yy + 18, { size: 19 }); k.box(400, yy, 380, 24, k.wash); k.box(400, yy, 380 * Math.max(0, Math.min(1, part)), 24, col); k.text(text, 880, yy + 19, { align: "right", bold: true }); };
       bar(350, "sent through", through(s), pct(through(s)), k.gold);
       bar(390, "sent back", 1 - through(s), pct(1 - through(s)), k.cyan);
-      bar(440, "forward inside (full bar: × 100)", inside(s) / 100, "× " + (inside(s) < 0.095 ? inside(s).toFixed(4) : inside(s) < 9.95 ? inside(s).toFixed(2) : inside(s).toFixed(0)), k.violet);
+      if (s.two) bar(440, "forward inside (full bar: × 100)", inside(s) / 100, "× " + (inside(s) < 0.095 ? inside(s).toFixed(4) : inside(s) < 9.95 ? inside(s).toFixed(2) : inside(s).toFixed(0)), k.violet);
     } });
 
   /* fig2: two mirrors 5 mm apart, light near 633 nm. Wavelengths in picometres measured from 633 nm. */

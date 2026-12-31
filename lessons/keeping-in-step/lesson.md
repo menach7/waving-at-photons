@@ -19,7 +19,7 @@ Push a swing at the right moments and it goes higher. Keep pushing at a slightly
 ::: fig
 <div id="fig1"></div>
 
-[Top: the set-up, not to scale. Below left: each thin slice of the crystal adds a small arrow of green. Right: the green against the depth of the crystal. The screen and meter are drawn so that faint green still shows.]{.soft}
+[Top: the set-up, not to scale. Below left: each thin slice of the crystal adds a small arrow of green. Right: the green against the depth of the crystal. The screen and meter are drawn so that faint green still shows. The arrows and the curve are scaled to fill their space at every setting, so compare two settings by the meter.]{.soft}
 :::
 
 ::: txt
@@ -78,7 +78,8 @@ Less than a tenth of a degree. Thicker crystals are fussier still.
 The green wave should have twice the wave number of the infrared. The mismatch is
 $$\Delta k=2k_1-k_2=\frac{4\pi}{\lambda}(n_1-n_2),$$
 with $\lambda$ the infrared wavelength. Adding the arrows over a length $L$ gives a green power
-$$\propto L^2\,\mathrm{sinc}^2\frac{\Delta k\,L}{2}.$$
+$$\propto L^2\,\mathrm{sinc}^2\frac{\Delta k\,L}{2},$$
+where $\mathrm{sinc}\,x$ is short for $(\sin x)/x$, which is 1 at $x=0$.
 
 ### 2. How far it grows
 
@@ -89,7 +90,7 @@ The green is largest at $\ell=\lambda/4\Delta n$. For barium borate with no tilt
 ### 3. The tilt
 
 $$\frac{1}{n^2(\theta)}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2}$$
-Here $\theta$ is the tilt, and $n_o$ and $n_e$ are the two indices for green. The indices match at $\theta=22.9^\circ$. A 5 mm crystal gives no green $0.066^\circ$ from there.
+Here $\theta$ is the tilt, and $n_o$ and $n_e$ are the two indices for green. The indices match at $\theta=22.88^\circ$. A 5 mm crystal gives no green $0.066^\circ$ from there.
 
 ### 4. The stripes
 

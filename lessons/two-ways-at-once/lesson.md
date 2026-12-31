@@ -84,11 +84,11 @@ Apart. With a longer wave you must go further to the side before one way is half
 ::: fig
 <div id="fig2"></div>
 
-[Drawn for the same slits, 62 nm wide. A stronger colour means more electrons land there.]{.soft}
+[Drawn for the same slits, 62 nm wide, on a screen one metre away. A stronger colour means more electrons land there.]{.soft}
 :::
 
 ::: txt
-Two things set the distance between stripes: the wavelength of the electron and the distance between the slits.
+On a screen that stays where it is, two things set the distance between stripes: the wavelength of the electron and the distance between the slits.
 
 Push the electrons harder and they go faster. A faster electron has a **shorter** wave, and the stripes close up. Four times the voltage halves the distance.
 
@@ -138,14 +138,14 @@ Let something else in the world end in state $|D_1\rangle$ if the electron went 
 The sign $|D_1\rangle$, read *ket D one*, is only a name for a state: "the record says slit 1". Turned round, $\langle D_1|$ is called a *bra*. $\langle D_1|D_2\rangle$ is a number, the *overlap*: 1 if the two states are the same, 0 if they can be told apart for certain.
 
 The whole state is
-$$|\Psi\rangle=\tfrac1{\sqrt2}\left(\psi_1|D_1\rangle+\psi_2|D_2\rangle\right).$$
+$$|\Psi\rangle=\psi_1|D_1\rangle+\psi_2|D_2\rangle.$$
 The chance of finding the electron at $x$, whatever the record says, is
-$$P=\tfrac12|\psi_1|^2+\tfrac12|\psi_2|^2+\mathrm{Re}\left(\psi_1^*\psi_2\langle D_1|D_2\rangle\right).$$
+$$P=|\psi_1|^2+|\psi_2|^2+2\,\mathrm{Re}\left(\psi_1^*\psi_2\langle D_1|D_2\rangle\right).$$
 The stripes are multiplied by the overlap $V=|\langle D_1|D_2\rangle|$. If the records are the same, $V=1$. If they can be told apart for certain, $\langle D_1|D_2\rangle=0$ and the stripes are gone.
 
-The best guess about the slit has a sharpness $D=\sqrt{1-V^2}$, so
+Now guess the slit from the record. The sharpness $D$ of the best guess is 0 if it is no better than tossing a coin and 1 if it is always right; in between it is right in a share $(1+D)/2$ of the tries. For a record as sharp as it can be,
 $$D^2+V^2=1 .$$
-More knowledge about the way means less stripe. (The sum is exactly 1 when the record itself is as sharp as it can be. A noisy record spoils both, and the sum is smaller.) The slider sets $D$.
+More knowledge about the way means less stripe. (A noisy record spoils both, and the sum is smaller.) The slider sets $D$.
 :::
 :::::
 

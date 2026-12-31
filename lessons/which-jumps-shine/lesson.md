@@ -20,7 +20,7 @@ The green of the polar lights comes from oxygen atoms that wait most of a second
 ::: fig
 <div id="fig1"></div>
 
-[Equal parts of two states, direction only. A longer reach means the electron is more likely to be found that way (reach is the square root of the chance). Left: averaged round the axis. Right: averaged over height. The red arrow is the average direction. The second state is taken to be the higher one.]{.soft}
+[Equal parts of two states, direction only. A longer reach means the electron is more likely to be found that way (reach is the square root of the chance). Left: averaged round the axis. Right: averaged over height. The red arrow is the average direction: its up-and-down part on the left, its sideways part on the right. Averaging can hide a change of shape. The second state is taken to be the higher one.]{.soft}
 :::
 
 ::: txt
@@ -59,11 +59,11 @@ It is like a small boat: shift your weight from side to side and it makes ripple
 ::: fig
 <div id="fig3"></div>
 
-[The polar light, drawn. The heights are rough: they change from night to night.]{.soft}
+[The polar light of oxygen atoms, drawn. The heights are rough: they change from night to night. Nitrogen can glow too, also lower down; that is left out.]{.soft}
 :::
 
 ::: txt
-**Back to the green light.** Oxygen has eight electrons, but the same symmetry rules it. The two states of its green jump look alike from opposite sides, like *s* and *d* in the first figure, so their mix cannot lean. Only a much weaker kind of light can leave, after a long wait. Low down, where the air is dense, another particle hits the atom first and takes the energy. So the green glow comes from high up.
+**Back to the green light.** Oxygen has eight electrons, but the same symmetry rules it. The two states of its green jump look alike from opposite sides, like *s* and *d* in the first figure, so their mix cannot lean. Only a much weaker kind of light can leave, after a long wait. Low down, where the air is dense, another particle hits the atom first and takes the energy. So the green glow comes from high up. Oxygen's red light comes from another slow jump, which waits not most of a second but well over a minute. It needs still thinner air, so the red lies above the green.
 :::
 :::::
 
@@ -73,7 +73,7 @@ It is like a small boat: shift your weight from side to side and it makes ripple
 ::: fig
 <div id="fig2"></div>
 
-[The number is how far the average direction swings, out of 1, for equal parts of the two states.]{.soft}
+[The number is how far the average direction swings, out of 1, for equal parts of the two states. It is not the brightness: a round swing never pauses, so one of 0.41 shines as strongly as an up-and-down swing of 0.58, all else being equal.]{.soft}
 :::
 
 ::: txt

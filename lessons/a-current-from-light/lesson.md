@@ -20,7 +20,7 @@ Light lifts electrons inside a crystal. A lifted electron has no reason to go on
 ::: fig
 <div id="fig1"></div>
 
-[A silicon cell cut open, and the energy inside it from back to front. Filled dots are electrons, rings are holes; far fewer are drawn than there are. Every colour sends the same number of photons, and none is reflected. The meters are for one square centimetre of a cell 0.18 mm thick. The strip under the energy picture shows how much light is left. Depth is not to scale.]{.soft}
+[A silicon cell cut open, and the energy inside it from back to front. Filled dots are electrons, rings are holes; far fewer are drawn than there are. Every colour sends the same number of photons, and none is reflected. The meters are for one square centimetre of a cell 0.18 mm thick, counting every photon taken in. The strip under the energy picture shows how much light is left. Depth is not to scale.]{.soft}
 :::
 
 ::: txt
@@ -90,7 +90,7 @@ One in between, about 14 ohm in full sun. A very small resistance gives current 
 ::: txt
 ### 1. The law of the cell
 
-The junction alone follows the diode law of [step 4](../light-from-a-junction/index.html). Light adds a steady current $J_L$ the other way. Per square centimetre, the current that leaves the cell is
+The junction alone follows the diode law of [step 4](../light-from-a-junction/index.html). Light adds a steady current $J_L$ the other way. For one square centimetre of cell, the current that leaves it is
 $$J=J_L-J_0\left(e^{eV/k_BT}-1\right).$$
 Here $J_L=40$ mA in full sun, $J_0=10^{-12}$ A and $k_BT/e=0.02585$ V.
 
@@ -110,7 +110,7 @@ Set $V=0$: $J=J_L=40$ mA. That is $0.040/1.60\times10^{-19}=2.5\times10^{17}$ el
 
 The power is $P=VJ$. It is largest where its slope is zero. For these numbers that is at $V=0.551$ V and $J=38.2$ mA:
 $$P=21.0\ \text{mW},$$
-or 21% of the sunlight. The load that does it is $V/J=14.4$ ohm.
+or 21% of the sunlight. For this 1 cm² cell the load that does it is $V/J=14.4$ ohm (a larger cell gives more current and takes a smaller load).
 
 At a tenth of the sun, $V_\text{open}=0.572$ V, and the best is 1.88 mW at 130 ohm.
 
@@ -122,7 +122,7 @@ In a panel the cells are joined one after another. The same current goes through
 
 ### What this picture leaves out
 
-In a real cell most pairs are made away from the slope and wander to it. How well the metal contacts let only one kind through matters as much as the slope. The wires have resistance, which loses power. A hot cell gives less voltage. The best silicon cells reach about 0.75 V.
+In a real cell most pairs are made away from the slope and wander to it. How well the metal contacts let only one kind through matters as much as the slope. The cut-off at 1107 nm is not quite sharp either: vibrations in the warm crystal help a few slightly weaker photons still get taken in. The wires have resistance, which loses power. A hot cell gives less voltage. The best silicon cells reach about 0.75 V.
 
 ## Say it back
 
@@ -182,7 +182,7 @@ The current $J_L$ falls a hundred times. The logarithm falls by $\ln100=4.61$, s
 
 <details><summary>Worked answer</summary>
 
-$60\times0.55=33$ V. $243\times0.038=9.2$ A. The power is $33\times9.2=305$ W.
+$60\times0.55=33$ V. $243\times0.038=9.23$ A. The power is $33\times9.23=305$ W.
 
 </details>
 :::

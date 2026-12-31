@@ -67,7 +67,7 @@ A short fibre gives the loop less room to grow, so it takes more light.
 
 ### A limit for cables and lasers
 
-This sets how much light of one pure colour a long cable or a strong fibre laser can carry. The loop needs a colour sharper than the sound's line, about 30 MHz wide. So builders spread the colour, by shaking the light's wave quickly, or use a fibre with a wider core.
+This sets how much light of one pure colour a long cable or a strong fibre laser can carry. The loop is strongest for a colour sharper than the sound's line, about 30 MHz wide. The wider the colour, the more light it takes to start. So builders spread the colour, by shaking the light's wave quickly, or use a fibre with a wider core.
 
 ## The maths
 
@@ -83,7 +83,7 @@ So $I_p-I_s$ stays the same. The light coming back runs towards the laser, so it
 
 The light fades, so only an effective length counts:
 $$L_{eff}=\frac{1-e^{-\alpha L}}{\alpha}.$$
-With 0.2 dB/km, 20 km count as 13.1 km.
+Here $\alpha$ is the share lost in each kilometre. A loss of 0.2 dB/km is $\alpha=0.2\times\ln(10)/10=0.046$ per km, so 20 km count as 13.1 km.
 :::
 
 ::: txt
@@ -101,7 +101,7 @@ Each bit of light sent back leaves one bit of sound. It takes only the share $10
 
 ### What this picture leaves out
 
-The right side is a sketch: the real sound has stripes half a micrometre apart, and the beat runs far too fast to see. The sum for the two meters takes a faint start of one part in a thousand million, and treats the loss only through the effective length. Published values of $g$ differ by a factor of about three from fibre to fibre and book to book, so take each threshold as a guide. The light here has one pure colour and a polarisation that wanders.
+The right side is a sketch: the real sound has stripes half a micrometre apart, and the beat runs far too fast to see. The sum for the light back takes a faint start of one part in a thousand million, and treats the loss only through the effective length. The light out also has the fibre's full loss taken off. Published values of $g$ differ by a factor of about three from fibre to fibre and book to book, so take each threshold as a guide. The light here has one pure colour and a polarisation that wanders.
 
 ## Say it back
 
@@ -130,7 +130,7 @@ What makes the sound grow?
 ::: quiz
 A much shorter fibre needs, for the loop to start,
 
-- more light. => The sound has less length to grow in.
+- more light. => The light coming back has less length to grow in.
 - less light. -> Less length means less growth.
 - the same light. -> The growth depends on the length.
 :::

@@ -8,7 +8,7 @@
    
     controls: [{ name: "E", label: "Energy", min: 0.02, max: top, value: 0.9, show: (v) => v.toFixed(2) + " eV" },
       { name: "L", label: "Width of the box", min: 0.4, max: 2, step: 0.01, value: 1, show: (v) => v.toFixed(2) + " nm" },
-      { label: "Go to the next step", press(s) { const n = Math.floor(waves(s) + 1.0001); if (level(n, s.L) <= top) s.E = level(n, s.L); else s.E = level(1, s.L); } }],
+      { label: "Go to the next step", press(s) { const n = Math.floor(waves(s) + 1.02); if (level(n, s.L) <= top) s.E = level(n, s.L); else s.E = level(1, s.L); } }],
     draw(k, s) {
       const n = waves(s), near = Math.round(n), fits = near > 0 && Math.abs(n - near) < 0.02, w = 260 * s.L, x0 = 300 - w / 2, y = 235;
       // above the box, a molecule it is roughly like: about 0.14 nm for each bond (benzene's bonds, Wikipedia "Benzene"; a chain
@@ -24,7 +24,7 @@
       k.box(0, 433, 900, 48, k.wash); k.text(fits ? "It fits: " + near + (near === 1 ? " half wave" : " half waves") : "It does not fit", 24, 464, { bold: true });
       const p = k.plot({ x: 690, y: 50, w: 180, h: 360, xr: [0, 1], yr: [0, top], yl: "energy (eV)", yt: [0, 3, 6, 9, 12] });
       const at = []; for (let i = 1; level(i, s.L) <= top; i++) { at[i] = p.Y(level(i, s.L)); k.line([[700, at[i]], [835, at[i]]], k.violet, 4); }
-      for (let i = Math.min(5, at.length - 1), over = -1e9; i > 0; i--) if (at[i] - over >= 18 && p.Y(0) - at[i] >= 9) { k.text(String(i), 845, at[i] + 6, { size: 17 }); over = at[i]; }
+      for (let i = at.length - 1, over = -1e9; i > 0; i--) if (at[i] - over >= 18 && p.Y(0) - at[i] >= 9) { k.text(String(i), 845, at[i] + 6, { size: 17 }); over = at[i]; }
       k.line([[690, p.Y(s.E)], [838, p.Y(s.E)]], c, 2, [6, 5]); k.dot(690, p.Y(s.E), 7, c);
     } });
 

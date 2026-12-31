@@ -126,7 +126,7 @@ At 1000 K, a step of blue light (450 nm) is $32\,k_BT$, and one of red light (65
 
 ### What this picture leaves out
 
-A real surface shines a little less than a black one, and not equally at all colours. Shiny metal shines much less. A gas is quite different: it glows only in [its own sharp lines](../how-atoms-make-light/index.html). And steel looks red from about 800 K upwards, since the eye needs only very little light in the dark.
+A real surface shines a little less than a black one, and not equally at all colours. Shiny metal shines much less. A thin gas is quite different: it glows only in [its own sharp lines](../how-atoms-make-light/index.html). And steel looks red from about 800 K upwards, since the eye needs only very little light in the dark.
 
 ## Say it back
 
@@ -176,7 +176,7 @@ What did Planck change to get the right curve?
 
 <details><summary>Worked answer</summary>
 
-$2.90\times10^{-3}/2800=1.03$ µm, in the infrared. Only about 6% of the light lies between 400 and 700 nm. The rest is heat.
+$2.898\times10^{-3}/2800=1.035$ µm, in the infrared. Only about 6% of the light lies between 400 and 700 nm. The rest is heat.
 
 </details>
 :::

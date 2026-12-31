@@ -57,7 +57,7 @@ Thick cores, often 50 µm across, are easier to join. They serve over short dist
 ::: fig
 <div id="fig2"></div>
 
-[Red light in the same thin core, shared between the first two patterns. The light leans from side to side as it goes. Below: the end face if the fibre is cut at the line, and how much of each pattern sits in the core.]{.soft}
+[Red light in the same thin core, shared between the first two patterns. The violet shading shows how strong the light is, not its colour. The light leans up and down in turn as it goes. Below: the end face if the fibre is cut at the line, and how much of each pattern sits in the core.]{.soft}
 :::
 
 ::: txt
@@ -80,22 +80,23 @@ Slide the length, and find where the start comes back.
 ### 1. The number that counts
 
 For a core of radius $a$ and vacuum wavelength $\lambda$,
-$$V=\frac{2\pi a}{\lambda}\,\text{NA},\qquad\text{NA}=\sqrt{n_1^2-n_2^2}.$$
+$$V=\frac{2\pi a}{\lambda}\,\text{NA},\qquad\text{NA}=\sqrt{n_1^2-n_2^2},$$
+with $n_1$ the index of the core and $n_2$ that of the glass around it.
 One pattern if $V<2.405$, the first zero of the Bessel function $J_0$. With $a=4.1$ µm and NA 0.12, $V=1.99$ at 1550 nm, and one pattern lasts down to 1285 nm. At 850 nm there are 2, at 633 nm 4. When $V$ is large there are about $V^2/2$, counting both directions of swing and both turned versions. The figure counts each shape once: at 633 nm with a 10 µm radius it shows 21, where $V^2/2$ gives 71.
 :::
 
 ::: txt
 ### 2. The shape of a pattern
 
-With $r$ the distance from the middle, $\varphi$ the angle round it and $\ell=0,1,2\ldots$ the number of dark lines through the middle: inside the core a pattern is a Bessel function $J_\ell(ur/a)$, the wavy curve that fits round things, outside one that fades, $K_\ell(wr/a)$, each times $\cos\ell\varphi$, with $u^2+w^2=V^2$. They join smoothly only if
+With $r$ the distance from the middle, $\varphi$ the angle round it and $\ell=0,1,2\ldots$ the number of dark lines through the middle: inside the core a pattern is a Bessel function $J_\ell(ur/a)$, the wavy curve that fits round things, outside one that fades, $K_\ell(wr/a)$, each times $\cos\ell\varphi$, with $u^2+w^2=V^2$. Both are scaled to meet at $r=a$. They join smoothly only if
 $$\frac{u\,J_{\ell+1}(u)}{J_\ell(u)}=\frac{w\,K_{\ell+1}(w)}{K_\ell(w)}.$$
-The figure solves this. In the first pattern at 1550 nm, 74% of the light is in the core. Measured where the strength has fallen to 14% ($1/e^2$), the spot is 9.7 µm wide, a little wider than the core of 8.2 µm.
+The figure solves this. The light's strength is the square of this wave. In the first pattern at 1550 nm, 74% of the light is in the core. Measured where the strength has fallen to 14% ($1/e^2$), the spot is 9.7 µm wide, a little wider than the core of 8.2 µm.
 :::
 :::::
 
 ### What this picture leaves out
 
-The fibre here has a sharp step and only a small difference of index; real profiles are shaped with care. Patterns that come in two turned versions, or two directions of swing, are counted once. A bend or a squeeze moves light from one pattern to another. On a screen far from the end the pattern changes somewhat from the one at the end face. Makers fit a bell curve to the spot and so give a slightly larger width, 10.4 µm. The values, 4.1 µm and NA 0.12, are chosen to behave like ordinary long-line fibre.
+The fibre here has a sharp step and only a small difference of index; real profiles are shaped with care. Patterns that come in two turned versions, or two directions of swing, are counted once. A pattern that only just fits spreads over more than a thousand core radii; no real fibre holds it, and the figure does not count it. A bend or a squeeze moves light from one pattern to another. On a screen far from the end the pattern changes somewhat from the one at the end face. Makers fit a bell curve to the spot and so give a slightly larger width, 10.4 µm. The values, 4.1 µm and NA 0.12, are chosen to behave like ordinary long-line fibre.
 
 ## Say it back
 

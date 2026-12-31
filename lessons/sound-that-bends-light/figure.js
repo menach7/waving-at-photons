@@ -43,7 +43,8 @@
       k.line([[cx, cy], [sx, yS]], RED(0.12 + 0.88 * (1 - e)), 4); k.line([[cx, cy], [sx, yB]], RED(0.12 + 0.88 * e), 4);
       k.box(sx, 40, 10, 270, k.soft, 0.6); k.text("screen", sx + 5, 30, { align: "center", c: k.soft, size: 18 });
       k.dot(sx - 2, yS, 9, RED(0.15 + 0.85 * (1 - e))); k.dot(sx - 2, yB, 9, RED(0.15 + 0.85 * e));
-      k.text("new spot", sx + 17, yB + 6, { size: 16 }); if (yS - yB > 20) k.text("straight", sx + 17, yS + 6, { size: 16 });
+      const apart = Math.max(0, 22 - (yS - yB)) / 2;      // spots close together: their names move apart
+      k.text("new spot", sx + 17, yB + 6 - apart, { size: 16 }); k.text("straight", sx + 17, yS + 6 + apart, { size: 16 });
       k.ring(cx, cy, 9, k.soft, 3);
       Lab.parts.frame(k, [cx - 14, cy - 14, cx + 14, cy + 14], [466, 56], [466, 444]);
       /* ---- inside: a small piece of the crystal ---- */
@@ -51,14 +52,14 @@
       k.box(L0, 56, R0 - L0, 388, k.paper);
       stripes(L0 + 2, 58, R0 - L0 - 4, 344, lam * 0.8, 40);
       k.text("inside the crystal, 0.5 mm across", 678, 38, { align: "center", bold: true, size: 21 });
-      const at = (x, slope) => [x, zy + Math.tan(slope) * (x - zx)];
-      for (const d of [-150, -95, -40]) k.line([at(zx + d, down), [zx + d + 110, at(zx + d, down)[1] + Math.tan(up) * 110]], RED(0.1 + 0.35 * e), 1.5);
+      const at = (x, slope) => [x, zy + Math.tan(slope / c.n) * (x - zx)];      // inside, the angles are n times smaller
+      for (const d of [-150, -95, -40]) k.line([at(zx + d, down), [zx + d + 110, at(zx + d, down)[1] + Math.tan(up / c.n) * 110]], RED(0.1 + 0.35 * e), 1.5);
       k.line([at(L0 + 8, down), [zx, zy]], RED(1), 5);
       k.line([[zx, zy], at(R0 - 8, down)], RED(0.1 + 0.9 * (1 - e)), 1 + 4 * (1 - e)); k.line([[zx, zy], at(R0 - 8, up)], RED(0.1 + 0.9 * e), 1 + 4 * e);
       k.arrow(492, 392, 492, 340, k.ink, 3); k.text("sound", 502, 388, { size: 17 });
       k.line([[L0, 402], [R0, 402]], k.ink, 1.5);
       k.line([[L0, 56], [R0, 56], [R0, 444], [L0, 444], [L0, 56]], k.ink, 2);
-      k.text("stripes " + lam.toFixed(0) + " µm apart, beams " + (two * 180 / Math.PI).toFixed(2) + "° apart", 678, 429, { align: "center", size: 18 });
+      k.text("stripes " + lam.toFixed(0) + " µm apart, beams " + (two / c.n * 180 / Math.PI).toFixed(2) + "° apart", 678, 429, { align: "center", size: 18 });
       k.foot(Math.round(100 * e) + "% of the light goes into the new beam", ["angles drawn " + BIG + " times too large", k.soft]);
 
     } });
@@ -66,7 +67,7 @@
   /* ---- fig2: why one angle. Tellurium dioxide at 80 MHz, a weak sound ---- */
   const C = STUFF[0], F = 80, WEAK = 0.1 * full(C), N = 24;
   Lab("fig2", { split: 481, h: 440, foot: true, label: "The share of light bent against the tilt of the beam, and the little reflections added as arrows",
-    say: (s) => "At a tilt of " + (+s.o).toFixed(1) + " milliradians, " + (100 * share(C, F, WEAK, s.o / 1000)).toFixed(1) + " percent of the light is bent.",
+    say: (s) => "At a tilt of " + (+s.o).toFixed(1) + " milliradians, " + (100 * share(C, F, WEAK, s.o / 1000)).toFixed(1) + " percent of the light goes into the new beam.",
     find: [["Find the first tilt where the arrows close up into a ring.", (s) => Math.abs(s.o) <= 8 && share(C, F, WEAK, s.o / 1000) < 0.0004]],
     controls: [{ name: "o", label: "Tilt", min: -12, max: 12, step: 0.1, value: 1.5, show: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " mrad" }],
     draw(k, s) {
@@ -87,6 +88,6 @@
       if (sum > 6) k.arrow(Q[0][0], Q[0][1] + 16, Q[N][0], Q[N][1] + 16, k.red, 5);
       k.dot(...Q[0], 5, k.ink);
       k.text("red: what they add up to", 690, 388, { align: "center", size: 19 });
-      k.foot((100 * e).toFixed(1) + "% of the light is bent");
+      k.foot((100 * e).toFixed(1) + "% of the light goes into the new beam");
     } });
 })();

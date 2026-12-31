@@ -22,7 +22,7 @@
     controls: [{ name: "a", label: "Each turn", min: 5, max: 90, step: 5, value: 90, show: (v) => v + "°" }],
     change(s) { s.t0 = null; },
     draw(k, s, t) {
-      if (s.t0 == null) s.t0 = t;
+      if (s.t0 == null) s.t0 = t - 4.1;      // begin with the result, so that a paused or still picture shows what the words under it say
       const u = (t - s.t0) % 6.5, ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, p = ease((u - 0.5) / 1.4), q = ease((u - 2.4) / 1.4), a = s.a * Math.PI / 180;
       const stage = u < 0.5 ? "start" : u < 2.2 ? 1 : u < 4 ? 2 : "result";
       [["up", "right", mul(Rx(q * a), Rz(p * a))], ["right", "up", mul(Rz(q * a), Rx(p * a))]].forEach(([one, two, M], i) => {
@@ -36,13 +36,13 @@
     } });
 
   Lab("fig2", { h: 400, label: "Mismatch against the size of the turns",
-    say: (s) => "Turns of " + s.a + " degrees leave a mismatch of " + (apart(s.a * Math.PI / 180) * 180 / Math.PI).toFixed(1) + " degrees. Angle times angle gives " + ((s.a * Math.PI / 180) ** 2 * 180 / Math.PI).toFixed(1) + ".",
+    say: (s) => "Turns of " + s.a + " degrees leave a mismatch of " + (apart(s.a * Math.PI / 180) * 180 / Math.PI).toFixed(1) + " degrees. Angle times angle, worked out in radians, gives " + ((s.a * Math.PI / 180) ** 2 * 180 / Math.PI).toFixed(1) + " degrees.",
     find: [["Find the turn that gives a mismatch of 60°.", (s) => Math.abs(apart(s.a * Math.PI / 180) * 180 / Math.PI - 60) < 1.2]],
    
     controls: [{ name: "a", label: "Each turn", min: 0, max: 90, step: 1, value: 30, show: (v) => v + "°" }],
     draw(k, s) {
       const r = Math.PI / 180, p = k.plot({ x: 70, y: 50, w: 560, h: 270, xr: [0, 90], yr: [0, 150], xl: "each turn (degrees)", yl: "mismatch (degrees)", xt: [0, 30, 60, 90], yt: [0, 50, 100, 150] }), f = (a) => apart(a * r) / r, g = (a) => (a * r) ** 2 / r;
       p.curve(g, k.red, 2, [8, 6]); p.curve(f); k.dot(p.X(s.a), p.Y(f(s.a)), 8, k.violet);
-      k.line([[648, 100], [688, 100]], k.violet, 3); k.text("mismatch: " + f(s.a).toFixed(1) + "°", 698, 107); k.line([[648, 140], [688, 140]], k.red, 2, [8, 6]); k.text("angle²: " + g(s.a).toFixed(1) + "°", 698, 147);
+      k.line([[648, 100], [688, 100]], k.violet, 3); k.text("mismatch: " + f(s.a).toFixed(1) + "°", 698, 107); k.line([[648, 140], [688, 140]], k.red, 2, [8, 6]); k.text("angle²: " + g(s.a).toFixed(1) + "°", 698, 147); k.text("worked out in radians", 698, 172, { size: 16, c: k.soft });
     } });
 })();

@@ -80,8 +80,9 @@ It has three atoms, so several springs. A step up in bending takes light of 15 m
 ::: txt
 ### 1. The equation
 
-A mass $m$ on a spring with frequency $\omega$ has
-$$\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2x^2 .$$
+A mass $m$ on a spring that swings $f$ times a second has
+$$\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2x^2,\qquad\omega=2\pi f .$$
+This $\omega$ is the *angular frequency*: the same swing, counted in radians each second.
 The stiffness of the spring is $k=m\omega^2$.
 
 ### 2. Split it into two factors
@@ -118,7 +119,7 @@ About one time in six, the particle is where a ball could not be.
 
 ### 7. Carbon monoxide
 
-Measured step: 0.266 eV, so $\omega=4.04\times10^{14}$ per second. The two atoms move against each other with the mass $\mu=m_Cm_O/(m_C+m_O)=1.14\times10^{-26}$ kg. The tremble is
+Measured step: 0.266 eV, so $\omega=4.04\times10^{14}$ per second, which is $2\pi$ times the 64 million million swings. The two atoms move against each other with the mass $\mu=m_Cm_O/(m_C+m_O)=1.14\times10^{-26}$ kg. The tremble is
 $$\Delta x=\sqrt{\frac{\hbar}{2\mu\omega}}=3.4\ \text{pm},$$
 3% of the distance between the atoms. At 300 K, $e^{-0.266/0.02585}=3\times10^{-5}$, so only about three in 100,000 are on the second step.
 :::
@@ -188,6 +189,7 @@ It is one of the stiffest bonds there is, a triple one.
 
 <details><summary>Worked answer</summary>
 
+Once a second means $\omega=2\pi\times1=6.28$ per second, so
 $$\Delta x=\sqrt{\frac{\hbar}{2m\omega}}=\sqrt{\frac{1.055\times10^{-34}}{2\times10^{-3}\times6.28}}=9\times10^{-17}\ \text{m}.$$
 That is almost twenty times smaller than a proton is wide. The rule holds for weights too, but nobody will ever see it with this one.
 

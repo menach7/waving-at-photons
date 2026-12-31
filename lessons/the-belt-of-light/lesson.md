@@ -65,7 +65,7 @@ A speck on the belt [gives itself away](../a-ring-that-feels-a-speck/index.html)
 ::: txt
 In a perfectly round ball, these six belts have the same colour.
 
-**Guess first.** Stretch the ball a little towards its poles. Which of the six belts has the highest frequency?
+**Guess first.** Stretch the ball a little towards its poles, with the same amount of glass. Which of the six belts has the highest frequency?
 
 <details><summary>Check your guess</summary>
 
@@ -83,7 +83,7 @@ No real ball is perfectly round, so a real bead shows many [combs of colours](..
 ::: txt
 ### 1. Three numbers
 
-A belt is named by $q$, $l$ and $m$. There are $q$ lumps going inward and $l-|m|+1$ lumps up and down. About $m$ waves fit round the equator. The up and down shapes are the same family as [the atom's](../the-shape-of-an-atom/index.html). The inward shapes are not: an atom's electron is pulled to the middle, and light is pressed against a wall.
+A belt is named by $q$, $l$ and $m$. There are $q$ lumps going inward. Exactly $|m|$ waves fit round the ball, and the sign of $m$ says which way the light runs. There are $l-|m|+1$ lumps up and down, so $l$ is $|m|$ plus the number of dark gaps between those lumps. The up and down shapes are the same family as [the atom's](../the-shape-of-an-atom/index.html). The inward shapes are not: an atom's electron is pulled to the middle, and light is pressed against a wall.
 
 ### 2. Going inward
 
@@ -107,7 +107,7 @@ The left side is 294. So $l=283$, 274 or 267 for $q=1$, 2 or 3. All are less tha
 
 ### 5. Not quite round
 
-Let $e$ be the polar radius minus the equator radius, divided by $R$. To a good approximation the frequency $f$ shifts by
+Let $e$ be the polar radius minus the equator radius, divided by $R$, the radius of a round ball of the same volume. To a good approximation the frequency $f$ shifts from that of the round ball by
 $$\frac{\delta f}{f}=-\frac e6\left(1-\frac{3m^2}{l^2}\right).$$
 Near the equator, $m$ is close to $l$, and neighbours differ by about $e\,f/l$. For $e=1\%$ that is 6.8 GHz.
 :::

@@ -24,7 +24,7 @@ Stroke a needle with a magnet and it stays magnetic for years. Heat it red hot a
 :::
 
 ::: txt
-It starts cold and mixed up. Patches form and grow, though no outside field is telling them which way to go.
+It starts below the Curie temperature, but mixed up. Patches form and grow, though no outside field is telling them which way to go.
 
 First make the patches agree: set the field to 1, then back to 0. The average stays near 98%.
 
@@ -54,7 +54,7 @@ No. It is still almost full. To turn it round, the field has to go well past zer
 
 **Flipping back is costly.** A single atom that turns against its neighbours is pulled straight back. A whole patch has to turn together. Without a strong push that does not happen, so iron stays as it was.
 
-**The neighbours do not hold each other by magnetism.** That force is far too weak. It would be undone at less than one degree above absolute zero, but iron holds until 1043 K. The real cause is quantum mechanical and is called *exchange*. Electrons with matching spins must keep out of each other's way, by the Pauli principle. That lowers their electric repulsion, and in iron it pays to match.
+**The neighbours do not hold each other by magnetism.** That force is far too weak. It would be undone at less than one degree above absolute zero, but iron holds until 1043 K. The real cause is quantum mechanical and is called *exchange*. Electrons with matching spins must keep out of each other's way, by the Pauli principle. That lowers their electric repulsion, and in iron it pays to match. In copper it does not. The inner electrons that make iron magnetic all sit in pairs there and cancel, and lining up the outer ones would cost more energy than it saves.
 
 ### How the order breaks
 
@@ -85,7 +85,7 @@ The violet curve is the exact result for a flat sheet, found by Lars Onsager and
 
 Give each atom $s=+1$ or $-1$. The energy is
 $$E=-J\sum_{\text{neighbours}}s_is_j-h\sum_is_i ,$$
-where $J$ is what a matching pair saves and $h$ stands for the outside field. This is the *Ising model*.
+where each pair of neighbours counts once, with energy $-J$ if they match and $+J$ if they do not, and $h$ stands for the outside field. This is the *Ising model*.
 
 ### 2. How the computer plays
 
@@ -118,8 +118,8 @@ The estimate puts $T_c$ too high ($4J$) because it ignores that neighbours wobbl
 
 ### 6. It is not magnetism that holds iron
 
-Each iron atom has a moment of about $2.2\,\mu_B=2.0\times10^{-23}$ A m². Two of them in line, 0.25 nm apart, have the energy
-$$\frac{\mu_0m^2}{2\pi r^3}=5\times10^{-24}\ \text J=k_B\times0.4\ \text K .$$
+Each iron atom has a moment of about $\mu=2.2\,\mu_B=2.0\times10^{-23}$ A m². Two of them in line, $r=0.25$ nm apart, have the energy
+$$\frac{\mu_0\,\mu^2}{2\pi r^3}=5\times10^{-24}\ \text J=k_B\times0.4\ \text K .$$
 The order survives to 1043 K, more than two thousand times higher. If you wanted to make up for it with a real field, you would need
 $$B\approx\frac{k_BT_c}{2.2\,\mu_B}=\frac{1.44\times10^{-20}}{2.0\times10^{-23}}\approx700\ \text T .$$
 :::

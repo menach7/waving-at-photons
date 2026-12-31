@@ -6,8 +6,8 @@
   function look(f, gain) { const s = sum(f).map((v, i) => v / white[i] * [0.9505, 1, 1.089][i] * gain); return "rgb(" + toRGB(...s).map((v) => { v = Math.min(1, Math.max(0, v)); return Math.round(255 * (v < 0.0031 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)); }).join(",") + ")"; }
   const R = (d, a) => { const c = 1.33 * Math.cos(Math.asin(Math.sin(a * Math.PI / 180) / 1.33)); return (l) => Math.sin(2 * Math.PI * c * d / l) ** 2; }, strips = {};
   Lab("fig1", { h: 540, foot: true, label: "A soap film on a wire loop, a lamp and an eye; the film enlarged, and the two waves it sends back",
-    say: (s) => { const f = R(s.d, s.a), list = [["violet", 420], ["blue", 465], ["green", 530], ["yellow", 580], ["red", 650]].filter(([, l]) => f(l) > 0.7).map((q) => q[0]); return "Film " + s.d + " nanometres thick" + (s.a ? ", seen at " + s.a + " degrees" : "") + ". " + (s.d < 30 ? "It reflects almost nothing and looks black." : list.length ? "It reflects " + list.join(", ").replace(/, ([^,]*)$/, " and $1") + " strongly." : "No colour is reflected at full strength."); },
-    find: [["Make the film look black.", (s) => s.d <= 20], ["Find the thinnest film that is best for green light (530 nm).", (s) => !s.a && s.d >= 95 && s.d <= 105]],
+    say: (s) => { const f = R(s.d, s.a), list = [["violet", 420], ["blue", 465], ["green", 530], ["yellow", 580], ["red", 650]].filter(([, l]) => f(l) > 0.7).map((q) => q[0]); return "Film " + s.d + " nanometres thick" + (s.a ? ", seen at " + s.a + " degrees" : "") + ". " + (s.d <= 10 ? "It reflects almost nothing and looks black." : s.d <= 30 ? "It reflects only a little and looks dark." : list.length ? "It reflects " + list.join(", ").replace(/, ([^,]*)$/, " and $1") + " strongly." : "No colour is reflected at full strength."); },
+    find: [["Make the film look black.", (s) => s.d <= 10], ["Find the thinnest film that is best for green light (530 nm).", (s) => !s.a && s.d >= 95 && s.d <= 105]],
     controls: [{ name: "d", label: "Thickness", min: 0, max: 1200, step: 5, value: 340, show: (v) => v + " nm" }, { name: "a", label: "Seen at an angle of", min: 0, max: 75, step: 5, value: 0, show: (v) => v + "°" }],
     draw(k, s) {
       const f = R(s.d, s.a), key = s.a, seen = look(f, 0.8), GREEN = "#2f9e44"; if (!strips[key]) strips[key] = Array.from({ length: 241 }, (_, i) => look(R(5 * i, s.a), 0.8));
@@ -34,7 +34,7 @@
       k.line([[px - L * Math.sin(u), top - L * Math.cos(u)], [px, top]], GREEN, 3.5); k.line([[px, top], up(px, top)], GREEN, 3.5); k.line([[px, top], down, out, up(...out)], GREEN, 3.5, [8, 5]);
       k.g.restore(); k.ring(cx, cy, r, k.ink, 2);
       name("the film, cut across", cx, cy - r - 14, { bold: true, c: k.ink }); name("soap water, " + s.d + " nm", cx, bot + 26, { c: k.ink });
-      name("solid: from the front", cx, cy + 86, { size: 17 }); name("dashed: from the back", cx, cy + 106, { size: 17 });
+      name("solid: front", cx, cy + 90, { size: 17 }); name("dashed: back", cx, cy + 112, { size: 17 });      // short, to stay inside the circle
       /* the two green waves, as they come back */
       const c = 1.33 * Math.cos(Math.asin(Math.sin(s.a * Math.PI / 180) / 1.33)), ph = 4 * Math.PI * c * s.d / 530, W = (q, y, dash) => k.line(Array.from({ length: 301 }, (_, i) => [280 + i * 1.95, y - 24 * Math.sin(i * 0.12 + q)]), GREEN, 3, dash);
       k.text("green light (530 nm)", 40, 392, { bold: true }); k.text("from the front, flipped", 40, 430, { size: 18 }); W(Math.PI, 424); k.text("from the back, late", 40, 486, { size: 18 }); W(-ph, 480, [8, 5]); const q = f(530); k.foot(q > 0.85 ? "The two waves add up" : q < 0.15 ? "The two waves cancel" : "Partly in step");
@@ -55,7 +55,8 @@
     find: [["With index 1.38, reflect less than 1.3% of green light (550 nm).", (s) => Math.abs(s.n - 1.38) < 0.006 && back(s.n, s.d, 550) < 0.013], ["Reflect less than one part in a thousand.", (s) => back(s.n, s.d, 550) < 0.001]],
     controls: [{ name: "n", label: "Index of the layer", min: 1.1, max: 2.2, step: 0.01, value: 1.38, show: (v) => v.toFixed(2) }, { name: "d", label: "Thickness", min: 0, max: 250, step: 1, value: 40, show: (v) => v + " nm" }],
     draw(k, s) {
-      const p = k.plot({ x: 60, y: 50, w: 540, h: 290, xr: [390, 700], yr: [0, 12], xl: "wavelength (nm)", yl: "light reflected (%)", xt: [400, 500, 600, 700], yt: [0, 2, 4, 6, 8, 10, 12] }); for (let l = 390; l < 700; l += 3) k.box(p.X(l), 341, p.X(l + 3) - p.X(l) + 0.7, 7, Lab.colour(l)); p.curve(() => 4.26, k.soft, 2, [8, 6]); p.curve((l) => 100 * back(s.n, s.d, l), k.violet); k.dot(p.X(550), p.Y(100 * back(s.n, s.d, 550)), 8, k.violet);
-      k.text("at 550 nm", 650, 100, { c: k.soft }); k.text((100 * back(s.n, s.d, 550)).toFixed(2) + "%", 650, 142, { bold: true, size: 32 }); k.text("bare glass: 4.26%", 650, 176, { c: k.soft }); k.text("a quarter wave here", 650, 250, { c: k.soft }); k.text("would be " + (550 / 4 / s.n).toFixed(0) + " nm", 650, 280, { bold: true });
+      const tall = s.n > 1.76;      // a layer of high index can reflect up to 27%
+      const p = k.plot({ x: 60, y: 50, w: 540, h: 290, xr: [390, 700], yr: [0, tall ? 30 : 12], xl: "wavelength (nm)", yl: "light reflected (%)", xt: [400, 500, 600, 700], yt: tall ? [0, 10, 20, 30] : [0, 2, 4, 6, 8, 10, 12] }); for (let l = 390; l < 700; l += 3) k.box(p.X(l), 341, p.X(l + 3) - p.X(l) + 0.7, 7, Lab.colour(l)); p.curve(() => 4.26, k.soft, 2, [8, 6]); p.curve((l) => 100 * back(s.n, s.d, l), k.violet); k.dot(p.X(550), p.Y(100 * back(s.n, s.d, 550)), 8, k.violet);
+      k.text("at 550 nm", 650, 100, { c: k.soft }); k.text((100 * back(s.n, s.d, 550)).toFixed(2) + "%", 650, 142, { bold: true, size: 32 }); k.text("bare glass: 4.26%", 650, 176, { c: k.soft }); k.text("a quarter wave here", 650, 250, { c: k.soft }); k.text("would be " + (550 / 4 / s.n).toFixed(0) + " nm", 650, 280, { bold: true }); if (s.n > ng) k.text("and reflect the most", 650, 310, { c: k.soft });
     } });
 })();

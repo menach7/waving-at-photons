@@ -19,7 +19,7 @@ Fill a bucket slowly, then tip it all at once. A small laser does the same with 
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. Top right: the atoms in the rod, a few dots standing for very many. Below: how many are lifted, and how much light runs between the mirrors, as time goes on. The first moments, while the light grows from a spark too faint to draw, are left out. With the shutter always open the light is steady, but far too weak to show on this graph.]{.soft}
+[Top left: the set-up, not to scale. Top right: the atoms in the rod, a few dots standing for very many. Below: how many are lifted, and how much light runs between the mirrors, as time goes on. The first moments, while the light grows from a spark too faint to draw, are left out. With the shutter always open the light is steady, but far too weak to show on this graph. The counts are those of Nd:YAG; real ruby needs many more lifted atoms.]{.soft}
 :::
 
 ::: txt
@@ -99,7 +99,7 @@ A laser 30 cm long with one mirror that returns half the light keeps a photon ab
 
 ### What this picture leaves out
 
-A real shutter takes some time to open. It is often a crystal with a voltage on it, as in [A voltage that switches light](../a-voltage-that-switches-light/index.html), or a crystal with sound in it, as in [Light switched by sound](../light-switched-by-sound/index.html). Ruby's atoms drop back all the way to rest, so far more of them must be lifted before it can lase at all. Nd:YAG holds its atoms about 0.23 ms and ruby about 3 ms.
+A real shutter takes some time to open. It is often a crystal with a voltage on it, as in [A voltage that switches light](../a-voltage-that-switches-light/index.html), or a crystal with sound in it, as in [Light switched by sound](../light-switched-by-sound/index.html). Ruby's atoms drop back all the way to rest, so more than half of them must be lifted before it can lase at all, and a flash uses less than half of the lifted ones. The first figure leaves this out: for ruby, only its colour and holding time are right. Nd:YAG holds its atoms about 0.23 ms and ruby about 3 ms.
 
 ## Say it back
 
@@ -107,7 +107,7 @@ Why is the flash so much stronger than the lamp's steady light?
 
 <details><summary>One possible answer</summary>
 
-With the shutter closed, the lamp's energy piles up in lifted atoms for a long time. When it opens, the light takes nearly all of it within a few billionths of a second. The same energy in much less time is much more power.
+With the shutter closed, part of the lamp's energy piles up in lifted atoms for a long time. When it opens, the light takes nearly all of that store within a few billionths of a second. Energy saved up slowly and given out in much less time is much more power.
 
 </details>
 
@@ -159,7 +159,7 @@ On average $10\times0.10=1.0$ W. During a flash $0.10/(8\times10^{-9})=12.5$ MW,
 
 <details><summary>Worked answer</summary>
 
-$1-e^{-1}=63\%$. Much longer pumping adds little.
+$1-e^{-1}=63\%$. Pumping twice as long gives 86%, three times as long 95%. After that, longer pumping adds little.
 
 </details>
 :::

@@ -25,7 +25,7 @@
       k.box(X1 + 17, Y + 10, 22, 26, there ? GOLD : k.paper); k.line([[X1 + 17, Y + 10], [X1 + 39, Y + 10], [X1 + 39, Y + 36], [X1 + 17, Y + 36], [X1 + 17, Y + 10]], k.ink, 2);
       k.line([[50, 202], [50, 214], [X0 + 8, 214], [X0 + 8, Y + 9]], k.ink, 2.5);      // back through the shield
       if (there) for (let i = 0; i < 5; i++) { const a = -1 + i * 0.5; k.line([[X1 + 28 + 18 * Math.cos(a), Y + 23 + 18 * Math.sin(a)], [X1 + 28 + 30 * Math.cos(a), Y + 23 + 30 * Math.sin(a)]], GOLD, 3); }
-      k.text("switch", 70, 76, { align: "center", c: k.soft, size: 16 }); k.text("20 m of cable, then a 50 Ω lamp", 205, 28, { align: "center", c: k.soft, size: 16 });
+      k.text("switch", 70, 76, { align: "center", c: k.soft, size: 16 }); k.text("20 m of cable, then a lamp that fits it", 205, 28, { align: "center", c: k.soft, size: 16 });
       k.text("clock: " + s.t + " ns", 180, 282, { align: "center", bold: true, size: 19 });
       const zx = Math.max(X0 + 12, Math.min(X1 - 12, at));
       Lab.parts.frame(k, [zx - 12, Y - 14, zx + 12, Y + 14], [420, 40], [420, 300]);
@@ -61,7 +61,7 @@
     draw(k, s, t) {
       ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const v = 1 / Math.sqrt(s.L * 1e-9 * s.C * 1e-12), Z = Math.sqrt(s.L * 1e-9 / (s.C * 1e-12)), at = (t * v / 2e8 * 2.6) % 12 - 1;
-      const g = k.plot({ x: 80, y: 46, w: 780, h: 180, xr: [0, 10], yr: [0, 2.4], xt: [0, 2, 4, 6, 8, 10], yt: [0, 1, 2], xl: "distance (m)", yl: "strength (at 50 Ω the two match)" });
+      const g = k.plot({ x: 80, y: 46, w: 780, h: 180, xr: [0, 10], yr: [0, 2.4], xt: [0, 2, 4, 6, 8, 10], yt: [0, 1, 2], xl: "distance (m)", yl: "strength (1: as in a 50 Ω cable)" });
       const bump = (x) => Math.exp(-(((x - at) / 0.7) ** 2));
       for (const [f, c, dash] of [[1, RED, null], [50 / Z, CYAN, [7, 5]]]) k.line(Array.from({ length: 401 }, (_, i) => { const x = i / 40; return [g.X(x), g.Y(f * bump(x))]; }), c, 3, dash);
       k.line([[610, 62], [640, 62]], RED, 3); k.text("voltage", 648, 68, { size: 16 }); k.line([[730, 62], [760, 62]], CYAN, 3, [7, 5]); k.text("current", 768, 68, { size: 16 });

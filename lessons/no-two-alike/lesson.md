@@ -24,7 +24,7 @@ Pour water into a glass and it all goes to the bottom. Pour electrons into an at
 :::
 
 ::: txt
-Add one electron at a time. Each takes the lowest free arrow slot. Two fit in each box.
+Add one electron at a time, and a proton in the nucleus with it, so each step is the next element. Each electron takes the lowest free arrow slot. Two fit in each box.
 
 **Guess first.** Helium has two electrons in the lowest box. Where will the third one go, in lithium?
 
@@ -68,9 +68,9 @@ Two *different* particles do not care about each other: they can be anywhere.
 
 Two electrons with the **same spin** are never at the same place. Along the dashed line the picture is empty. Yet there is no force between them here. The rule alone keeps them apart.
 
-Other particles do the opposite. Photons, and helium atoms, have a **plus** sign: they are *bosons*. They like to be together. That is what makes a laser possible.
+Other particles do the opposite. Photons, and ordinary helium atoms (helium-4), have a **plus** sign: they are *bosons*. They like to be together. That is what makes a laser possible.
 
-**What if** electrons were like photons? All of them would sit in the lowest place. Every element would behave much like helium, and solid things would not keep their size.
+**What if** electrons were like photons? All of them would sit in the lowest place. There would be no shells and no table of elements as we know it, and solid things would not keep their size.
 :::
 :::::
 
@@ -105,13 +105,13 @@ In hydrogen the energy depends only on $n$, so 3d lies below 4s. With many elect
 
 The signs $\langle\ \rangle$ mean the average over many tries. For two particles without forces, with the same spin (minus) or like photons (plus):
 $$\langle(x_1-x_2)^2\rangle=\langle x^2\rangle_\alpha+\langle x^2\rangle_\beta-2\langle x\rangle_\alpha\langle x\rangle_\beta\pm2\,|x_{\alpha\beta}|^2 ,$$
-with the upper sign for the *minus* wave. For steps 1 and 2 in a box, $x_{12}=-0.18L$. The typical distance is $0.41L$ for equal spins, $0.32L$ for different particles, and $0.20L$ for the photon kind.
+with the upper sign for the *minus* wave. Here $x_{\alpha\beta}=\int\alpha^*x\,\beta\,dx$ says how much the two states overlap, weighted by $x$. For steps 1 and 2 in a box, $x_{12}=-0.18L$. The typical distance, the square root of the average above, is $0.41L$ for equal spins, $0.32L$ for different particles, and $0.20L$ for the photon kind.
 
 ### 6. A box full of electrons
 
 Take $N$ electrons in a cube of side $L$ with no forces. States are points on a grid, $\mathbf k=\frac{2\pi}L(n_x,n_y,n_z)$, two electrons each. They fill a ball of radius $k_F$:
 $$N=2\cdot\frac{\frac43\pi k_F^3}{(2\pi/L)^3}\quad\Rightarrow\quad k_F=(3\pi^2n)^{1/3},\qquad E_F=\frac{\hbar^2k_F^2}{2m}.$$
-Copper has $n=8.5\times10^{28}$ per m³. Then $E_F=7.0$ eV, and the top electrons move at 1600 km/s, *even at absolute zero*. Heat at room temperature is worth only 0.026 eV.
+Here $n=N/L^3$ is the number of electrons in each cubic metre, not the shell number. Copper has $n=8.5\times10^{28}$ per m³, counting only the one electron of each atom that is free to move. Then $E_F=7.0$ eV, and the top electrons move at 1600 km/s, *even at absolute zero*. Heat at room temperature is worth only 0.026 eV.
 
 ### 7. Stars held up by a rule
 

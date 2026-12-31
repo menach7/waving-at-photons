@@ -60,7 +60,7 @@ Exactly at 180° nothing turns it, and it is pushed *away*, to the weaker side. 
 :::
 
 ::: txt
-Move a small magnet away from a larger one. Both effects fade, but not alike.
+Move a small magnet away from a larger one, starting already far from it. Both effects fade, but not alike. Each curve is compared with its own start, so both begin at 1.
 
 **Guess before you slide.** Double the distance. How much weaker is the turning, and how much weaker the pull?
 
@@ -78,7 +78,7 @@ The turning is 8 times weaker, the pull 16 times weaker. Far away a magnet can s
 ::: txt
 ### 1. Torque on a loop
 
-Take a rectangular loop with sides $a$ and $b$, current $I$, and its axis at an angle $\theta$ to an even field $B$. The two sides of length $a$ feel forces $IaB$, equal and opposite. Their lines of action are $b\sin\theta$ apart, so
+Take a rectangular loop with sides $a$ and $b$, current $I$, and its axis at an angle $\theta$ to an even field $B$. The two sides of length $a$ are square to the field and feel forces $IaB$, equal and opposite. Their lines of action are $b\sin\theta$ apart, so
 $$\tau=IaB\cdot b\sin\theta=mB\sin\theta,\qquad m=Iab .$$
 With directions: $\boldsymbol\tau=\mathbf m\times\mathbf B$. Any flat loop can be built from small rectangles, so this holds for every shape.
 
@@ -95,7 +95,7 @@ In an even field nothing changes with position, so $F=0$. Lined up with a field 
 
 ### 4. Two poles give the same answer
 
-Put pushes $\pm q$ at the two ends, a distance $s$ apart, with $m=qs$. Lined up,
+Put poles of strength $\pm q$ at the two ends, a distance $s$ apart, with $m=qs$. A pole feels a push $qB$. Lined up,
 $$F=qB(x+\tfrac s2)-qB(x-\tfrac s2)\approx qs\frac{dB}{dx}=m\frac{dB}{dx}.$$
 :::
 
@@ -114,7 +114,7 @@ The magnet weighs 0.03 N, three billion times more. The Earth turns it and does 
 
 Near the field direction $\tau\approx-mB\theta$. With moment of inertia $J$,
 $$J\ddot\theta=-mB\theta\quad\Rightarrow\quad T=2\pi\sqrt{\frac{J}{mB}} .$$
-Timing a swinging magnet measures the field. Gauss used such swings to measure the Earth's field in 1832.
+Timing a swinging magnet gives $mB$, and so the field if you know $m$. Gauss measured the Earth's field in 1832 with such swings and a second experiment, which together do not need $m$.
 
 ### 7. Eight and sixteen
 

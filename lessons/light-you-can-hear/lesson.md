@@ -19,7 +19,7 @@ Lightning heats the air so fast that it booms. A short flash of light can do the
 ::: fig
 <div id="fig1"></div>
 
-[Left: a flash lamp over a dish of water, with a drop in it and a microphone for water 20 mm away. Right: the drop, enlarged. Below: the screen, with the pressure the microphone feels. The sound is shown far slower than real, and the drop's swelling is drawn far too large.]{.soft}
+[Left: a flash lamp over a dish of water, with a drop in it and a microphone for water 20 mm away. Right: the drop, enlarged. Below: the screen, with the pressure the microphone feels. The sound is shown far slower than real, and the drop's swelling is drawn far too large, and the same for every drop.]{.soft}
 :::
 
 ::: txt
@@ -49,7 +49,7 @@ Far fainter. Water swallows very little of this light.
 
 **It has no time to swell.** Warm things want to grow. The flash is over before the drop can make room, so the pressure inside it jumps.
 
-**The pressure leaves as sound.** A push runs out from the drop, followed by a pull. The longer it lasts, the larger the drop. The more light was swallowed, the stronger it is. This is the *photoacoustic effect*. Bell heard it in 1880, with sunlight chopped on and off.
+**The pressure leaves as sound.** A push runs out from the drop, followed by a pull. The longer it lasts, the larger the drop. The more light was swallowed, the stronger it is. This is the *photoacoustic effect*. Bell heard it in 1880, with sunlight chopped on and off. The click of this small drop is ultrasound: it is far too short and high for our ears, so a microphone has to hear it.
 
 ### Measuring films on computer chips
 
@@ -101,7 +101,7 @@ The shell keeps its shape and weakens as $1/r$. It lasts $2a/c$. With $a=0.5$ mm
 
 ### What this picture leaves out
 
-The light is taken to reach every part of the drop alike, which a large dark drop of ink would not allow. The drop is taken to carry sound as water does. The smearing by a long flash uses a smooth, bell-shaped flash. There are safety limits for light on skin: for a short flash of visible light about 20 mJ/cm² is quoted. Do not try this with a laser.
+The light is taken to reach every part of the drop alike, which a large dark drop of ink would not allow. The drop is taken to carry sound as water does. The figure uses $\Gamma=0.2$ for all three drops; water and thin ink at room temperature have about 0.11, so they would sound about half as loud as drawn. The smearing by a long flash uses a smooth, bell-shaped flash. There are safety limits for light on skin: for a short flash of visible light about 20 mJ/cm² is quoted. Do not try this with a laser.
 
 ## Say it back
 
@@ -114,7 +114,7 @@ The flash heats the drop faster than it can swell, so the pressure jumps and lea
 </details>
 
 ::: card
-A sudden heating makes a jump of pressure, which leaves as a sound. Its height tells how much light was swallowed; its length tells the size.
+A sudden heating makes a jump of pressure, which leaves as a sound. Its length tells the size of the drop. For drops of one size, heard from the same distance, its height tells how much light was swallowed.
 :::
 
 ## Check yourself

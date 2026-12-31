@@ -22,7 +22,7 @@
     Lab.parts.hydrogenLamp(k, 70, 290, 180, { drop: 92 });
     // the pumped side arm with its window, and the detector
     const arm = [[132, 270], [132, 150], [188, 150], [188, 270]]; k.line(arm, k.ink, 2); k.box(134, 257, 52, 9, k.cyan, 0.8); k.line([[132, 257], [188, 257]], k.ink, 1.2); k.line([[132, 266], [188, 266]], k.ink, 1.2);
-    if (on > 0.02) { k.g.globalAlpha = 0.35 + 0.65 * on; for (const x of [148, 172]) k.line(Array.from({ length: 51 }, (_, i) => [x + 6 * Math.sin(i * 0.75 + 9 * t), 254 - i * 1.9]), k.violet, 2.5); k.g.globalAlpha = 1; }
+    if (on > 0.02) { k.g.globalAlpha = 0.35 + 0.65 * on; for (const x of [148, 172]) k.line(Array.from({ length: 51 }, (_, i) => [x + 6 * Math.sin(i * 0.75 - 9 * t), 254 - i * 1.9]), k.violet, 2.5); k.g.globalAlpha = 1; }
     const det = [[102, 92], [218, 92], [218, 156], [102, 156]]; k.area(det, k.paper); k.line([...det, det[0]], k.ink, 2.5);
     name("UV detector", 160, 80, { c: k.ink }); k.text(on > 0.02 ? "122 nm" : "nothing", 160, 132, { align: "center", bold: true, size: 20, c: on > 0.02 ? k.violet : k.soft });
     name("no air", 196, 196, { align: "left" }); name("in here", 196, 217, { align: "left" });

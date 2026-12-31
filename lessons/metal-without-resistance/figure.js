@@ -1,12 +1,12 @@
 (function () {
   "use strict";
-  const TC = 92, TOP = 25.5, SIT = 5, PX = 6.2, Y0 = 380, X0 = 360;                                           // mm; the plate starts at Y0
+  const TC = 92, TOP = 25.53, SIT = 5, PX = 6.2, Y0 = 380, X0 = 360;                                           // mm; the plate starts at Y0
   const dip = (x, y, m) => { const r2 = x * x + y * y, r5 = r2 ** 2.5; return [m * 3 * x * y / r5, m * (2 * y * y - x * x) / r5]; };
   function lines(h, on) {
     const field = (x, y) => { const a = dip(x, y - h, 1); if (on) { const b = dip(x, y + h, -1); return [a[0] + b[0], a[1] + b[1]]; } return a; }, all = [];
-    for (let i = 0; i < 9; i++) for (const side of [-1, 1]) {
-      const u = side * (6 + i * 9.5) * Math.PI / 180, R = 5.6; let x = R * Math.sin(u), y = h + R * Math.cos(u); const p = [[x, y]];
-      for (let n = 0; n < 420; n++) { const f = field(x, y), L = Math.hypot(...f), q = Math.min(0.9, 0.06 * Math.hypot(x, y - h)), g = field(x + f[0] / L * q / 2, y + f[1] / L * q / 2), G = Math.hypot(...g); x += g[0] / G * q; y += g[1] / G * q; if (on && y < 0) { y = 0; } p.push([x, y]); if (Math.hypot(x, y - h) < 5 || Math.abs(x) > 72 || y > 66 || y < -14) break; }
+    for (let i = 0; i < 9; i++) for (const side of [-1, 1]) for (const way of !on && i < 2 ? [1, -1] : [1]) {      // way -1: from the lower pole, back along the field, down through the warm plate
+      const u = side * (6 + i * 9.5) * Math.PI / 180, R = 5.6; let x = R * Math.sin(u), y = h + way * R * Math.cos(u); const p = [[x, y]];
+      for (let n = 0; n < 420; n++) { const f = field(x, y), L = way * Math.hypot(...f), q = Math.min(0.9, 0.06 * Math.hypot(x, y - h)), g = field(x + f[0] / L * q / 2, y + f[1] / L * q / 2), G = way * Math.hypot(...g); x += g[0] / G * q; y += g[1] / G * q; if (on && y < 0) { y = 0; } p.push([x, y]); if (Math.hypot(x, y - h) < 5 || Math.abs(x) > 72 || y > 66 || y < -14) break; }
       all.push(p);
     }
     return all;
@@ -36,7 +36,7 @@
       const x = s.B / ONE, n = held(s), cx = 215, cy = 215, R = 118, d = n - x;
       k.ring(cx, cy, R, k.line_, 34); for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / Math.max(1, n) + 0.5, r = n > 1 ? 44 : 0; k.dot(cx + r * Math.cos(a), cy + r * Math.sin(a), 13, k.cyan); k.dot(cx + r * Math.cos(a), cy + r * Math.sin(a), 4, k.paper); }
       k.line(Array.from({ length: 361 }, (_, i) => { const a = i * Math.PI / 180, r = R + 15 * Math.cos(n * a - 1.5 * t * (n ? 1 : 0)); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }), k.violet, 4);
-      if (Math.abs(d) > 0.03) { const sg = d > 0 ? -1 : 1, span = 0.5 + 3 * Math.abs(d), r = R + 44, p = Array.from({ length: 41 }, (_, i) => { const a = -Math.PI / 2 + sg * span * (i / 40 - 0.5); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }); k.line(p.slice(0, 39), k.red, 4); const a = p[36], b = p[40]; k.arrow(a[0], a[1], b[0], b[1], k.red, 4); }
+      if (Math.abs(d) > 0.03) { const sg = d > 0 ? -1 : 1, span = 0.5 + 3 * Math.abs(d), r = R + 44, p = Array.from({ length: 41 }, (_, i) => { const a = -Math.PI / 2 + sg * span * (i / 40 - 0.5); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }); const m = Math.max(4, Math.ceil(1120 / (r * span))), a = p[40 - m], b = p[40]; k.line(p.slice(0, 41 - m), k.red, 4); /* m: steps for the arrow, enough for a whole head on a short arc */ k.arrow(a[0], a[1], b[0], b[1], k.red, 4); }
       k.box(0, 402, 900, 48, k.wash); k.text(n === 1 ? "1 lump, 1 wave round the ring" : n + " lumps, " + n + " waves round the ring", 24, 433, { bold: true });
       const p = k.plot({ x: 480, y: 60, w: 380, h: 280, xr: [0, 130], yr: [0, 5], xl: "field while it cools (µT)", yl: "lumps of field in the ring", xt: [0, 26, 53, 79, 105], yt: [0, 1, 2, 3, 4, 5] }); p.curve((b) => b / ONE, k.soft, 2, [7, 6]); p.curve((b) => Math.round(b / ONE), k.violet, 3.5, [], 1300); k.dot(p.X(s.B), p.Y(n), 9, k.violet);
       k.text("dashed: an ordinary ring", 876, 433, { size: 18, c: k.soft, align: "right" });

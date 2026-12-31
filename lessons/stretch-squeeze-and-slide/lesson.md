@@ -63,7 +63,7 @@ Engineers glue such gauges to the girders of bridges and record how much each pa
 ::: fig
 <div id="fig2"></div>
 
-[A square with a grid and a circle, strained and turned as you choose, drawn 1000 times too large. The dashed lines are its first shape. The bars tell what happens to the small coloured square.]{.soft}
+[A square with a grid and a circle, strained and turned as you choose, with every change drawn 600 times too large. The dashed lines are its first shape. The bars tell what happens to the small coloured square.]{.soft}
 :::
 
 ::: txt
@@ -91,15 +91,15 @@ So three numbers are enough for a flat sheet: two stretches and one slide. Turn 
 ::: txt
 ### 1. Three numbers
 
-Let the point at $(x,y)$ move by $u$ sideways and $v$ up. The two stretches and the slide are
+Let the point at $(x,y)$ move by $u$ sideways and $v$ up. The two stretches, and half the slide, are
 $$e_{xx}=\frac{\partial u}{\partial x},\quad e_{yy}=\frac{\partial v}{\partial y},\quad e_{xy}=\frac12\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right).$$
-A right angle changes by $\gamma=2e_{xy}$. Note the half. The other mix, $\frac12(\partial v/\partial x-\partial u/\partial y)$, is the angle by which the bit turns, which is no strain. All this holds for small changes only.
+A right angle changes by $\gamma=2e_{xy}$, in radians. This $\gamma$ is the slide that the second figure shows. Note the half. The other mix, $\frac12(\partial v/\partial x-\partial u/\partial y)$, is the angle by which the bit turns, which is no strain. All this holds for small changes only.
 
 ### 2. Any direction
 
 Along the angle $\theta$ the stretch is
 $$e(\theta)=e_{xx}\cos^2\theta+e_{yy}\sin^2\theta+2e_{xy}\sin\theta\cos\theta.$$
-The main directions are where $\tan2\theta=2e_{xy}/(e_{xx}-e_{yy})$. With $e_{xx}=300$, $e_{yy}=-100$ and $e_{xy}=150$ millionths, they are at 18.4° and 108.4°, with stretches of $+350$ and $-150$.
+The main directions are where $\tan2\theta=2e_{xy}/(e_{xx}-e_{yy})$. With $e_{xx}=300$, $e_{yy}=-100$ and $e_{xy}=150$ millionths (a slide of 300 in the figure), they are at 18.4° and 108.4°, with stretches of $+350$ and $-150$.
 :::
 
 ::: txt
@@ -123,7 +123,7 @@ Across, each bar thins by a share of that stretch, called Poisson's ratio: 0.29,
 
 ### What this picture leaves out
 
-Only small changes add up this simply. Close to the walls and under the weight, the real pattern of stretch is more tangled. The bar's own weight also bends it. A real gauge feels warmth as well as load, and engineers have to take that out. Rubbers differ a great deal: some are ten times stiffer than this one.
+Only small changes add up this simply. Under 200 N the rubber bar would sag by twice its thickness; it would then also hang like a rope, and stretch less than the figure says. Close to the walls and under the weight, the real pattern of stretch is more tangled. The bar's own weight also bends it. A real gauge feels warmth as well as load, and engineers have to take that out. Rubbers differ a great deal: some are ten times stiffer than this one.
 
 ## Say it back
 

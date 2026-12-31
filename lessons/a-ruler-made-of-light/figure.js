@@ -10,7 +10,7 @@
   Lab("fig1", { h: 430, label: "A laser, a fibre, a glass ring and a detector, and the colours found at the end of the fibre",
     say: (s) => { const n = pairs(s.p, s.D); return n ? 2 * n + 1 + " lines: the pump and " + n + (n === 1 ? " pair." : " pairs.") + " The farthest pair is " + (n * FREP).toFixed(0) + " gigahertz above and below the pump." : "Only the pump."; },
     find: [["Get the first pair of new colours.", (s) => pairs(s.p, s.D) >= 1], ["Get at least 80 lines.", (s) => 2 * pairs(s.p, s.D) + 1 >= 80]],
-    controls: [{ name: "p", label: "Power", min: 0, max: 5, step: 0.1, value: 0.5, show: (v) => v.toFixed(1) + " × threshold" },
+    controls: [{ name: "p", label: "Power", min: 0.1, max: 5, step: 0.1, value: 0.5, show: (v) => v.toFixed(1) + " × threshold" },
       { name: "D", label: "Unevenness of the ring, D₂/2π", min: 1, max: 20, step: 0.1, value: 5, show: (v) => v.toFixed(1) + " kHz" }],
     draw(k, s) {
       const n = pairs(s.p, s.D), x0 = 388, x1 = 872, M = 48, X = (m) => x0 + (m + M) / (2 * M) * (x1 - x0), base = 328, tall = 180;
@@ -50,7 +50,7 @@
       for (const v of [1, 2, 3]) k.text(String(v), x0 - 10, Y(v) + 6, { align: "right", c: k.soft, size: 18 });
       for (const m of [-40, -20, 0, 20, 40]) { k.line([[X(m), bot], [X(m), bot + 6]], k.soft, 1.5); k.text(String(m).replace("-", "−"), X(m), bot + 26, { align: "center", c: k.soft, size: 18 }); }
       k.text("line number from the pump", x1, bot + 52, { align: "right", c: k.soft, size: 18 });
-      const R = reach(s.D); for (const q of [-R, R]) k.line([[X(q), Y(WIDTH / 2e6)], [X(q), top]], k.soft, 1, [3, 5]);
+      const R = reach(s.D); for (const q of [-R, R]) k.line([[X(q), Y(WIDTH / 2e6)], [X(q), bot]], k.soft, 1, [3, 5]);
     } });
 
   /* fig3: comb teeth at FOFF + N FREP, and a laser of unknown colour. x: its frequency in GHz. */

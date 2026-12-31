@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-A bar magnet looks like it is doing nothing. Inside, charge is going round and round. Bend a current into a loop and you have made the simplest magnet there is.
+A bar magnet looks like it is doing nothing. Inside, its electrons act like tiny loops of current. Bend a current into a loop and you have made the simplest magnet there is.
 :::
 
 ## See it
@@ -62,9 +62,9 @@ No, you get two whole magnets. Every slice is itself a loop with two sides. Take
 :::
 
 ::: txt
-Close to a loop the field depends on its size. Far away only the moment counts, and the field falls as the **cube** of the distance. Twice as far, eight times weaker.
+Close to a loop the field depends on its size. Far away only the moment counts, and the field falls as the **cube** of the distance. Twice as far, eight times weaker. The force between two magnets falls even faster: twice as far, sixteen times weaker. That is why two magnets seem to do nothing, and then suddenly snap together.
 
-From about four radii away the simple rule is less than ten per cent off. That is why two magnets seem to do nothing, and then suddenly snap together.
+From about four radii away the simple rule for the field is less than ten per cent off.
 :::
 :::::
 
@@ -138,7 +138,7 @@ What sits at the north pole of a bar magnet?
 
 - Positive charge. -> A magnet has no net charge at its ends. A charge at rest beside it feels nothing from its field.
 - Loose magnetic charge, which you could collect by cutting the end off. -> Nobody has ever found any. Cut the end off and it has two poles again.
-- Nothing special. It is where the field lines come out. => They run on through the inside, back to the south end. They never start or stop.
+- Nothing special. It is where the field lines come out. => Outside they run round to the south end, then through the inside back to the north end. They never start or stop.
 :::
 
 ::: quiz

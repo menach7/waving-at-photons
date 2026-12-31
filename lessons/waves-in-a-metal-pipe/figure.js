@@ -14,7 +14,7 @@
       ["With AM, mark where the field has fallen to about 37% of what it is at the mouth.", (s) => { const q = tunnel(s); return q.f < 1.7e6 && !q.runs && Math.abs(Math.exp(-q.fall * s.d) - Math.exp(-1)) < 0.015; }]],
     controls: [{ name: "u", label: "Frequency", min: 0, max: 66, step: 1, value: uOf(1e6), show: (v) => words(freq(v)) },
       { name: "w", label: "Tunnel width", min: 4, max: 12, step: 1, value: 10, show: (v) => v + " m" },
-      { name: "d", label: "Mark at", min: 0, max: 20, step: 0.2, value: 10, show: (v) => (+v).toFixed(1) + " m" },
+      { name: "d", label: "Mark at", min: 0, max: 20, step: 0.1, value: 10, show: (v) => (+v).toFixed(1) + " m" },
       { press: (s) => { s.u = uOf(1e6); }, label: "AM radio" }, { press: (s) => { s.u = uOf(1e8); }, label: "FM radio" }, { press: (s) => { s.u = uOf(1e9); }, label: "a phone" }],
     draw(k, s, t) {
       ({ gold: GOLD, cyan: CYAN, red: RED } = k);
@@ -31,7 +31,7 @@
       /* ---- inside, from above: 40 units for the 1 m of width would not fit, so 14 across and 36 along ---- */
       k.box(20, 182, 865, 284, k.paper); k.line([[20, 182], [885, 182], [885, 466], [20, 466], [20, 182]], k.ink, 2);
       k.text("the field in the tunnel, seen from above", 452, 206, { align: "center", bold: true, size: 17 });
-      const L = 20, X = (z) => 60 + 40 * z, mid = 320, half = 7 * q.a;
+      const L = 20, X = (z) => 60 + 40 * z, mid = 333, half = 7 * q.a;      // low enough that the widest tunnel's wall stays under the words above it
       k.box(X(0), mid - half - 8, 800, 8, k.ink, 0.5); k.box(X(0), mid + half, 800, 8, k.ink, 0.5);
       const amp = (z) => (q.runs ? 1 : Math.exp(-q.fall * z)), phase = 2.6 * t;
       const lg = q.runs ? 2 * PI / q.kz : 0;
@@ -47,13 +47,13 @@
       for (const z of [0, 5, 10, 15, 20]) k.text(z + " m", X(z), 446, { align: "center", c: k.soft, size: 15 });
       k.text("red: field on the middle line", 872, 232, { align: "right", c: k.soft, size: 15 });
       if (q.runs) k.text("blue: the zigzag path", 40, 232, { c: k.soft, size: 15 });
-      k.foot(q.runs ? "the wave runs on" : "at the mark: " + Math.round(100 * amp(d)) + "% of the field", "wave " + long(q.f) + " long", "lowest that runs: " + words(q.fc));
+      k.foot(q.runs ? "the wave runs on" : "at the mark: " + Math.round(100 * amp(d)) + "% of the field", "wave in open air: " + long(q.f),"lowest that runs: " + words(q.fc));
     } });
 
   /* ---- fig2: a metal pipe 22.86 mm wide ---- */
   const A = 22.86e-3, FC = C / (2 * A), pipe = (f) => { const sin = Math.min(1, FC / f), cos = Math.sqrt(1 - sin * sin); return { sin, cos, angle: Math.asin(sin) * 180 / PI, lg: cos > 0 ? C / f / cos : Infinity }; };
   Lab("fig2", { h: 390, foot: true, animate: true, label: "A metal pipe 22.86 millimetres wide, seen from above: a wave zigzagging between its walls, and how fast a pulse gets along",
-    say: (s) => { const f = +s.f * 1e9, q = pipe(f); return (f <= FC * 1.001 ? "At the limit the wave goes straight across and gets nowhere." : "At " + (+s.f).toFixed(2) + " gigahertz a pulse goes at " + q.cos.toFixed(2) + " of the speed of light."); },
+    say: (s) => { const f = +s.f * 1e9, q = pipe(f); return (f <= FC * 1.001 ? "Just above the limit the wave goes almost straight across, and a pulse gets along at only " + q.cos.toFixed(2) + " of the speed of light." :"At " + (+s.f).toFixed(2) + " gigahertz a pulse goes at " + q.cos.toFixed(2) + " of the speed of light."); },
     find: [["Make a pulse go at half the speed of light.", (s) => Math.abs(pipe(+s.f * 1e9).cos - 0.5) < 0.0045],
       ["Make the pulse almost stand still.", (s) => pipe(+s.f * 1e9).cos < 0.06]],
     controls: [{ name: "f", label: "Frequency", min: 6.56, max: 13, step: 0.01, value: 10, show: (v) => (+v).toFixed(2) + " GHz" }],
@@ -66,10 +66,11 @@
       if (Number.isFinite(q.lg)) { const step = q.lg * 1000, sh = (t * 40 / Math.max(0.2, q.cos)) % step; for (let z = sh - step; z < long + step; z += step) { if (z < 0 || z > long) continue; k.box(X(z) - 5, top + H * 0.14, 10, H * 0.72, RED, 0.25); k.line([[X(z), top + 6], [X(z), top + H - 6]], RED, 2.5); } }
       /* the path of one flat wave, bouncing, and a dot that rides it at the speed of light */
       const run = q.cos > 1e-3 ? 22.86 * q.cos / q.sin : 0, path = (z) => { const n = z / run, m = Math.floor(n), u = n - m; return top + H * (m % 2 ? u : 1 - u); };
-      if (run > 2) k.line(Array.from({ length: 401 }, (_, i) => [X(long * i / 400), path(long * i / 400)]), CYAN, 2.5, [8, 5]);
-      else k.line([[X(2), top], [X(2), top + H]], CYAN, 3, [8, 5]);
       const gone = (t * 40) % long;      // millimetres of path along the pipe for light in open air
-      const zz = (gone * q.cos) % long; if (run > 2) k.dot(X(zz), path(zz), 8, CYAN); else k.dot(X(2), top + H * Math.abs(1 - ((gone / 22.86) % 2)), 8, CYAN);
+      const zz = (gone * q.cos) % long, leg = Math.floor(zz / run);
+      if (run > 2) k.line(Array.from({ length: 401 }, (_, i) => [X(long * i / 400), path(long * i / 400)]), CYAN, 2.5, [8, 5]);
+      else k.line([[X(leg * run), top + (leg % 2 ? 0 : H)], [X((leg + 1) * run), top + (leg % 2 ? H : 0)]], CYAN, 3, [8, 5]);      // too steep to draw every bounce: only the one the dot is on
+      k.dot(X(zz), path(zz), 8, CYAN);
       /* the race */
       const y1 = top + H + 52, y2 = y1 + 40;
       k.line([[40, y1], [856, y1]], k.line_, 2); k.line([[40, y2], [856, y2]], k.line_, 2);

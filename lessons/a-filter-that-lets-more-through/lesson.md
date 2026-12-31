@@ -46,7 +46,7 @@ Black again. The middle filter then changes nothing, and the last one stops ever
 
 ## The physics
 
-**Light vibrates sideways.** It can vibrate up and down, left and right, or along any slant in between. In ordinary light all directions are mixed. Light from the blue sky is partly sorted: see [Why the sky is blue](../why-the-sky-is-blue/index.html).
+**Light vibrates sideways.** It can vibrate up and down, left and right, or along any slant in between. In ordinary light the direction keeps changing, and none is more common than another. Light from the blue sky is partly sorted: see [Why the sky is blue](../why-the-sky-is-blue/index.html).
 
 **A filter asks a question.** "Do you vibrate my way?" Light that vibrates partly this way is let through partly. And what comes out now vibrates *exactly* along the filter. The filter has changed it.
 
@@ -65,6 +65,8 @@ The dark numbers on a calculator are places where light is stopped. The screen h
 ::::: two
 ::: fig
 <div id="fig2"></div>
+
+[Right: each arrow shows which way the light vibrates after one more filter, and how strongly. Brightness goes as the square of that length: an arrow half as long means a quarter of the light.]{.soft}
 :::
 
 ::: txt
@@ -78,7 +80,7 @@ More: it loses *less*. With 24 filters nine tenths come through. With endless fi
 
 </details>
 
-**What if** the slices were thin layers of twisted molecules? The light would simply follow the twist.
+**What if** the slices were thin layers of twisted molecules? The light would simply follow the twist. Such layers are clear: they turn the light and swallow almost none of it, while a filter swallows whatever does not vibrate its way.
 :::
 :::::
 
@@ -107,9 +109,9 @@ $$\left(\cos\frac{\pi}{2N}\right)^{2N}\approx1-\frac{\pi^2}{4N}\longrightarrow1 
 ::: txt
 ### 4. One photon
 
-A photon has two basic states, $|H\rangle$ and $|V\rangle$, lying and upright. ($|H\rangle$, read *ket H*, is only a name for a state: see [how to read such signs](../a-name-for-a-state/index.html).) Any other is a mix:
+A photon has two basic states, $|H\rangle$ and $|V\rangle$, lying and upright. ($|H\rangle$, read *ket H*, is only a name for a state: see [how to read such signs](../a-name-for-a-state/index.html).) Any other slant is a mix of the two, vibrating in step:
 $$|\theta\rangle=\cos\theta\,|V\rangle+\sin\theta\,|H\rangle .$$
-Two are enough, even though a filter can be turned to any angle: every slant is a mix of these two. A filter at angle $\alpha$ passes it with the chance
+This is not ordinary light: a filter at $\theta$ passes every photon in the state $|\theta\rangle$, but only half of ordinary light. Two are enough, even though a filter can be turned to any angle: every slant is a mix of these two. A filter at angle $\alpha$ passes it with the chance
 $$|\langle\alpha|\theta\rangle|^2=\cos^2(\alpha-\theta) .$$
 Here $\langle\alpha|\theta\rangle$ is the *overlap* of the two states, a number that says how alike they are.
 
@@ -121,7 +123,7 @@ For a spin the chance is $\cos^2\frac\theta2$, with *half* the angle. For light,
 
 Light reflected from water or glass is partly sorted by direction. At one angle, the light that vibrates in the upright plane is not reflected at all. There the reflected ray and the ray in the water are at right angles, and
 $$\tan\theta_B=n .$$
-For water this is 53°. Sunglasses with upright filters take away that glare.
+Here $\theta_B$ is measured from the line that stands straight up from the water. For water it is 53°. The glare that is left vibrates level, so sunglasses with upright filters take it away.
 :::
 :::::
 

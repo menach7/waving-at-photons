@@ -4,7 +4,7 @@
   const DISP = [17, 0, 0];      // ps of delay for each nm of wavelength and km of fibre; the two "0" kinds are within about 1
   const HUES = ["#5858d9", "#2f86c9", "#2b9b93", "#549c45", "#a98821", "#d57226", "#cc3f45"];
   /* a flash T ps wide at half height holds a band of colours this wide, in nm, at half height */
-  const band = (T) => LAM * LAM * 0.441 / (C * T * 1e-12) * 1e9;
+  const band = (T, lam = LAM) => lam * lam * 0.441 / (C * T * 1e-12) * 1e9;
   const after = (T, D, L) => Math.hypot(T, D * L * band(T));      // its width after L km
   const gauss = (t, T) => Math.exp(-FOUR * t * t / (T * T));
   /* the flash after L km, as seven colour groups: each thin slice of colour arrives D L dλ later; all slices together are wider and lower */
@@ -45,9 +45,8 @@
       k.line([[730, y - 44], [860, y - 44], [860, y + 44], [730, y + 44], [730, y - 44]], k.ink, 2);
       k.line(times.map((t) => [795 + t * 0.15, y + 30 - 62 * f(t).reduce((a, b) => a + b, 0)]), k.ink, 2);
       k.text("what it records", 795, y - 54, { align: "center", c: k.soft, size: 16 });
-      /* ---- the flash as it passes, with its colours ---- */
-      k.line([[530, y - 16], [566, y - 16], [566, y + 16], [530, y + 16], [530, y - 16]], k.ink, 1.5);
-      k.line([[530, y + 16], [40, 186]], k.soft, 1.5); k.line([[566, y + 16], [880, 186]], k.soft, 1.5);
+      /* ---- what the detector records, enlarged, with its colours: both graphs run in time ---- */
+      k.line([[730, y + 44], [40, 186]], k.soft, 1.5); k.line([[860, y + 44], [880, 186]], k.soft, 1.5);
       k.line([[40, 186], [880, 186], [880, 472], [40, 472], [40, 186]], k.ink, 1.5);
       const P = k.plot({ x: 90, y: 232, w: 760, h: 182, xr: [-400, 400], yr: [0, 1.08], xt: [-400, -200, 0, 200, 400], yt: [0, 0.5, 1], xl: "time (ps): earlier on the left, later on the right", yl: "light passing the end of the fibre" });
       stack(k, f, times, P.X, P.Y, 0.85);
@@ -55,7 +54,7 @@
       k.text("dashed: the flash as it started", 846, 212, { align: "right", c: k.soft, size: 15 });
       HUES.forEach((c, i) => k.box(620 + 18 * i, 240, 18, 12, c));
       k.text("shorter", 614, 251, { align: "right", c: k.soft, size: 15 }); k.text("longer waves", 752, 251, { c: k.soft, size: 15 });
-      k.foot("arrives " + ps(out) + " long", "started " + T + " ps long", "band of colours: " + band(T).toFixed(2) + " nm");
+      k.foot("arrives " + ps(out) + " long", "started " + T + " ps long", "band of colours: " + band(T, +s.f === 2 ? 1.31e-6 : LAM).toFixed(2) + " nm");
     } });
 
   /* ---- fig2: width after 100 km against width at the start ---- */

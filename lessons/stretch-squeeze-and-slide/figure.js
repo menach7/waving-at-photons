@@ -46,7 +46,7 @@
     const B = BAR[s.m], e = strain(s), R = 112, cx = 680, cy = 248, fa = 1 + B.mag * e, fb = 1 - B.nu * B.mag * e;
     k.box(470, 56, 420, 360, k.paper); k.line([[470, 56], [890, 56], [890, 416], [470, 416], [470, 56]], k.ink, 2);
     k.text("the spot under the gauge", 680, 38, { align: "center", bold: true, size: 21 });
-    k.text("drawn " + count(B.mag) + " times too large", 680, 84, { align: "center", c: k.ink, size: 18 });
+    k.text("change drawn " + count(B.mag) + " times too large", 680, 84, { align: "center", c: k.ink, size: 18 });
     const oval = Array.from({ length: 97 }, (_, i) => { const t = i * Math.PI / 48; return [cx + R * fa * Math.cos(t), cy + R * fb * Math.sin(t)]; });
     k.area(oval, k.violet, 0.14); k.line(oval, k.violet, 3.5);
     k.ring(cx, cy, R, k.soft, 2, [6, 6]);
@@ -62,7 +62,7 @@
   }
 
   Lab("fig1", { h: 454, foot: true, label: "A loaded bar with a strain gauge under it, and the gauge's spot drawn large",
-    say: (s) => "A " + BAR[s.m].name + " bar carries " + s.P + " newtons. The gauge is " + s.x + " centimetres from the left wall. " + (Math.abs(strain(s)) < 1e-12 ? "The spot keeps its shape." : "Along the bar the spot is " + (strain(s) > 0 ? "stretched" : "squeezed") + " by " + millionths(Math.abs(strain(s))).slice(1) + " millionths, so the circle is an oval."),
+    say: (s) => "A " + BAR[s.m].name + " bar carries " + s.P + " newtons. The gauge is " + s.x + " centimetres from the left wall. " + (Math.abs(strain(s)) < 1e-12 ? "The spot keeps its shape." : "Along the bar the spot is " + (strain(s) > 0 ? "stretched" : "squeezed") + " by " + (Math.abs(strain(s)) < 0.05e-6 ? "less than 0.1" : millionths(Math.abs(strain(s))).slice(1)) + " millionths, so the circle is an oval."),
     find: [["Find a spot where the loaded bar leaves the circle a circle.", (s) => s.P > 0 && Math.abs(strain(s)) < 1e-12], ["Find a spot where the underside is squeezed along the bar.", (s) => strain(s) < -1e-12]],
     controls: [{ name: "m", label: "Bar", options: ["Steel", "Aluminium", "Rubber"], value: 0 },
       { name: "P", label: "Weight", min: 0, max: 200, step: 10, value: 200, show: (v) => v + " N" },
@@ -70,7 +70,7 @@
     draw(k, s) { setup(k, s); spot(k, s); } });
 
   /* ---- fig2: any strain and turn of a flat square, and a small square turned by the angle a ---- */
-  const ZOOM = 1000;
+  const ZOOM = 600;      // the largest strain and turn still stay clear of the words below; the lesson's caption names this number
   const main = (s) => { const mean = (s.sx + s.sy) / 2, r = Math.hypot((s.sx - s.sy) / 2, s.g / 2), th = Math.atan2(s.g, s.sx - s.sy) / 2; return { one: mean + r, two: mean - r, r, th }; };
   const seen = (s) => {                                          // what a square turned by a degrees sees, in millionths
     const c = Math.cos(s.a * Math.PI / 180), n = Math.sin(s.a * Math.PI / 180);
@@ -84,8 +84,8 @@
     controls: [{ name: "sx", label: "Stretch sideways", min: -400, max: 400, step: 50, value: 300, show: (v) => signed(v) + " millionths" },
       { name: "sy", label: "Stretch up", min: -400, max: 400, step: 50, value: -100, show: (v) => signed(v) + " millionths" },
       { name: "g", label: "Slide", min: -600, max: 600, step: 100, value: 300, show: (v) => signed(v) + " millionths" },
-      { name: "w", label: "Turn", min: -400, max: 400, step: 50, value: 0, show: (v) => signed(v) + " millionths" },
-      { name: "a", label: "Small square turned by", min: 0, max: 90, step: 0.5, value: 0, show: (v) => v + "°" }],
+      { name: "w", label: "Turn", min: -400, max: 400, step: 50, value: 0, show: (v) => signed(v) + " millionths of a radian" },
+      { name: "a", label: "Small square turned by", min: 0, max: 90, step: 0.25, value: 0, show: (v) => v + "°" }],
     draw(k, s) {
       const cx = 230, cy = 238, turn = s.w * ZOOM / 1e6, ex = s.sx * ZOOM / 1e6, ey = s.sy * ZOOM / 1e6, exy = s.g * ZOOM / 2e6;
       const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
@@ -100,7 +100,9 @@
       const m = main(s);
       if (m.r > 1) for (const [th, v] of [[m.th, m.one], [m.th + Math.PI / 2, m.two]]) {
         const [x, y] = [104 * Math.cos(th), 104 * Math.sin(th)]; k.line([to(-x, -y), to(x, y)], k.gold, 3);
-        const [tx, ty] = to(1.17 * x, 1.17 * y); k.text(signed(v), tx, ty + 6, { align: "center", bold: true, size: 18 });
+        /* the number stands just past the end of its gold line, on a patch of the ground so that no edge runs through it */
+        const [gx, gy] = to(x, y), far = Math.hypot(gx - cx, gy - cy), tx = gx + 30 * (gx - cx) / far, ty = gy + 30 * (gy - cy) / far, half = 4 + 6 * signed(v).length;
+        k.box(tx - half, ty - 13, 2 * half, 23, k.paper); k.text(signed(v), tx, ty + 6, { align: "center", bold: true, size: 18 });
       }
       /* the small square, red sides along its own x, blue sides along its own y */
       const h = 40, a = s.a * Math.PI / 180, c = [[-h, -h], [h, -h], [h, h], [-h, h]].map(([x, y]) => rot(x, y, a));

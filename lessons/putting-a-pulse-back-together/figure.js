@@ -21,7 +21,7 @@
     say: (s) => { const x = place(s), a = sorted(s, x); return "At " + Math.round(x) + " kilometres the flash is " + Math.round(width(a)) + " picoseconds long" + (Math.abs(a) <= 30 ? ", as at the start." : a > 0 ? ", shorter waves first." : ", longer waves first."); },
     find: [["Give the flash its first shape back at the detector.", back],
       ["Do it with a drum of special fibre no longer than 11.5 km.", (s) => back(s) && +s.l <= 11.5]],
-    controls: [{ name: "l", label: "Special fibre", min: 0, max: 30, step: 0.5, value: 8, show: (v) => (+v).toFixed(1) + " km" },
+    controls: [{ name: "l", label: "Special fibre", min: 0, max: 30, step: 0.2, value: 8, show: (v) => (+v).toFixed(1) + " km" },
       { name: "d", label: "Its D", min: -150, max: -60, step: 5, value: -100, show: (v) => minus(+v) },
       { name: "x", label: "Look at", min: 0, max: 100, step: 1, value: 100, show: (v, s) => Math.round(+v / 100 * (100 + +s.l)) + " km" }],
     draw(k, s) {
@@ -41,7 +41,7 @@
       k.line(times.map((t) => [797 + t * 0.21, y + 28 - 56 * last(t).reduce((a, b) => a + b, 0)]), k.ink, 2);
       k.text("what it records", 797, y - 54, { align: "center", c: k.soft, size: 16 });
       /* where we look */
-      const mx = x <= 100 ? 110 + 3.2 * x : 430 + 162 * (x - 100) / Math.max(l, 0.5);
+      const mx = x <= 100 ? 110 + 3.2 * x : 430 + 162 * (x - 100) / Math.max(l, 0.1);
       k.ring(mx, y, 13, k.ink, 2);
       k.line([[mx - 12, y + 6], [40, 196]], k.soft, 1.5); k.line([[mx + 12, y + 6], [880, 196]], k.soft, 1.5);
       k.line([[40, 196], [880, 196], [880, 474], [40, 474], [40, 196]], k.ink, 1.5);
@@ -64,7 +64,7 @@
   const si = (v, unit) => { const P = [[1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"], [1e-15, "f"]]; const [m, p] = P.find(([m]) => v >= m * 0.9995) || P[P.length - 1]; return +(v / m).toPrecision(2) + " " + p + unit; };
   const times10 = (v) => { const n = Math.pow(10, v); return +n.toPrecision(2); };
   const amp = (s) => { const S = Math.pow(10, +s.s), G = Math.pow(10, +s.g); return { S, G, E: E0 * G, inside: E0 * G / (T0 * S), out: E0 * G / T0 }; };
-  const spaced = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const spaced = (n) => String(n < 10 ? n : Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   Lab("fig2", { h: 418, foot: true, label: "A flash from a laser is stretched, made stronger and pressed together again, with the peak power after each step",
     say: (s) => { const q = amp(s); return "Inside the amplifier the peak power is " + si(q.inside, "W") + (q.inside > LIMIT ? ", over the limit" : "") + ". At the end it is " + si(q.out, "W") + "."; },
     find: [["Get 10 GW out without passing 20 MW inside the amplifier.", (s) => { const q = amp(s); return q.out >= 9.9e9 && q.inside <= LIMIT * 1.001; }]],
@@ -90,7 +90,7 @@
         k.text(si(v.E, "J"), X(i), base + 68, { align: "center", c: k.soft, size: 15 });
       });
       k.line([[X(2) - 60, Y(LIMIT)], [X(2) + 60, Y(LIMIT)]], "rgb(230, 50, 50)", 3, [8, 5]);
-      k.text("limit 20 MW", X(2) + 44, Y(LIMIT) + 19, { c: k.soft, size: 15 });
+      k.text("limit 20 MW", X(2) - 66, Y(LIMIT) + 5, { c: k.soft, size: 15, align: "right" });
       k.text("peak power", 20, 22, { c: k.soft, size: 16 });
       k.foot("out: " + si(q.out, "W"), "inside: " + si(q.inside, "W"), over ? "too strong: the amplifier is harmed" : "the amplifier is safe");
     } });

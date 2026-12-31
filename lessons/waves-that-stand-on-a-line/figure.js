@@ -27,7 +27,7 @@
       k.text("source", 55, Y + 46, { align: "center", c: k.soft, size: 16 }); k.text("a line with a slot, and a probe on a slide", 320, 24, { align: "center", c: k.soft, size: 16 });
       if (e === 0) { k.line([[590, Y - 12], [604, Y - 12], [604, Y + 12], [590, Y + 12]], k.ink, 3); k.line([[590, Y], [604, Y]], k.ink, 3); }
       if (e >= 2) { k.line([[590, Y], [606, Y], [606, Y + 10]], k.ink, 2.5); k.line([[598, Y + 10], [614, Y + 10], [614, Y + 36], [598, Y + 36], [598, Y + 10]], k.ink, 2); k.line([[606, Y + 36], [606, Y + 44], [580, Y + 44], [580, Y + 12]], k.ink, 2.5); }
-      k.text(ends[e].name, 624, Y + 5, { size: 17, bold: true });
+      k.text(ends[e].name, 619, Y + 5, { size: 14, bold: true });
       /* the probe and its meter */
       k.box(P - 16, Y - 24, 32, 12, k.ink); k.line([[P, Y - 12], [P, Y - 3]], k.ink, 2.5); k.line([[P, Y - 42], [P, Y - 24]], k.ink, 2);
       k.box(P - 28, Y - 86, 56, 44, k.paper); k.line([[P - 28, Y - 86], [P + 28, Y - 86], [P + 28, Y - 42], [P - 28, Y - 42], [P - 28, Y - 86]], k.ink, 2);
@@ -36,7 +36,7 @@
       /* ---- at the probe ---- */
       k.box(680, 20, 205, 185, k.paper); k.line([[680, 20], [885, 20], [885, 205], [680, 205], [680, 20]], k.ink, 2);
       k.text("at the probe, now", 782, 42, { align: "center", bold: true, size: 17 });
-      const rows = [["going out", out(x, w), RED], ["echo coming back", echo(g, x, w), CYAN], ["the two added", out(x, w) + echo(g, x, w), k.ink]];
+      const rows = [["going out", out(x, w), k.violet], ["echo coming back", echo(g, x, w), CYAN], ["the two added", out(x, w) + echo(g, x, w), RED]];      // the sum is red here and in the curve below
       rows.forEach(([name, v, c], i) => { const y = 66 + 46 * i;
         k.text(name, 782, y, { align: "center", c: k.soft, size: 15 }); k.line([[692, y + 16], [872, y + 16]], k.line_, 1.5);
         k.box(782 + Math.min(0, 45 * v), y + 10, Math.abs(45 * v), 12, c); k.line([[782, y + 7], [782, y + 25]], k.soft, 2);
@@ -46,7 +46,7 @@
       for (const q of [1, -1]) k.line(Array.from({ length: 241 }, (_, i) => { const m = LEN * i / 240; return [p.X(m), p.Y(q * swing(g, m))]; }), k.ink, 1.5, [6, 5]);
       k.line(Array.from({ length: 241 }, (_, i) => { const m = LEN * i / 240; return [p.X(m), p.Y(out(m, w) + echo(g, m, w))]; }), RED, 3);
       k.line([[p.X(x), p.Y(-2.2)], [p.X(x), p.Y(2.2)]], k.soft, 1.5); k.dot(p.X(x), p.Y(out(x, w) + echo(g, x, w)), 6, k.ink);
-      k.text("red: now", 624, 282, { size: 16, c: k.soft }); k.text("dashed: how far", 624, 308, { size: 16, c: k.soft }); k.text("it ever swings", 624, 330, { size: 16, c: k.soft });
+      k.text("red: the two added, now", 624, 282, { size: 16, c: k.soft }); k.text("dashed: how far", 624, 308, { size: 16, c: k.soft }); k.text("it ever swings", 624, 330, { size: 16, c: k.soft });
       k.text("what comes back:", 624, 370, { size: 16, c: k.soft }); ends[e].back.forEach((line, i) => k.text(line, 624, 394 + 22 * i, { size: 17, bold: true }));
       k.foot("the meter reads " + A.toFixed(2), "largest " + (1 + Math.abs(g)).toFixed(1) + ", smallest " + (1 - Math.abs(g)).toFixed(1));
     } });

@@ -5,7 +5,7 @@ time: 30
 needs: one-crystal-two-speeds
 goals:
 - Say how an egg shape gives the two speeds of light in a crystal.
-- Say why a crystal can have no direction, one or two without a double image.
+- Say why a crystal can have one direction or two without a double image, and glass has every direction.
 - Work out an index for light at an angle.
 ---
 
@@ -27,7 +27,7 @@ Geologists grind rock into a slice thinner than paper. They look at it between t
 
 At the right is a shape that stands for the grain: an egg. The light goes straight up through it. Tilt the table, and the egg tilts with the slice.
 
-**Guess first.** The grain is glass. What colour is it, at any tilt?
+**Guess first.** Suppose the grain is glass. What colour is it, at any tilt?
 
 <details><summary>Check your guess</summary>
 
@@ -35,7 +35,7 @@ Black. Glass has one speed for every swing, so the light stays as the first filt
 
 </details>
 
-Choose calcite and tilt until the grain goes dark. Then choose aragonite.
+Try glass. Then choose calcite and tilt until the grain goes dark. Then choose aragonite.
 
 **One more guess.** How many tilts make an aragonite grain dark?
 
@@ -107,7 +107,7 @@ $$\tan^2V=\frac{1/n_1^2-1/n_2^2}{1/n_2^2-1/n_3^2}.$$
 ::: txt
 ### 3. Aragonite
 
-With $n=1.530$, 1.680 and 1.685, $V=80.4^\circ$. So the two optic axes are 19.3° apart, around axis 1. Measurements give 18° to 19°. The answer is touchy: change $n_2$ by 0.001 and the angle moves by about 2°.
+With $n=1.530$, 1.680 and 1.685, $V=80.4^\circ$ from axis 3, on either side. That is $2V=160.7^\circ$ across axis 3, so across axis 1 the two optic axes are only $180^\circ-160.7^\circ=19.3^\circ$ apart. Measurements give 18° to 19°. The answer is touchy: change $n_2$ by 0.001 and the angle moves by about 2°.
 
 ### 4. A grain's colour
 
@@ -121,7 +121,7 @@ Tilted any way, the egg is $\sum B_{ij}x_ix_j=1$, with $B=1/n^2$ along its own a
 
 ### What this picture leaves out
 
-In a real slice the light bends as it goes in, so the tilt inside the crystal is smaller than the tilt of the table. The picture leaves that out. The indices change a little with colour. The speeds here belong to the waves; a ray of light can walk off to one side, as in calcite.
+In a real slice the light bends as it goes in, so the tilt inside the crystal is smaller than the tilt of the table. The picture leaves that out. The indices change a little with colour. The speeds here belong to the waves; a ray of light can walk off to one side, as in calcite. Exactly along an optic axis of aragonite a very thin ray even spreads into a narrow cone, about 2° wide. So "no double image" here means one speed for both swings.
 
 ## Say it back
 

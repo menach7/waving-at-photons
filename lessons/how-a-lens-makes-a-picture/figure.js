@@ -14,8 +14,11 @@
       k.line([[X(-s.d), Y(0)], [X(-s.d), Y(LET)]], k.ink, 5); k.dot(X(-s.d), Y(LET), 6, k.violet); k.dot(X(-s.d), Y(0), 6, k.cyan); Lab.parts.screen(k, xs, 20, 370); k.box(424, Y(5.7), s.half ? 32 : 0, 19 * 5.7, k.soft);
       k.text("letter", X(-s.d), 236, { align: "center", size: 18, c: k.soft }); k.text("lens", 440, 330, { align: "center", size: 18, c: k.soft }); k.text("screen", Math.min(860, xs), 394, { align: "center", size: 18, c: k.soft }); k.text("focal length 10 cm", 24, 34, { size: 18, c: k.soft });
       k.box(0, 410, 900, 200, k.wash); k.text("the letter", 40, 440, { size: 18, c: k.soft }); letter.forEach(([x, y]) => k.dot(76 + 20 * x, 560 - 20 * y, 4.5, k.ink));
-      const b = blur(s), r = Math.max(4.5, 20 * b), a = Math.min(1, (4.5 / r) ** 1.25) * (s.half ? 0.5 : 1); k.text("on the screen", 300, 440, { size: 18, c: k.soft }); k.g.save(); k.g.beginPath(); k.g.rect(280, 450, 340, 160); k.g.clip(); letter.forEach(([x, y]) => k.dot(450 + 20 * m * (0.9 - x), 530 + 20 * m * (y - 1.5), Math.min(170, r), k.ink, a)); k.g.restore();
-      k.text(sharp(s) ? "sharp" : "blurred", 876, 500, { align: "right", bold: true, size: 26, c: sharp(s) ? k.green : k.ink }); k.text("size: " + m.toFixed(2) + " ×", 876, 536, { align: "right" }); k.text("light: " + (s.half ? "half" : "all"), 876, 566, { align: "right" });
+      const b = blur(s), r = Math.max(4.5, 20 * b), cut = s.half && !sharp(s), a = Math.min(1, (4.5 / r) ** 1.25) * (s.half && !cut ? 0.5 : 1), M = s.sc / s.d, R = Math.min(cut ? 50 : 60, r), side = s.sc > i ? -1 : 1;
+      /* the spot one point makes: round like the lens, and half a round when half the lens is covered and the screen is not at the sharp place. Behind that place the open lower half lands at the top */
+      const spot = (x, y) => { if (cut) k.area(Array.from({ length: 17 }, (_, j) => [x + R * Math.cos(Math.PI * j / 16), y + side * R * Math.sin(Math.PI * j / 16)]), k.ink, a); else k.dot(x, y, R, k.ink, a); };
+      k.text("on the screen", 300, 440, { size: 18, c: k.soft }); k.g.save(); k.g.beginPath(); k.g.rect(280, 450, 340, 160); k.g.clip(); letter.forEach(([x, y]) => spot(450 + 20 * M * (0.9 - x), 530 + 20 * M * (y - 1.5))); k.g.restore();
+      k.text(sharp(s) ? "sharp" : "blurred", 876, 500, { align: "right", bold: true, size: 26, c: sharp(s) ? k.green : k.ink }); k.text("size: " + M.toFixed(2) + " ×", 876, 536, { align: "right" }); k.text("light: " + (s.half ? "half" : "all"), 876, 566, { align: "right" });
     } });
 
   const late = (D, y) => y * y / 2 * (10 - D) / 0.55, n = 81;           // y in mm, result in waves of 0.55 µm; 10 per metre is the right strength for 30 cm and 15 cm

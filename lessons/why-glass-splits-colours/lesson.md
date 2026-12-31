@@ -20,7 +20,7 @@ White light goes into a prism, and a rainbow comes out. The prism adds nothing. 
 ::: fig
 <div id="fig1"></div>
 
-[Rays traced through a 60° prism with measured values for each material. The strip shows where the light lands on a screen one metre away.]{.soft}
+[Rays traced through a 60° prism with measured values for each material. Angles are measured from the normal, the thin line at right angles to the face. The strip shows how far apart the colours land on a screen one metre away. It is lined up on one colour, so it shows the spread, not where the beam lands. Light that cannot get out bounces off the second face (the reflected light is not drawn).]{.soft}
 :::
 
 ::: txt
@@ -62,7 +62,7 @@ A few thin lines with dark between them. Mercury atoms send out only certain col
 :::
 
 ::: txt
-The electrons in glass have their own rhythm far in the ultraviolet, near 100 nm. Visible light is much slower than that.
+The electrons in glass have their own rhythm far in the ultraviolet, near 100 nm. Visible light has a much slower rhythm than that.
 
 Slide from red towards the ultraviolet. The electron swings wider as you get closer to its own rhythm, and the index climbs.
 
@@ -76,7 +76,7 @@ Slide from red towards the ultraviolet. The electron swings wider as you get clo
 ::: txt
 ### 1. Bending at one surface
 
-Along the surface the crests inside and outside must keep in step. A wave of length $\lambda$ at angle $\theta$ has crests $\lambda/\sin\theta$ apart along the surface. Inside, the wavelength is $\lambda/n$. So
+Along the surface the crests inside and outside must keep in step. All angles here are measured from the normal, the line at right angles to the surface. A wave of length $\lambda$ at angle $\theta$ has crests $\lambda/\sin\theta$ apart along the surface. Inside, the wavelength is $\lambda/n$. So
 $$\sin\theta_1=n\sin\theta_2 .$$
 
 ### 2. Through a prism
@@ -120,7 +120,7 @@ For common glass (BK7) $S=1.263$ and $\lambda_0=100$ nm reproduce the measured i
 
 ### What this picture leaves out
 
-Real glass has several rhythms, also in the infrared, so tables use a sum of three such terms. The figure uses measured tables like that. Each electron also feels the light from its neighbours, which changes $S$ but not the shape of the curve.
+Real glass has several rhythms, also in the infrared, so tables use a sum of three such terms. The figure uses measured tables like that. Each electron also feels the light from its neighbours, which moves the electron's own rhythm and changes $S$, but keeps the same shape of curve.
 
 ## Say it back
 

@@ -20,7 +20,7 @@ You can make the wave of an electron as small as you like. But there is a price.
 ::: fig
 <div id="fig1"></div>
 
-[Top: the wave, and the chance of finding the electron (shaded). Below: how likely each speed is, to the left or to the right. Both are worked out from the same wave, and each thick bar reaches one uncertainty to either side of the middle. The small cloud is a hydrogen atom on the same scale; dashed, the typical speed of its electron.]{.soft}
+[Top: the wave, and the chance of finding the electron (shaded). Below: how likely each speed is, to the left or to the right. Both are worked out from the same wave, and each thick bar reaches one uncertainty to either side of the middle. The small cloud is a hydrogen atom on the same scale; the two dashed lines show how far the speed of its electron is uncertain along one line.]{.soft}
 :::
 
 ::: txt
@@ -38,7 +38,7 @@ They spread out. Half the width gives twice the spread of speeds. Multiply the t
 
 <details><summary>Check your guess</summary>
 
-No. It gets larger. The single smooth bell is the best there is. Every other shape does worse.
+No. It gets larger. Only when the lumps are so wide that they melt into one does it come back close to the smallest. The single smooth bell is the best there is. Every other shape does worse.
 
 </details>
 :::
@@ -62,7 +62,7 @@ No. It gets larger. The single smooth bell is the best there is. Every other sha
 ::: fig
 <div id="fig2"></div>
 
-[One femtosecond is a millionth of a billionth of a second. The dashed curve is the wave at the start.]{.soft}
+[One femtosecond is a millionth of a billionth of a second. The dashed curve is the start. The thick bar reaches one uncertainty to either side of the middle.]{.soft}
 :::
 
 ::: txt
@@ -101,7 +101,7 @@ Equality needs $x\psi+s\,\psi'=0$, so $\psi\propto e^{-x^2/2s}$: a bell curve, a
 ::: txt
 ### 4. How fast it spreads
 
-A wave of width $\sigma_0$ has speeds spread by $\Delta v=\hbar/(2m\sigma_0)$. After a time $t$ they have added a width $\Delta v\,t$, and the two add as squares:
+A bell-shaped wave at its narrowest, with $\Delta x=\sigma_0$, has speeds spread by $\Delta v=\hbar/(2m\sigma_0)$. After a time $t$ they have added a width $\Delta v\,t$, and the two add as squares:
 $$\sigma(t)=\sqrt{\sigma_0^2+\left(\frac{\hbar t}{2m\sigma_0}\right)^2}.$$
 It is smallest at a given time for $\sigma_0^2=\hbar t/2m$. After 5 fs that is 0.54 nm at the start and 0.76 nm at the end.
 

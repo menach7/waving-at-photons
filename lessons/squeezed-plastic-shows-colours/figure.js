@@ -62,12 +62,13 @@
     if (Math.abs(sigma) > 1) { const out = sigma > 0, x0 = cx + W + 8, x1 = cx + W + 42; for (const g of [1, -1]) { const a = cx + g * (x0 - cx), b = cx + g * (x1 - cx); if (out) k.arrow(a, cy, b, cy, k.red, 4); else k.arrow(b, cy, a, cy, k.red, 4); } }
     k.text(Math.abs(sigma) < 1 ? "not stretched or squeezed" : sigma > 0 ? "stretched" : "squeezed", 680, 82, { align: "center", bold: true, size: 20 });
     /* two swings of one colour: together before the block, apart after it by R/550 of a wave */
-    k.text("swinging along", 484, 270, { c: k.red, size: 17, bold: true }); k.text("swinging across", 876, 270, { align: "right", c: k.cyan, size: 17, bold: true });
+    k.text("swinging along", 484, 270, { c: k.red, size: 17, bold: true }); if (!s.a) k.text("swinging across", 876, 270, { align: "right", c: k.cyan, size: 17, bold: true });
     k.box(590, 280, 180, 112, k.violet, 0.14); k.text("block", 680, 408, { align: "center", c: k.soft, size: 16 });
-    const wave = (lag) => Array.from({ length: 201 }, (_, i) => { const x = 482 + 396 * i / 200, through = Math.max(0, Math.min(1, (x - 590) / 180)); return [x, 336 - 40 * Math.sin(2 * Math.PI * ((x - 482) / 66 - lag * through))]; });
+    const SLOW = 2.5;      // light is slower in the block than in air: both swings get this many more waves there, enough that neither is ever drawn longer than outside
+    const wave = (lag) => Array.from({ length: 397 }, (_, i) => { const x = 482 + i, through = Math.max(0, Math.min(1, (x - 590) / 180)); return [x, 336 - 40 * Math.sin(2 * Math.PI * ((x - 482) / 66 + (SLOW - lag) * through))]; });
     const waves = R / GREEN, lag = sigma >= 0 ? waves : -waves;                       // stretched: the swing along the stretch is the slower, with more waves in the block; squeezed: the other way
-    k.line(wave(-lag / 2), k.red, 6); k.line(wave(lag / 2), k.cyan, 2.5);
-    k.foot("stress here: " + (Math.abs(sigma) / 1e6).toFixed(1) + " MPa", "green comes out " + waves.toFixed(2) + " of a wave apart");
+    k.line(wave(-lag / 2), k.red, 6); if (!s.a) k.line(wave(lag / 2), k.cyan, 2.5);      // filters along the ruler: only the one swing enters
+    k.foot("stress here: " + (Math.abs(sigma) / 1e6).toFixed(1) + " MPa", s.a ? "only one swing: it comes out unchanged" : "green comes out " + waves.toFixed(2) + " of a wave apart");
 
   }
 
@@ -92,6 +93,6 @@
       COL.forEach((l) => k.dot(p.X(s.p), p.Y(share(R, l)), 9, Lab.colour(l)));
       COL.forEach((l, i) => { const y = 90 + 46 * i; k.dot(670, y - 6, 9, Lab.colour(l)); k.text(["blue", "green", "red"][i] + "  " + Math.round(100 * share(R, l)) + "%", 690, y, { size: 21 }); });
       const sw = [[665, 250], [865, 250], [865, 370], [665, 370]]; k.area(sw, Lab.parts.mix((l) => share(R, l)), 1); k.line([...sw, sw[0]], k.ink, 2);
-      k.text("white light comes out", 765, 236, { align: "center", bold: true, size: 19 });
+      k.text("white light comes out as", 765, 236, { align: "center", bold: true, size: 19 });
     } });
 })();

@@ -51,7 +51,7 @@ Move the finger, then add waves one by one.
 
 A guitarist changes the tone by plucking nearer the bridge or farther from it. An electric guitar's pickup senses the string only where it sits: a wave that never moves at that place is missed.
 
-A phone uses the same idea for pictures. The JPEG method cuts a picture into squares of 8 by 8 dots and writes each square as a sum of such waves. It keeps the fine ones only roughly, or drops them.
+A phone uses the same idea for pictures. The JPEG method cuts a picture into squares of 8 by 8 dots and writes each square as a sum of simple waves too (*cosine* waves, which need not be zero at the edges). It keeps the fine ones only roughly, or drops them.
 
 ## Heat, taken apart
 
@@ -59,7 +59,7 @@ A phone uses the same idea for pictures. The JPEG method cuts a picture into squ
 ::: fig
 <div id="fig2"></div>
 
-[A copper rod, warm in its middle half, with both ends held in ice. Red: the temperature, on the rod and in the graph. Dashed: the first and third simple waves. Right: what is left of each.]{.soft}
+[A copper rod, warm in its middle half, with both ends held in ice. Red: how much warmer than the ice it is, on the rod and in the graph. Dashed: the first and third simple waves. Right: the size of each wave now. The even waves are missing from the start, because the warm part is exactly in the middle.]{.soft}
 :::
 
 ::: txt
@@ -71,7 +71,7 @@ The shoulders. They are made of the fine waves, and those die fastest. Soon one 
 
 </details>
 
-Run the time and watch the bars.
+Slide the time forward and watch the bars.
 :::
 :::::
 

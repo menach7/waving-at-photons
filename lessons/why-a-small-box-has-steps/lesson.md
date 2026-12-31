@@ -11,7 +11,7 @@ goals:
 ---
 
 ::: lead
-Lock an electron in a box a billionth of a metre wide. It can no longer have any energy it likes. It must stand on one of a set of steps. Where do the steps come from?
+Lock an electron in a box a billionth of a metre wide. It can no longer have any energy it likes. Measure its energy, and you always find one of a set of steps. Where do the steps come from?
 :::
 
 ## See it
@@ -56,7 +56,7 @@ They become four times as high, and the gaps between them four times as wide. A 
 
 A *quantum dot* is a crystal a few billionths of a metre across, a box for its electrons. Make it smaller and the steps move apart, as a tighter fit costs more. An electron drops further and gives bluer light: same material, smaller piece, bluer glow. Some screens use dots that turn blue light into clean green and red.
 
-A real dot is boxed in three directions, not one, and its material adds a fixed amount of energy to every drop. Their discovery won the 2023 Nobel Prize in Chemistry.
+A real dot is boxed in three directions, not one, and its material adds a fixed amount of energy to each drop that gives this light. Their discovery won the 2023 Nobel Prize in Chemistry.
 
 ### Where in the box is it?
 
@@ -78,13 +78,13 @@ On the lowest step, the *ground state*, the electron is most likely in the middl
 ::: txt
 ### 1. The equation between the walls
 
-Inside the box nothing pushes, so Schrödinger's equation for energy $E$ is
+Inside the box nothing pushes, so Schrödinger's equation for an electron of mass $m$ and energy $E$ is
 $$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}=E\psi .$$
-With $k=\sqrt{2mE}/\hbar$ its solutions are $\psi=A\sin kx+B\cos kx$.
+Here $\hbar=h/2\pi$, Planck's constant over $2\pi$. With $k=\sqrt{2mE}/\hbar$ its solutions are $\psi=A\sin kx+B\cos kx$.
 
 ### 2. The walls
 
-The chance of being inside a wall is zero, and $\psi$ has no jumps, so $\psi(0)=\psi(L)=0$. The first gives $B=0$. The second gives
+The walls stand at $0$ and $L$. The chance of being inside a wall is zero, and $\psi$ has no jumps, so $\psi(0)=\psi(L)=0$. The first gives $B=0$. The second gives
 $$\sin kL=0\quad\Rightarrow\quad k_n=\frac{n\pi}{L},\qquad n=1,2,3,\dots$$
 $n=0$ is no wave at all, and $-n$ is the same wave upside down.
 
@@ -102,8 +102,8 @@ $$\psi_n=\sqrt{\frac2L}\,\sin\frac{n\pi x}{L}.$$
 ::: txt
 ### 5. Different steps do not overlap
 
-For $n\neq m$, use $2\sin a\sin b=\cos(a-b)-\cos(a+b)$:
-$$\int_0^L\psi_n\psi_m\,dx=\frac1L\int_0^L\left[\cos\frac{(n-m)\pi x}{L}-\cos\frac{(n+m)\pi x}{L}\right]dx=0 .$$
+For two different steps $n$ and $j$, use $2\sin a\sin b=\cos(a-b)-\cos(a+b)$:
+$$\int_0^L\psi_n\psi_j\,dx=\frac1L\int_0^L\left[\cos\frac{(n-j)\pi x}{L}-\cos\frac{(n+j)\pi x}{L}\right]dx=0 .$$
 Each term is a sine that vanishes at both ends. This is why an electron on one step has no chance of being found on another.
 
 ### 6. Why it cannot sit still
@@ -132,7 +132,7 @@ Where do the energy steps come from, if the electron itself has none?
 
 <details><summary>One possible answer</summary>
 
-From the walls. The wave has to be zero at both, so only a whole number of half waves fits. Each of those waves has its own energy, and nothing in between is allowed.
+From the walls. The wave has to be zero at both, so only a whole number of half waves fits. Each of those waves has its own energy, and a measurement never finds an energy in between.
 
 </details>
 

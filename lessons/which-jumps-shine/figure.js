@@ -53,7 +53,7 @@
     g.putImageData(img, 0, 0); return pic;
   }
 
-  Lab("fig3", { h: 500, label: "The polar light seen from the side: green at about 100 to 150 kilometres up, red above, nothing lower down",
+  Lab("fig3", { h: 500, label: "The polar light of oxygen seen from the side: green at about 100 to 150 kilometres up, red above, no oxygen light lower down",
     say: () => "Red light from above about 150 kilometres, green from about 100 to 150 kilometres. Lower down the air is so dense that an oxygen atom is hit before it can shine.",
     draw(k) {
       const Y = (h) => 420 - (h - 75) * 2.1, x0 = 120, x1 = 500, white = "#e8ebff";
@@ -65,7 +65,7 @@
       k.dot(226, 436, 10, "#9aa4d6"); k.dot(244, 436, 10, "#9aa4d6"); k.arrow(262, 436, 324, 436, white, 3);
       k.text("higher up: red", 520, Y(195), { bold: true, size: 20 }); k.text("from about 150 km", 520, Y(195) + 26, { size: 18, c: k.soft });
       k.text("green: about 100 to 150 km", 520, Y(128), { bold: true, size: 20 }); k.text("an atom has time to shine", 520, Y(128) + 26, { size: 18, c: k.soft });
-      k.text("lower down: no light", 520, 430, { bold: true, size: 20 }); k.text("the atom is hit first", 520, 456, { size: 18, c: k.soft });
+      k.text("lower down: no oxygen light", 520, 430, { bold: true, size: 20 }); k.text("the atom is hit first", 520, 456, { size: 18, c: k.soft });
     } });
 
   Lab("fig2", { h: 560, label: "Map of all pairs of s, p and d states",

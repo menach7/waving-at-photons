@@ -31,7 +31,7 @@
       k.line([[700, 118], [884, 118]], k.soft, 1.5);
       for (let n = 1; n <= 8; n++) { const x = 690 + 22 * n, v = size(n, p);
         k.box(x, 118 - Math.max(0, 70 * v), 14, Math.abs(70 * v), v < 0 ? CYAN : RED); k.text(n, x + 7, 170, { align: "center", c: k.soft, size: 15 }); }
-      k.text("below the line: upside down", 790, 196, { align: "center", c: k.soft, size: 15 });
+      k.text("below line: upside down", 790, 196, { align: "center", c: k.soft, size: 15 });
       /* ---- the string taken apart ---- */
       k.line([[108, Y - 84], [632, Y - 84], [632, Y + 18], [108, Y + 18], [108, Y - 84]], k.ink, 1.5); k.line([[108, Y + 18], [20, 262]], k.soft, 1.5); k.line([[632, Y + 18], [660, 262]], k.soft, 1.5);
       k.box(20, 262, 865, 290, k.paper); k.line([[20, 262], [885, 262], [885, 552], [20, 552], [20, 262]], k.ink, 2);
@@ -56,8 +56,8 @@
   const temp = (x, t) => { if (t === 0) return x >= 0.25 && x <= 0.75 ? 1 : 0; let v = 0; for (let n = 1; n < 200; n++) v += now(n, t) * Math.sin(n * PI * x); return v; };
   const rest = (t) => Math.max(...[3, 5, 7, 9].map((n) => Math.abs(now(n, t)))) / now(1, t);
   Lab("fig2", { h: 427, foot: true, label: "The temperature along a copper rod warm in the middle, and the size left of each simple wave",
-    say: (s) => "After " + (+s.t).toFixed(1) + " seconds the middle of the rod is at " + temp(0.5, +s.t).toFixed(2) + " of its first temperature; the largest other wave is " + (100 * rest(+s.t)).toFixed(1) + " percent of the first.",
-    find: [["Wait until only one wave is left: all the others under 1 percent of it.", (s) => rest(+s.t) < 0.01]],
+    say: (s) => "After " + (+s.t).toFixed(1) + " seconds the middle of the rod is at " + temp(0.5, +s.t).toFixed(2) + " of its first warmth above the ice; the largest other wave is " + (100 * rest(+s.t)).toFixed(1) + " percent of the first.",
+    find: [["Slide the time until only one wave is left: all the others under 1 percent of it.", (s) => rest(+s.t) < 0.01]],
     controls: [{ name: "t", label: "Time", min: 0, max: 20, step: 0.1, value: 0, show: (v) => (+v).toFixed(1) + " s" }],
     draw(k, s) {
       ({ gold: GOLD, cyan: CYAN, red: RED } = k);
@@ -65,11 +65,12 @@
       k.box(80, 24, 500, 22, k.wash); for (let i = 0; i < 50; i++) k.box(80 + 10 * i, 24, 10, 22, RED, Math.max(0, Math.min(1, temp((i + 0.5) / 50, t)))); k.line([[80, 24], [580, 24], [580, 46], [80, 46], [80, 24]], k.ink, 2);
       for (const x of [56, 580]) { k.box(x, 18, 24, 34, CYAN, 0.6); k.text("ice", x + 12, 72, { align: "center", c: k.soft, size: 15 }); }
       k.text("copper rod, 10 cm", 330, 72, { align: "center", c: k.soft, size: 15 });
-      const p = k.plot({ x: 80, y: 120, w: 500, h: 230, xr: [0, 10], yr: [-0.45, 1.3], xt: [0, 2.5, 5, 7.5, 10], yt: [0, 0.5, 1], xl: "along the rod (cm)", yl: "temperature (1 = at the start)" });
+      const p = k.plot({ x: 80, y: 120, w: 500, h: 230, xr: [0, 10], yr: [-0.45, 1.3], xt: [0, 2.5, 5, 7.5, 10], yt: [0, 0.5, 1], xl: "along the rod (cm)", yl: "warmth above ice (1 = warm part at the start)" });
       k.line([[p.X(0), p.Y(0)], [p.X(10), p.Y(0)]], k.soft, 1);
       [[1, GOLD], [3, CYAN]].forEach(([n, c]) => k.line(Array.from({ length: 161 }, (_, i) => [p.X(i / 16), p.Y(now(n, t) * Math.sin(n * PI * i / 160))]), c, 2, [6, 5]));
       k.line(Array.from({ length: 401 }, (_, i) => [p.X(i / 40), p.Y(temp(i / 400, t))]), RED, 3.5);
-      k.text("left of each wave", 750, 108, { align: "center", bold: true, size: 17 });
+      k.text("size of each wave now", 750, 108, { align: "center", bold: true, size: 17 });
+      k.text("bar to the left: upside down", 750, 358, { align: "center", c: k.soft, size: 15 });
       [1, 3, 5, 7].forEach((n, j) => { const y = 140 + 52 * j, v = now(n, t);
         k.text("wave " + n, 624, y + 5, { size: 16 }); k.line([[760, y - 16], [760, y + 16]], k.soft, 1.5);
         k.box(760 + Math.min(0, 100 * v), y - 9, Math.abs(100 * v), 18, n === 1 ? GOLD : n === 3 ? CYAN : k.ink);

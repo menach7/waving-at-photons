@@ -89,7 +89,7 @@
       const force = Math.abs(s.p) / 0.06; if (force > 0.01) { const d = s.p > 0 ? -1 : 1, L = 40 + 80 * force; k.arrow(640 - d * L / 2, 46, 640 + d * L / 2, 46, k.red, 7); }
       k.text(s.p > 0.0001 ? "you help it turn" : s.p < -0.0001 ? "you hold it back" : "you let it be", 640, 26, { align: "center", bold: true });
       k.text("turns " + (w / TAU).toFixed(0) + " times a second", 640, 208, { align: "center" }); k.text("(" + w.toFixed(0) + " radians a second)", 640, 232, { align: "center", c: k.soft, size: 17 });
-      const rows = [[I >= 0 ? "battery gives" : "battery is charged with", BV * I, k.gold], ["becomes heat", I * I * R, k.red], [K * w * I >= 0 ? "axle gives out as work" : "you put into the axle", K * w * I, k.violet]];
+      const rows = [[I >= 0 ? "battery gives" : "battery is charged with", BV * I, k.gold], ["becomes heat", I * I * R, k.red], [K * w * I >= 0 ? "axle gives out" : "you put into the axle", K * w * I, k.violet]];
       rows.forEach(([name, v, col], i) => { const y = 284 + 70 * i, len = 10 * v; k.text(name + ":  " + Math.abs(v).toFixed(1) + " W", 90, y, { bold: true }); k.box(90, y + 10, 720, 24, k.wash); k.box(450 + Math.min(0, len), y + 10, Math.abs(len), 24, col); k.line([[450, y + 6], [450, y + 38]], k.ink, 2); });
       k.text("← the other way round", 90, 490, { c: k.soft, size: 17 }); k.text("the way a motor works →", 810, 490, { c: k.soft, size: 17, align: "right" });
     } });

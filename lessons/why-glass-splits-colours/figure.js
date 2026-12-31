@@ -7,14 +7,17 @@
   const colour = Lab.colour;
   function through(i, n) { const r1 = Math.asin(Math.sin(i) / n), q = n * Math.sin(60 * D - r1); return { r1, i2: Math.abs(q) < 1 ? Math.asin(q) : null }; }
   Lab("fig1", { h: 560, label: "Light through a prism",
-    say: (s) => { const y = through(s.i * D, M[s.m][1](587.6)); return M[s.m][0] + " prism, " + (s.src ? "mercury lamp" : "white light") + ", coming in at " + s.i.toFixed(1) + " degrees. " + (y.i2 === null ? "Yellow light is trapped inside." : "Yellow light is bent by " + (s.i + y.i2 / D - 60).toFixed(1) + " degrees. Violet is bent more than red." + (s.src ? " The strip shows a few separate lines." : " The strip shows a full rainbow.")); },
-    find: [["Find the angle of least bend for acrylic.", (s) => s.m === 0 && Math.abs(s.i - 48.25) <= 1], ["Trap yellow light inside a prism.", (s) => through(s.i * D, M[s.m][1](587.6)).i2 === null]],
+    say: (s) => { const n = M[s.m][1], seen = s.src ? lamp : white, out = seen.filter((l) => through(s.i * D, n(l)).i2 !== null), y = through(s.i * D, n(587.6)); return M[s.m][0] + " prism, " + (s.src ? "mercury lamp" : "white light") + ", coming in at " + s.i.toFixed(1) + " degrees from the normal. " + (y.i2 === null ? "Yellow light bounces off the second face." + (out.length ? " Only the longest colours reach the strip." : " No light reaches the strip.") : "Yellow light is bent by " + (s.i + y.i2 / D - 60).toFixed(1) + " degrees. " + (out.length < seen.length ? "Shorter wavelengths bounce off the second face, so the strip shows only the colours that get out." : (s.src ? "Violet is bent more than yellow. The strip shows a few separate lines." : "Violet is bent more than red. The strip shows a full rainbow."))); },
+    find: [["Find the angle of least bend for acrylic.", (s) => s.m === 0 && Math.abs(s.i - 48.25) <= 1], ["Make yellow light bounce off the second face.", (s) => through(s.i * D, M[s.m][1](587.6)).i2 === null]],
    
-    controls: [{ name: "m", label: "Prism", options: M.map((q) => q[0]), value: 0 }, { name: "src", label: "Light", options: ["White", "Mercury lamp"], value: 0 }, { name: "i", label: "Angle coming in", min: 30, max: 85, step: 0.5, value: 50, show: (v) => v.toFixed(1) + "°" }],
+    controls: [{ name: "m", label: "Prism", options: M.map((q) => q[0]), value: 0 }, { name: "src", label: "Light", options: ["White", "Mercury lamp"], value: 0 }, { name: "i", label: "Angle from the normal", min: 30, max: 85, step: 0.5, value: 50, show: (v) => v.toFixed(1) + "°" }],
     draw(k, s) {
       const n = M[s.m][1], T = [400, 40], H = 290, h = H / Math.tan(60 * D), i = s.i * D, P = [400 - h / 2, 40 + H / 2], g = k.g;
       Lab.parts.glass(k, [T, [400 + h, 330], [400 - h, 330]]);
-      const a = -30 * D + i, mid = through(i, n(550)), D0 = mid.i2 === null ? null : i + mid.i2 - 60 * D, mm = (d) => 1000 * Math.tan(d - D0), seen = s.src ? lamp : white;
+      /* the normal to the first face, where all the angles are measured from */
+      k.line([[P[0] - 70 * Math.cos(30 * D), P[1] - 70 * Math.sin(30 * D)], [P[0] + 70 * Math.cos(30 * D), P[1] + 70 * Math.sin(30 * D)]], k.soft, 1.5);
+      k.text("normal", P[0] - 70 * Math.cos(30 * D) - 6, P[1] - 70 * Math.sin(30 * D) - 4, { align: "right", c: k.soft, size: 17 });
+      const a = -30 * D + i, seen = s.src ? lamp : white, mid = [550, ...seen.slice().reverse()].map((l) => through(i, n(l))).find((r) => r.i2 !== null), D0 = mid ? i + mid.i2 - 60 * D : null, mm = (d) => 1000 * Math.tan(d - D0);
       /* where one colour leaves the second face, and a point far along its way out; nothing if it cannot get out */
       const way = (l, even) => { const { r1, i2 } = through(i, n(l)); if (i2 === null && !even) return null;
         const b = -30 * D + r1, ux = Math.cos(b), uy = -Math.sin(b), q = (Math.sqrt(3) * (P[0] - T[0]) - (P[1] - T[1])) / (uy - Math.sqrt(3) * ux), Q = [P[0] + q * ux, P[1] + q * uy], e = 30 * D - i2; return [Q, [Q[0] + 700 * Math.cos(e), Q[1] - 700 * Math.sin(e)]]; };
@@ -31,15 +34,15 @@
       g.save(); g.beginPath(); g.rect(40, 420, 820, 50); g.clip();
       if (D0 !== null) for (let q = 0; q < (s.src ? lamp.length : 300); q++) { const l = s.src ? lamp[q] : 400 + q, x = at(l), y = s.src ? x + 3 : at(l + 1); if (x === null || y === null) continue; g.fillStyle = colour(l); g.fillRect(Math.min(x, y) - 0.5, 420, Math.abs(y - x) + 1, 50); }
       g.restore();
-      k.line([[770, 484], [860, 484]], k.ink, 2); k.text("20 mm", 815, 508, { align: "center", size: 17 }); k.text("on a screen 1 m away", 40, 500, { c: k.soft, size: 17 });
+      k.line([[770, 484], [860, 484]], k.ink, 2); k.text("20 mm", 815, 508, { align: "center", size: 17 }); k.text("colour spread on a screen 1 m away", 40, 500, { c: k.soft, size: 17 });
       const nd = n(587.6), least = 2 * Math.asin(nd / 2) / D - 60, yellow = through(i, nd);
-      k.box(0, 518, 900, 42, k.wash); k.text(yellow.i2 === null ? "Yellow light cannot get out of the second face" : "Yellow light is bent by " + (s.i + yellow.i2 / D - 60).toFixed(1) + "°. The least possible is " + least.toFixed(1) + "°.", 40, 545, { bold: true }); if (lost && D0 !== null) k.text("Some colours are trapped inside.", 860, 30, { align: "right", c: k.soft });
+      k.box(0, 518, 900, 42, k.wash); k.text(yellow.i2 === null ? "Yellow light cannot get out of the second face" : "Yellow light is bent by " + (s.i + yellow.i2 / D - 60).toFixed(1) + "°. The least possible is " + least.toFixed(1) + "°.", 40, 545, { bold: true }); if (lost && D0 !== null) k.text("Some colours bounce off the second face.", 860, 30, { align: "right", c: k.soft });
     } });
 
   const S = 1.263, L0 = 100, idx = (l) => Math.sqrt(1 + S * l * l / (l * l - L0 * L0));
   Lab("fig2", { split: 406, h: 460, animate: true, label: "An electron on a spring and the index it gives",
-    say: (s) => "Light of " + s.l + " nanometres pushes the charge. The index is " + idx(s.l).toFixed(3) + ". It rises as the wavelength comes down towards the charge's own rhythm at 100 nanometres.",
-    find: [["Push close enough to the charge's own rhythm to get an index above 2.", (s) => idx(s.l) > 2]],
+    say: (s) => "Light of " + s.l + " nanometres pushes the charge. The model index is " + idx(s.l).toFixed(3) + ". It rises as the wavelength comes down towards the charge's own rhythm at 100 nanometres.",
+    find: [["Push close enough to the charge's own rhythm to get a model index above 2.", (s) => idx(s.l) > 2]],
    
     controls: [{ name: "l", label: "Wavelength", min: 125, max: 700, step: 5, value: 600, show: (v) => v + " nm" }],
     draw(k, s, t) {
@@ -48,6 +51,6 @@
       k.box(8, 130, 12, 140, k.soft); k.line([...pts, [x, y]], k.soft, 3); k.dot(x, y, 16, k.violet); k.text("electron", 200, 270, { align: "center" });
       if (Math.abs(c) > 0.12) k.arrow(200 - 45 * c, 90, 200 + 45 * c, 90, k.red, 5); k.text("push of the light", 200, 60, { align: "center" });
       const p = k.plot({ x: 450, y: 50, w: 420, h: 290, xr: [125, 700], yr: [1.4, 2.3], xl: "wavelength (nm)", yl: "index", xt: [200, 400, 700], yt: [1.4, 1.6, 1.8, 2, 2.2] });
-      for (let l = 400; l < 700; l += 5) k.box(p.X(l), 336, p.X(l + 5) - p.X(l) + 0.5, 8, colour(l)); p.curve(idx); k.dot(p.X(s.l), p.Y(idx(s.l)), 8, k.violet); k.box(0, 412, 900, 48, k.wash); k.text("index of the glass: " + idx(s.l).toFixed(3), 24, 443, { bold: true });
+      for (let l = 400; l < 700; l += 5) k.box(p.X(l), 336, p.X(l + 5) - p.X(l) + 0.5, 8, colour(l)); p.curve(idx); k.dot(p.X(s.l), p.Y(idx(s.l)), 8, k.violet); k.box(0, 412, 900, 48, k.wash); k.text("model index: " + idx(s.l).toFixed(3), 24, 443, { bold: true });
     } });
 })();

@@ -101,7 +101,7 @@ for silicon with $\varepsilon=11.7\,\varepsilon_0$.
 
 With no voltage, as many electrons climb the slope as slide down it. Call that current $I_0$. A voltage $V$ lowers the slope, and the climbers grow by $e^{eV/k_BT}$. The sliders stay the same:
 $$I=I_0\left(e^{eV/k_BT}-1\right).$$
-Every extra 0.060 V gives ten times more current. Backwards, only the tiny $I_0$ is left.
+Once $V$ is well above 0.026 V, the $-1$ no longer matters, and every extra 0.060 V gives ten times more current. Backwards, only the tiny $I_0$ is left.
 
 ### 5. The colour
 
@@ -112,13 +112,13 @@ $$\lambda\approx\frac{hc}{E_g}=\frac{1240\ \text{eV nm}}{E_g}.$$
 
 A [glowing body](../why-hot-things-glow/index.html) of temperature $T_s$ sends out photons of energy $E$ in proportion to $E^2/(e^{E/k_BT_s}-1)$. If each photon above the gap gives exactly $E_g$, the useful share, with $x=E/k_BT_s$ and $g=E_g/k_BT_s$, is
 $$\eta(g)=\frac{g\int_g^\infty\frac{x^2\,dx}{e^x-1}}{\int_0^\infty\frac{x^3\,dx}{e^x-1}},\qquad\int_0^\infty\frac{x^3\,dx}{e^x-1}=\frac{\pi^4}{15}.$$
-The best is 44%, near 1.1 eV. A real cell must also glow a little itself and cannot use the full voltage. With that, the limit for one gap is about 34%.
+The best is 44%, near 1.1 eV. A real cell must also glow a little itself and cannot use the full voltage. With that, the limit for one gap is about 30% in this light. In sunlight at the ground, where the air has taken some colours out, it is about 34%.
 :::
 :::::
 
 ### What this picture leaves out
 
-In silicon the top of the lower band and the bottom of the upper band belong to different $k$, so an electron cannot simply drop and give light. It needs the crystal to shake at the same time. That is why silicon makes good solar cells and poor lamps. Real blue lamps also trap the electrons in very thin layers, so that they meet holes sooner.
+In silicon the top of the lower band and the bottom of the upper band belong to different $k$, so an electron cannot simply drop and give light. It needs the crystal to shake at the same time. That is why silicon makes poor lamps. It still makes good solar cells, because its gap is close to the best one. Real blue lamps also trap the electrons in very thin layers, so that they meet holes sooner.
 
 ## Say it back
 
@@ -174,11 +174,11 @@ $\lambda=1240/2.7=459$ nm. Each second $0.020/(1.60\times10^{-19})=1.2\times10^{
 :::
 
 ::: txt
-**2.** You raise the voltage on a silicon diode by 0.10 V at 300 K. How much does the current grow?
+**2.** A silicon diode at 300 K has 0.50 V across it, in the direction that lets current through. You raise the voltage by 0.10 V. How much does the current grow?
 
 <details><summary>Worked answer</summary>
 
-$e^{0.10/0.02585}=e^{3.87}=48$ times. This is why a small lamp of this kind needs a resistor: a little too much voltage means far too much current.
+$e^{0.10/0.02585}=e^{3.87}=48$ times. The current through an LED climbs steeply too. This is why it needs a resistor: a little too much voltage means far too much current.
 
 </details>
 :::

@@ -20,7 +20,7 @@ Ask a compass needle how far it leans to the north, and any answer is possible. 
 ::: fig
 <div id="fig1"></div>
 
-[Atoms with one free electron spin leave a hot oven and pass between magnets that pull "up" spins one way and "down" spins the other. Each magnet is drawn as seen looking along the beam: one pole pointed, one hollow, so that the field is uneven, and only an uneven field pulls. The second magnet can be turned about the beam. A grey bar stops one of the two beams.]{.soft}
+[Atoms with one free electron spin leave a hot oven and pass between magnets that pull "up" spins one way and "down" spins the other. Each magnet is drawn as seen looking along the beam: one pole pointed, one hollow, so that the field is uneven, and only an uneven field pulls. The second magnet can be turned about the beam. After it the paths are only a sketch: the upper one is always "up" along that magnet's own direction, however it is turned. A grey bar stops one of the two beams.]{.soft}
 :::
 
 ::: txt
@@ -40,7 +40,7 @@ Turn the second magnet to 90°. Now it is half and half, atom by atom, at random
 
 <details><summary>Check your guess</summary>
 
-Half of them. The sideways question wiped out the first answer. You cannot know up-down and left-right at the same time.
+Half of those that get past the second magnet, where another grey bar stops the rest. The sideways question wiped out the first answer. You cannot know up-down and left-right at the same time.
 
 </details>
 
@@ -113,7 +113,7 @@ That is exactly the shadow of an arrow tilted by $\theta$. One spin gives $\pm1$
 ### 6. Why the questions disturb each other
 
 $$\sigma_z\sigma_x=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=-\sigma_x\sigma_z .$$
-The order matters, so no state has a definite answer to both.
+Swapping the order turns the sign. A state with sure answers $a$ and $b$ to both would need $ab=-ab$. But each answer is $+1$ or $-1$, never zero, so there is no such state.
 
 ### 7. How far apart the spots are
 
@@ -185,7 +185,7 @@ The first chance is $\cos^2 30°=0.75$. The second is the same angle back, 0.75 
 
 <details><summary>Worked answer</summary>
 
-$1000\cos^2 60°=250$ say "up" and 750 say "down". The average is $(250-750)/1000=-0.5$, which is $\cos120°$. One atom gives only $\pm1$, but the average behaves like an ordinary arrow.
+About $1000\cos^2 60°=250$ say "up" and about 750 say "down"; chance moves the count a little each time. The average is about $(250-750)/1000=-0.5$, which is $\cos120°$. One atom gives only $\pm1$, but the average behaves like an ordinary arrow.
 
 </details>
 :::

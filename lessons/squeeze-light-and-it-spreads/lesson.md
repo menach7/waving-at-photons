@@ -20,7 +20,7 @@ Send light through a gap and make the gap narrower. You would expect a thinner a
 ::: fig
 <div id="fig1"></div>
 
-[Light of one colour on a screen 2 m behind the gap. The set-up, seen from above, is not to scale: its angles are drawn 10 times too wide. The panel is the framed part of the screen, turned to face you. Lines show where light would go in straight lines, dashed in the set-up. Bright parts are drawn a little too bright, so that the faint side bands show.]{.soft}
+[Light of one colour on a screen 2 m behind the gap. The set-up, seen from above, is not to scale: its angles are drawn 10 times too wide. The panel is the framed part of the screen, turned to face you. Lines show where light would go in straight lines, dashed in the set-up; they are drawn a little too far apart, so that you can see both. The middle is always drawn equally bright, though a narrower gap makes it dimmer. Faint parts are drawn too bright, so that the side bands show.]{.soft}
 :::
 
 ::: txt
@@ -28,7 +28,7 @@ Send light through a gap and make the gap narrower. You would expect a thinner a
 
 <details><summary>Check your guess</summary>
 
-It gets wider. Half the gap gives twice the spread. The straight-line shadow gets thinner, but the light does not follow it.
+It gets wider. Half the gap gives twice the spread. It also gets dimmer: less light comes through and it is spread wider. The straight-line strip of light gets thinner, but the light does not follow it.
 
 </details>
 
@@ -125,8 +125,8 @@ $$\sin\theta=1.22\,\frac\lambda D .$$
 
 ### 5. What an eye can tell apart
 
-Two points can just be told apart when the middle of one falls on the first dark ring of the other. For a pupil of 3 mm and green light, $\theta=1.22\times550\times10^{-9}/0.003=2.2\times10^{-4}$. Headlights 1.5 m apart merge at
-$$\frac{1.5}{2.2\times10^{-4}}=6.7\ \text{km}.$$
+Two points can just be told apart when the middle of one falls on the first dark ring of the other. For a pupil of 3 mm and green light, $\theta=1.22\times550\times10^{-9}/0.003=2.24\times10^{-4}$. Headlights 1.5 m apart reach this limit at
+$$\frac{1.5}{2.24\times10^{-4}}=6.7\ \text{km}.$$
 
 ### 6. The same rule as for electrons
 
@@ -165,7 +165,7 @@ You halve the width of the gap. What happens to the bright middle?
 ::: quiz
 How does the first dark band come about?
 
-- The edges of the gap throw a shadow there. -> A shadow would lie outside the straight lines, and it would not have light on both sides.
+- The edges of the gap throw a shadow there. -> A shadow would fill everything outside the straight lines. This band has light on both sides.
 - Light from one half of the gap cancels light from the other half. => It happens where the paths from the two edges differ by one whole wave.
 - No light goes in that direction. -> Every point of the gap sends light that way. It is the sum that is zero.
 :::

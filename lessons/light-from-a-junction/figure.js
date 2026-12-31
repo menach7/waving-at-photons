@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const M = [["Infrared", 1.42], ["Red", 1.9], ["Green", 2.4], ["Blue", 2.7]], VT = 0.09;       // VT: softness of the turn-on in the drawing
+  const M = [["Infrared", 1.42], ["Red", 1.9], ["Green", 2.4], ["Blue", 2.7]], VT = 0.02585;       // VT: k_B T / e at 300 K, in volts, so 0.060 V more gives ten times more light
   const top = (s) => M[s.m][1] - 0.2, rate = (s) => 9 * Math.min(1, Math.exp((s.V - top(s)) / VT)), nm = (s) => 1239.84 / M[s.m][1];
   /* Figure 1: an LED on a battery at the left, the energy inside its chip at the right.
      Which real crystal has each gap:
@@ -15,7 +15,7 @@
   const lamp = (s) => (rate(s) < 0.05 ? "The LED stays dark." : s.m === 0 ? "The LED gives infrared light, which the eye cannot see." : "The LED glows " + M[s.m][0].toLowerCase() + (rate(s) < 3 ? ", faintly." : "."));
 
   function move(s, dt) {
-    s.due += dt * rate(s); while (s.due > 1) { s.due--; s.e.push({ x: 640 + 60 * Math.random(), to: 270 + 330 * Math.random() ** 1.0, f: 0 }); }
+    s.due += dt * rate(s); while (s.due > 1) { s.due--; s.e.push({ x: 640 + 60 * Math.random(), to: 100 + 160 * Math.random(), f: 0 }); }      // they drop where the holes are drawn
     s.e.forEach((p) => { if (p.x > p.to) p.x -= 190 * dt; else { p.f += 3 * dt; if (p.f >= 1 && !p.gone) { p.gone = true; s.ph.push({ x: p.x, a: 0 }); } } });
     s.ph.forEach((p) => { p.a += dt; }); s.e = s.e.filter((p) => !p.gone); s.ph = s.ph.filter((p) => p.a < 1.6);
   }
@@ -36,10 +36,10 @@
     k.line([[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]], k.ink, 1.5); k.line([[x0, mid], [x1, mid]], k.ink, 1);
     k.line(Array.from({ length: 17 }, (_, i) => { const u = i / 16, v = 1 - u, q = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u]; return [80 * q[0] + 90 * q[1] + 150 * q[2] + 150 * q[3], 140 * q[0] + 100 * q[1] + 105 * q[2] + y0 * q[3]]; }), k.ink, 1.5);      // thin wire
     k.line([[80, 392], [80, 440], [123, 440]], k.soft, 3); k.line([[200, 366], [260, 366], [260, 440], [217, 440]], k.soft, 3);
-    Lab.parts.battery(k, 170, 440, s.V.toFixed(2) + " V");
+    Lab.parts.battery(k, 170, 440, Math.abs(s.V).toFixed(2) + " V");
     if (s.V) { k.text(s.V > 0 ? "+" : "−", 102, 429, { align: "center", bold: true, size: 22 }); k.text(s.V > 0 ? "−" : "+", 238, 429, { align: "center", bold: true, size: 22 }); }
     const name = (str, x, y, o) => k.text(str, x, y, { c: k.soft, size: 18, align: "center", ...o });
-    name("holes", 192, mid - 11, { c: k.ink }); name("extra electrons", 192, y1 - 11, { c: k.ink });
+    name("holes", 192, mid - 11, { c: k.ink, size: 15 }); name("extra electrons", 192, y1 - 11, { c: k.ink, size: 15 });      // small enough to stay clear of the chip's edges
     name("clear dome", 10, 56, { c: k.ink, align: "left" }); k.line([[60, 63], [89, 80]], k.soft, 1);
     name("thin wire", 126, 103, { c: k.ink }); name("chip", 238, 143, { c: k.ink }); name("cup", 250, 253, { c: k.ink }); name("two legs", 140, 320); name(s.V < 0 ? "battery, turned round" : "battery", 170, 486);
     if (s.m === 0) name("infrared: invisible to the eye", cx, 26, { c: k.ink, bold: true });
@@ -73,13 +73,13 @@
 
   Lab("fig1", { h: 500, animate: true, warm: 3, label: "An LED on a battery, and the energy bands inside its chip",
     say: (s) => M[s.m][0] + " crystal, " + CRYSTAL[s.m] + ", with a gap of " + M[s.m][1].toFixed(2) + " electronvolts, at " + s.V.toFixed(2) + " volts. " + (rate(s) < 0.05 ? "The slope keeps electrons and holes apart. No light." : rate(s) < 3 ? "A few electrons cross and fall into holes. Faint light." : "The slope is almost gone. Electrons pour across, fall into holes and give light of " + nm(s).toFixed(0) + " nanometres.") + " " + lamp(s),
-    find: [["Make bright blue light.", (s) => s.m === 3 && rate(s) > 4], ["Find a voltage that lights red but not blue.", (s) => s.V > 1.6 && s.V < 2.03 && s.m === 1 && rate(s) > 3]],
+    find: [["Make bright blue light.", (s) => s.m === 3 && rate(s) > 4], ["Find a voltage that lights red but not blue.", (s) => s.V > 1.6 && s.V < 2.38 && s.m === 1 && rate(s) > 3]],
     controls: [{ name: "m", label: "Crystal", options: M.map((q) => q[0]), value: 1 }, { name: "V", label: "Voltage", min: -1, max: 2.7, step: 0.05, value: 0, show: (v) => v.toFixed(2).replace("-", "−") + " V" }],
     init(s) { s.e = []; s.ph = []; s.due = 0; s.wob = Array.from({ length: 24 }, () => [Math.random(), Math.random()]); },
     change(s) {
       s.e = []; s.ph = [];
       if (performance.now() - s.moved < 200) return;      // playing: the picture follows by itself
-      for (let i = 0; i < 90; i++) move(s, 1 / 30);       // standing still: work out a new picture
+      for (let i = 0; i < 150; i++) move(s, 1 / 30);       // standing still: work out a new picture
     },
     step(s, dt) { move(s, dt); s.moved = performance.now(); },
     draw(k, s, t) { const c = Lab.colour(nm(s)); setUp(k, s, c); diagram(k, s, t, c); } });

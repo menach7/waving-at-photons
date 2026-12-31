@@ -94,7 +94,7 @@
   Lab("fig2", { h: 430, foot: true, animate: true, label: "Twenty bit slots with the photons counted in each, and below them how likely each count is",
     say: (s) => "With " + s.n + " photons on average in each flash, about " + oneIn(+s.n) + " is read wrongly.",
     find: [["Find the photons that leave about one wrong bit in a thousand million.", (s) => +s.n === 20 || +s.n === 21]],
-    controls: [{ name: "n", label: "Photons", min: 1, max: 40, step: 1, value: 3, show: (v) => v + " in a flash" }],
+    controls: [{ name: "n", label: "Photons", min: 1, max: 40, step: 1, value: 3, show: (v) => v + " on average" }],
     draw(k, s, t) {
       const mean = +s.n, round = Math.floor(t / 1.6);
       k.text("sent", 24, 36, { c: k.soft, size: 15 }); k.text("photons counted", 82, 66, { c: k.soft, size: 15 }); k.text("read", 24, 217, { c: k.soft, size: 15 });
@@ -109,7 +109,6 @@
       let high = 0; for (let n = 0; n <= 60; n++) high = Math.max(high, chance(mean, n));
       const P = k.plot({ x: 90, y: 254, w: 770, h: 116, xr: [-1, 61], yr: [0, 1.08 * high], xt: [0, 10, 20, 30, 40, 50, 60], yt: [], xl: "photons counted in one flash", yl: "how likely" });
       for (let n = 0; n <= 60; n++) { const v = chance(mean, n); k.box(P.X(n - 0.4), P.Y(v), P.X(n + 0.4) - P.X(n - 0.4), P.Y(0) - P.Y(v), n === 0 ? k.red : k.gold); }
-      if (chance(mean, 0) < 0.03 * high) k.dot(P.X(0), P.Y(0) - 4, 4, k.red);
       k.text("none", P.X(0) - 20, P.Y(0) - 4, { align: "right", c: k.red, size: 15, bold: true });      // beside its bar, clear of the others
       k.foot("wrong: " + oneIn(mean), "", "no photon: " + dark(mean));
     } });

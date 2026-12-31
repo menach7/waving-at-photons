@@ -19,7 +19,7 @@ In a relay, one runner gets up to speed and hands the stick to another. In the r
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up. Top right: a few atoms inside, not to scale. Below: three steps of neon and one of helium, with the neon atoms on them as dots. The rates in this model are chosen to show the idea, not measured.]{.soft}
+[Top left: the set-up. Top right: a few atoms inside, not to scale. Below: three steps of neon and one of helium, with the neon atoms on them as dots. The rates in this model are chosen to show the idea, not measured. The mirrors here lose next to nothing, so any growth at all gives a beam, even in a wide tube; the next figure counts their loss.]{.soft}
 :::
 
 ::: txt
@@ -57,7 +57,7 @@ Red helium-neon lasers were once widely used to read barcodes at supermarket che
 ::: fig
 <div id="fig2"></div>
 
-[A sketch, not a measurement. The gain, how strongly the gas makes light stronger, falls as the tube gets wider. The dashed line is what the mirrors lose.]{.soft}
+[A sketch, not a measurement. The gain, how strongly the gas makes light stronger, falls as the tube gets wider. The dashed line is what the mirrors lose. Both are counted in the gain of a 2 mm tube: a loss of 0.50 means half of that small gain, not half of the light.]{.soft}
 :::
 
 ::: txt
@@ -120,7 +120,7 @@ Helium catches energy from the electrons and hands it to neon's upper step. The 
 ::: quiz
 Why does the knock fill only neon's upper step?
 
-- That step is almost as high as helium's. => The small gap is paid by the knock.
+- That step is at almost the same height as helium's. => The small gap is paid by the knock.
 - Helium aims its energy upwards. -> Atoms do not aim; only the heights matter.
 - The lower step is already full. -> It must stay nearly empty.
 :::

@@ -79,7 +79,7 @@ Turn the light up until mistakes almost stop.
 ::: txt
 ### 1. Before the flashes blur
 
-With $D=17$ ps/(nm km), the spreading is set by $\beta_2=-D\lambda^2/2\pi c\approx-22$ ps²/km. A bell-shaped flash, sent at its best width, arrives with a width (standard deviation) of $\sqrt{|\beta_2|L}$. As a careful rule, with $B$ the bit rate and $L$ the length of the fibre, keep that within a quarter of one bit's time, $1/B$:
+Take light of wavelength $\lambda=1550$ nm and a fibre with $D=17$ ps/(nm km). The spreading is set by $\beta_2=-D\lambda^2/(2\pi c)\approx-22$ ps²/km, with $c$ the speed of light. A bell-shaped flash, sent at its best width, arrives with a width (standard deviation) of $\sqrt{|\beta_2|L}$. As a careful rule, with $B$ the bit rate and $L$ the length of the fibre, keep that within a quarter of one bit's time, $1/B$:
 $$L=\frac{1}{16\,|\beta_2|\,B^2}.$$
 That is 460 km at 2.5 Gbit/s, 29 km at 10, and 1.8 km at 40.
 :::
@@ -89,7 +89,7 @@ That is 460 km at 2.5 Gbit/s, 29 km at 10, and 1.8 km at 40.
 
 A laser flash with $N$ photons on average holds none with chance $e^{-N}$. Half the bits are dark, and here they are always read rightly, so the share of wrong bits is
 $$\tfrac12 e^{-N}.$$
-With $N=20$ that is about one in a thousand million. Average power $P$ brings $P/(hf\,B)$ photons for each bit: 1 µW at 10 Gbit/s brings 780. Half the bits are dark, so a flash holds twice as many.
+With $N=20$ that is about one in a thousand million. Average power $P$ brings $P/(hf\,B)$ photons for each bit, where $hf$ is the energy of one photon, $1.28\times10^{-19}$ J at 1550 nm: 1 µW at 10 Gbit/s brings 780. Half the bits are dark, so a flash holds twice as many.
 :::
 :::::
 
@@ -151,7 +151,7 @@ Twice the rate of 10 Gbit/s, so a quarter of 29 km: **7.2 km**.
 :::
 
 ::: txt
-**2.** 1 mW goes into 100 km of fibre that loses 0.20 dB/km. The rate is 10 Gbit/s. How many photons arrive for each bit, on average?
+**2.** 1 mW of light of 1550 nm goes into 100 km of fibre that loses 0.20 dB/km. The rate is 10 Gbit/s. How many photons arrive for each bit, on average?
 
 <details><summary>Worked answer</summary>
 

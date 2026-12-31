@@ -19,7 +19,7 @@ Dive into a pool, look up at a slant, and the surface turns into a perfect mirro
 ::: fig
 <div id="fig1"></div>
 
-[Light in glass meets the surface from below: the wave itself, drawn as a narrow beam on a picture about 10 micrometres wide. Violet and blue are its two directions of swing. Past the limit, what is left outside only runs along the surface and dies away within a wavelength.]{.soft}
+[Light in glass meets the surface from below: the wave itself, drawn as a narrow beam on a picture about 10 micrometres wide. Violet and blue are its two directions of swing. Past the limit, what is left outside only runs along the surface and dies away within a wavelength or so. With a second piece of glass the slant starts at 42°, just past the limit.]{.soft}
 :::
 
 ::: txt
@@ -49,7 +49,7 @@ Yes, if the gap is thinner than a wavelength. The light that "only reaches out t
 
 **Too slanted to leave.** In air the crests are further apart than in glass. Along the surface they have to match. Past a certain slant, even a ray lying flat cannot match any more. All the light turns back in: this is *total internal reflection*.
 
-**But the field does not stop dead.** Just outside the surface there is still light, which fades within a fraction of a wavelength. It carries no energy away. It is called an *evanescent* wave, which means "vanishing".
+**But the field does not stop dead.** Just outside the surface there is still light, which fades within a fraction of a wavelength. (Only just past the limit does it reach further, a wavelength or two.) It carries no energy away. It is called an *evanescent* wave, which means "vanishing".
 
 **It is the twin of tunnelling.** An electron at a wall that is too high for it also fades instead of stopping. If the wall is thin, some of it gets through. The maths is the same, line for line. See [Through the wall](../through-the-wall/index.html).
 
@@ -67,7 +67,7 @@ Hold a glass of water and look down through the surface at the inner side. It lo
 
 Many fingerprint scanners work like this.
 
-**What if** the light has to go round corners for thousands of kilometres? An optical fibre does this. Its core has a slightly higher index than its coat, so light that travels almost straight along it never gets out.
+**What if** the light has to go round bends for thousands of kilometres? An optical fibre does this. Its core has a slightly higher index than its coat, so light that travels almost straight along it stays in, as long as the bends are gentle. The glass itself swallows a little, so long cables have amplifiers on the way.
 :::
 :::::
 
@@ -90,9 +90,9 @@ $$E\propto e^{ik_xx}\,e^{-\kappa z},\qquad\kappa=k_0\sqrt{n^2\sin^2\theta-1}.$$
 
 ### 3. How far it reaches
 
-It falls to $1/e$ at
+The field falls to $1/e$ at
 $$\frac1\kappa=\frac{\lambda}{2\pi\sqrt{n^2\sin^2\theta-1}} .$$
-Red laser light (633 nm) in glass at $45^\circ$: $\sqrt{1.125-1}=0.354$, so the depth is 285 nm.
+Red laser light (633 nm) in glass at $45^\circ$: $\sqrt{1.125-1}=0.354$, so the depth is 285 nm. The energy goes as the square of the field, so it falls twice as fast.
 :::
 
 ::: txt

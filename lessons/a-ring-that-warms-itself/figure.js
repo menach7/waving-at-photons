@@ -65,7 +65,7 @@
   const holds = (x, u) => 2 * P * (x - u) / (1 + (x - u) ** 2) ** 2 < 1;          // heat in rises more slowly than heat out
   const settle = (s) => { const c = crossings(s.x), i = c.length === 3 ? s.at : 0; s.u = c[i]; s.from = c[i]; s.moving = false; };
   const nudge = (s, way) => {
-    const c = crossings(s.x), near = Math.min(0.3, ...c.filter((v) => Math.abs(v - s.from) > 1e-3).map((v) => 0.45 * Math.abs(v - s.from)));
+    const c = crossings(s.x), near = Math.min(0.3, way < 0 ? 0.9 * s.from : 0.3, ...c.filter((v) => Math.abs(v - s.from) > 1e-3).map((v) => 0.45 * Math.abs(v - s.from)));
     s.u = s.from + way * near; s.moving = true; s.end = ""; s.loose = !holds(s.x, s.from);      // did it start where it cannot hold?
   };
   Lab("fig2", { h: 440, foot: true, animate: true, label: "Heat coming in and heat going out",

@@ -55,8 +55,8 @@
   const kT = 4.05, gam = 9.42;                                       // kT in pN nm at 20 °C; drag in pN s / mm, so rate = stiffness / drag per ms
   const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   Lab("fig2", { h: 400, foot: true, animate: true, warm: 4, label: "The jitter of a bead held by light",
-    say: (s) => "Light at " + s.p + " times. The stiffness is " + 5 * s.p + " piconewtons per micrometre and the bead jitters by about " + Math.sqrt(kT / (0.005 * s.p)).toFixed(0) + " nanometres.",
-    find: [["Hold the bead to within 10 nm.", (s) => Math.sqrt(kT / (0.005 * s.p)) < 10]],
+    say: (s) => "Light at " + s.p + " times. The stiffness is " + 5 * s.p + " piconewtons per micrometre and the spread is about " + Math.sqrt(kT / (0.005 * s.p)).toFixed(0) + " nanometres.",
+    find: [["Bring the spread under 10 nm.", (s) => Math.sqrt(kT / (0.005 * s.p)) < 10]],
    
     controls: [{ name: "p", label: "Strength of the light", min: 1, max: 16, step: 1, value: 2, show: (v) => v + " ×" }],
     init(s) { s.x = 0; s.tr = []; s.bins = new Array(61).fill(0); s.n = 0; },
@@ -71,6 +71,6 @@
       k.g.save(); k.g.beginPath(); k.g.rect(70, 40, 820, 290); k.g.clip(); k.line(s.tr.map(([h, x]) => [p.X(t += h), p.Y(x)]), k.violet, 1.5);
       const top = 1 / (sd * Math.sqrt(2 * Math.PI)), w = 200 / 0.057; s.bins.forEach((c, i) => { const x = (i - 30) * 3; if (s.n) k.box(630, p.Y(x + 1.5), c / s.n / 3 * w, p.Y(0) - p.Y(3) - 1, k.violet, 0.6); });
       k.line(Array.from({ length: 121 }, (_, i) => { const x = -90 + 1.5 * i; return [630 + w * top * Math.exp(-x * x / 2 / sd / sd), p.Y(x)]; }), k.red, 2.5); k.g.restore();
-      k.text("calculated", 640, 28, { size: 17, c: k.soft }); k.foot("spread " + sd.toFixed(0) + " nm", ["stiffness " + 5 * s.p + " pN/µm", k.soft]);
+      k.text("calculated", 640, 28, { size: 17, c: k.red }); k.foot("spread " + sd.toFixed(0) + " nm", ["stiffness " + 5 * s.p + " pN/µm", k.soft]);
     } });
 })();

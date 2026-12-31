@@ -94,8 +94,8 @@
     return [row, i - 14, i <= 26 ? 2 : 1];
   };
   Lab("fig2", { h: 372, foot: true, label: "The table of elements with one of its four blocks lit",
-    say: (s) => "The " + BLOCK[s.b] + " block is " + room(+s.b) + " boxes wide.",
-    find: [["Light the block that is ten boxes wide.", (s) => +s.b === 2]],
+    say: (s) => "The " + BLOCK[s.b] + " block is " + room(+s.b) + " elements wide.",
+    find: [["Light the block that is ten elements wide.", (s) => +s.b === 2]],
     controls: [{ name: "b", label: "Block", options: BLOCK, value: 0 }],
     draw(k, s) {
       const b = +s.b;
@@ -105,6 +105,6 @@
         k.line([[x, y], [x + 44, y], [x + 44, y + 31], [x, y + 31], [x, y]], on ? k.violet : k.line_, on ? 2 : 1);
         k.text(z <= 54 ? SYM[z - 1] : String(z), x + 22, y + 21, { align: "center", size: z <= 54 ? 17 : 13, c: on ? k.ink : k.soft, bold: on });
       }
-      k.foot(BLOCK[b] + " block: " + room(b) + " boxes wide", "2 × (2ℓ + 1) with ℓ = " + b, (2 * b + 1) + (b ? " clouds" : " cloud") + ", 2 spins");
+      k.foot(BLOCK[b] + " block: " + room(b) + " elements wide", "2 × (2ℓ + 1) with ℓ = " + b, (2 * b + 1) + (b ? " clouds" : " cloud") + ", 2 spins");
     } });
 })();

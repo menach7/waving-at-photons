@@ -228,8 +228,8 @@ def home(rows):
     courses = ('<div class="courses" role="group" aria-labelledby="courses" hidden><span id="courses">Short courses:</span>'
                + "".join(f'<button type="button" data-course="{" ".join(L)}" data-name="{name}" aria-pressed="false">{name} <small>{len(L)}<span class="hide"> lessons</span></small></button>' for name, _, L in COURSES)
                + '</div>')      # shown by site.js
-    page(FULL, "Free short lessons on quantum physics, magnetism and light, with pictures you can move.", f'''<div class="hero"><div class="welcome"><h1>{SITE}</h1><p class="sub">An open source lesson</p>
-<p class="lead">Short lessons on quantum physics, magnetism and light, with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
+    page(FULL, "Free short physics lessons with pictures you can move: atoms, light, magnets, sound and more.", f'''<div class="hero"><div class="welcome"><h1>{SITE}</h1><p class="sub">An open source lesson</p>
+<p class="lead">Short physics lessons with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
 <p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>
 <p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow" data-words="find.js"> <span id="found" role="status"></span> <button type="button" id="every" hidden>All lessons</button></p>
 {courses}
@@ -307,7 +307,7 @@ def others(rows, quiz):
     small = lambda s: "".join(f'<li>{x[0].upper() + x[1:]} <a href="lessons/{s}/index.html">{title(s)}</a></li>\n' for x in re.findall(r"^- \*\*Do:\*\* (.+)$", read(ROOT / "lessons" / s / "lesson.md"), re.M))
     tries = "".join(f'<h3 {colours(p)}>{sign(p)}{p}</h3>\n<ul class="tries">{"".join(small(s) for s, _ in L)}</ul>\n' for p, _, L in PATHS)
     courses = "\n\n".join(f"**{name} ({len(L)} lessons).** {note}\n" + ", ".join(f"[{title(s)}](lessons/{s}/index.html)" for s in L) + "." for name, note, L in COURSES)
-    for f, about in [("problems", "Ten longer problems in quantum physics, magnetism and light, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
+    for f, about in [("problems", "Ten longer physics problems, solved step by step."), ("projects", "Projects and small experiments in physics with things from home."), ("teach", "How to use these lessons in class, with times, goals and matching textbook sections."), ("about", "How these lessons were made, the research behind them, and what has not been tested.")]:
         text = read(ROOT / f"{f}.md"); body = space(pandoc(text.replace("@COUNT", str(len(ORDER))).replace("@EXPERIMENTS", tries).replace("@COURSES", courses).replace("@TABLE", "<!--TABLE-->"))).replace("<!--TABLE-->", table)
         page(dict(PAGES)[f], about, drawn(body) if f == "projects" else body, f)
 

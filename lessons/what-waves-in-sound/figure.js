@@ -50,8 +50,9 @@
     k.text("recorder", 22, 40, { c: k.soft, size: 18 });
     const end = Math.min(span, s.t);
     k.line(Array.from({ length: 221 }, (_, i) => { const u = end * i / 220, d = u - arrive; return [x0 + wide * u / span, y0 + 12 - (d > 0 ? A * Math.sin(9 * d) * Math.exp(-d / 4) : 0)]; }), s.w ? k.red : k.violet, 2.5);
-    if (s.w === 1 && s.m > 0 && s.t > 2) { k.text("nothing arrives", 288, 40, { align: "right", c: k.red, bold: true, size: 18 }); k.text("the across wave dies here", sx - 46, sy - 74, { c: k.ink, size: 18 }); }
-    const [fx, fy] = at.frame; Lab.parts.frame(k, [fx - 14, fy - 14, fx + 14, fy + 14], [470, 56], [470, 416]);
+    if (s.w === 1 && s.m > 0 && s.t > 2) { k.text("nothing arrives", 288, 40, { align: "right", c: k.red, bold: true, size: 18 }); k.text("this wave dies here", sx - 46, sy - (s.m === 1 ? 120 : 74), { c: k.ink, size: 18 }); }
+    const [fx, fy] = s.w === 1 && s.m > 0 ? [sx + 34, sy] : at.frame;      // where the shake dies at once, the piece is the one beside the shaker
+    Lab.parts.frame(k, [fx - 14, fy - 14, fx + 14, fy + 14], [470, 56], [470, 416]);
   }
 
   /* ---- a small piece of the stuff, at the right: dots, and in rock the springs that hold them ---- */
@@ -89,7 +90,7 @@
     say: (s) => "A " + (s.m && s.w ? "shaker " + (s.m === 1 ? "under water" : "in air") : ["quake in rock", "bang under water", "bang in air"][s.m]) + ", with the " + WAY[s.w] + " shake. " + (s.m && s.w ? "Only the dots beside the shaker move. Nothing arrives at the far side." : "The wave crosses the piece. Each dot swings about its place" + (speed(s) ? "; in real " + STUFF[s.m] + " it travels at about " + text(speed(s)) + "." : ".")),
     find: [["Find a shake that does not travel.", (s) => s.m > 0 && s.w === 1 && s.t > 1.5], ["Send the slower of the two waves in rock.", (s) => s.m === 0 && s.w === 1 && s.t > 1.5]],
     controls: [{ name: "m", label: "Stuff", options: ["Rock", "Water", "Air"], value: 0 }, { name: "w", label: "Shake", options: ["Along", "Across"], value: 0 }],
-    change(s, name) { s.t = name && STILL ? 8 : 0; },
+    change(s, name) { s.t = name && STILL ? 8.4 : 0; },
     step(s, dt) { s.t += dt; },
     draw(k, s) { setup(k, s); piece(k, s); } });
 

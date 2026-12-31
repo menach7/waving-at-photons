@@ -44,14 +44,15 @@
     } });
 
   const P = (n, j) => Math.sin((2 * j + 1) * Math.asin(2 ** (-n / 2))) ** 2, best = (n) => { let b = 0; for (let j = 1; j < 13; j++) if (P(n, j) > P(n, b)) b = j; else break; return b; };
+  const percent = (p) => (p > 0.995 && p < 1 - 1e-9 ? Math.min(99.9, 100 * p).toFixed(1) : Math.round(100 * p));      // 100 only when it is certain
   Lab("fig2", { h: 470, label: "A quantum search among boxes",
-    say: (s) => { const N = 2 ** s.n; return s.n + " quantum bits, " + N + " boxes, " + s.j + (s.j === 1 ? " step" : " steps") + ". The chance to read the prize is " + Math.round(100 * P(s.n, s.j)) + " percent. You read " + s.n + " plain bits: the number of one box."; },
+    say: (s) => { const N = 2 ** s.n; return s.n + " quantum bits, " + N + " boxes, " + s.j + (s.j === 1 ? " step" : " steps") + ". The chance to read the prize is " + percent(P(s.n, s.j)) + " percent. You read " + s.n + " plain bits: the number of one box."; },
     find: [["With 3 bits, get above 90%.", (s) => s.n === 3 && P(3, s.j) > 0.9], ["Go too far and watch the chance fall.", (s) => s.j > best(s.n)], ["Find 1 box among 64, almost surely.", (s) => s.n === 6 && P(6, s.j) > 0.99]],
     controls: [{ name: "n", label: "Quantum bits", min: 2, max: 6, step: 1, value: 3 }, { name: "j", label: "Steps", min: 0, max: 12, step: 1, value: 0 }],
     draw(k, s) {
       const N = 2 ** s.n, b = Math.asin(1 / Math.sqrt(N)), hit = Math.sin((2 * s.j + 1) * b), rest = Math.cos((2 * s.j + 1) * b) / Math.sqrt(N - 1), at = Math.floor(N * 0.66), y = 220, Z = 150, w = 820 / N, mean = (hit + (N - 1) * rest) / N;
       for (let i = 0; i < N; i++) { const v = i === at ? hit : rest, q = Z * v; k.box(40 + i * w + w * 0.12, y - Math.max(0, q), w * 0.76, Math.max(1.5, Math.abs(q)), i === at ? k.gold : k.violet); if (N <= 16) k.text(i.toString(2).padStart(s.n, "0"), 40 + (i + 0.5) * w, 400, { align: "center", size: N > 8 ? 16 : 18, c: i === at ? k.ink : k.soft }); }
       k.line([[40, y], [860, y]], k.soft, 2); k.line([[40, y - Z * mean], [860, y - Z * mean]], k.red, 2, [8, 6]); k.text("the wave at each box", 40, 40, { size: 18, c: k.soft }); k.text("dashed: the mean", 860, 40, { size: 18, c: k.soft, align: "right" });
-      k.box(0, 422, 900, 48, k.wash); k.text("chance to read the prize: " + Math.round(100 * P(s.n, s.j)) + "%", 24, 453, { bold: true }); k.text(N + " boxes, " + s.j + (s.j === 1 ? " step" : " steps"), 876, 453, { align: "right" });
+      k.box(0, 422, 900, 48, k.wash); k.text("chance to read the prize: " + percent(P(s.n, s.j)) + "%", 24, 453, { bold: true }); k.text(N + " boxes, " + s.j + (s.j === 1 ? " step" : " steps"), 876, 453, { align: "right" });
     } });
 })();

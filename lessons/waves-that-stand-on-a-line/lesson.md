@@ -85,7 +85,7 @@ Change both, and watch where the quiet places go.
 ::: txt
 ### 1. Adding the two
 
-Let $\Gamma$ be the height of the echo compared with the wave going out, $V_+$, $d$ the distance from the end, and $\lambda$ the wavelength. For a resistor on the end, the sum swings by
+Let $V_+$ be the height of the wave going out, $d$ the distance from the end, and $\lambda$ the wavelength. Let $\Gamma$ be the height of the echo compared with $V_+$, with a minus sign if the echo is turned over: $-1$ for a short, $+1$ for an open end. For a resistor on the end, the sum swings by
 $$|V|=V_+\sqrt{1+\Gamma^2+2\Gamma\cos\frac{4\pi d}{\lambda}}.$$
 The largest is $V_+(1+|\Gamma|)$ and the smallest $V_+(1-|\Gamma|)$. Their ratio is the *standing wave ratio*:
 $$\text{SWR}=\frac{1+|\Gamma|}{1-|\Gamma|}.$$
@@ -98,13 +98,13 @@ The pattern repeats every half wavelength, because moving $d$ by $\lambda/2$ add
 
 ### 3. The current
 
-The echo runs the other way, so its current counts with a minus: $I=(V_+-V_-)/Z$. Where the two voltages add, the two currents cancel, in part or in full.
+Take one place at one moment. Let $V_\text{out}$ and $V_\text{echo}$ be the voltages of the two waves there, and $Z$ the line's own 50 Ω. The echo runs the other way, so its current counts with a minus: $I=(V_\text{out}-V_\text{echo})/Z$. Where the two voltages add, the two currents cancel, in part or in full.
 :::
 :::::
 
 ### What this picture leaves out
 
-The source here takes in the echo, so nothing turns back a second time. With a short on the far end, the source itself sits at a quiet place. A real line loses a little on the way, so far from the end the echo is weaker and the pattern shallower. The probe takes a tiny part of the signal, and the slot is kept narrow so as not to spoil the line. A coil or capacitor has other ohms at another frequency. An oven is a box, not a line, so its pattern has three directions.
+The source here takes in the echo, so nothing turns back a second time. This line is exactly four half wavelengths long, so with a short on the far end the source itself sits at a quiet place. On a line of another length it need not. A real line loses a little on the way, so far from the end the echo is weaker and the pattern shallower. The probe takes a tiny part of the signal, and the slot is kept narrow so as not to spoil the line. A coil or capacitor has other ohms at another frequency. An oven is a box, not a line, so its pattern has three directions.
 
 ## Say it back
 

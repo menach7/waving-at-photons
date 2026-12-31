@@ -11,8 +11,8 @@
   const DZ = 0.25, ZMAX = 100;
   /* add the arrows of all the slices: each points a little further round; a turned-over stripe points backwards */
   const chain = (s) => { const d = dn(s), pts = [[0, 0]], stripe = s.m ? +s.w : 0; let x = 0, y = 0;
-    for (let z = DZ / 2; z < ZMAX; z += DZ) { const f = 4 * Math.PI * d * z / 1.064, q = stripe > 0.05 && Math.floor(z / stripe) % 2 ? -1 : 1;
-      x += q * Math.cos(f) * DZ; y += q * Math.sin(f) * DZ; pts.push([x, y]); }
+    for (let i = 0; i < 100 * ZMAX; i++) { const z = (i + 0.5) / 100, f = 4 * Math.PI * d * z / 1.064, q = stripe > 0.05 && Math.floor(z / stripe) % 2 ? -1 : 1;      // steps of 0.01 µm, as fine as the stripe slider
+      x += q * Math.cos(f) / 100; y += q * Math.sin(f) / 100; if (i % 25 === 24) pts.push([x, y]); }      // one point for each DZ
     return pts; };
   const power = (p) => p[0] * p[0] + p[1] * p[1];
   const at = (s) => { const c = chain(s), i = Math.round(+s.z / DZ), top = c.reduce((v, p) => Math.max(v, power(p)), 0);
@@ -20,7 +20,7 @@
   const GREEN = "rgb(50, 190, 80)", IR = "rgb(150, 60, 90)";
 
   Lab("fig1", { h: 560, label: "An infrared laser, a crystal on a turning table, a screen and a meter; inside the crystal the arrows from each slice added up, and the green against depth",
-    say: (s) => { const r = at(s); return (s.m ? "Lithium niobate, stripes " + (+s.w).toFixed(2) + " micrometres" : "Barium borate tilted " + (+s.a).toFixed(1) + " degrees") + ", depth " + s.z + " micrometres: " + Math.round(100 * r.of) + " percent of the green that waves in step would give."; },
+    say: (s) => { const r = at(s); return (s.m ? "Lithium niobate, stripes " + (+s.w).toFixed(2) + " micrometres" : "Barium borate tilted " + (+s.a).toFixed(1) + " degrees") + ", depth " + s.z + " micrometres: " + (+s.z > 0 ? Math.round(100 * r.of) + " percent of the green that waves in step would give." : "no crystal yet."); },
     find: [["Without any tilt or stripes, find a depth where all the green has gone again.", (s) => +s.z > 5 && (s.m ? +s.w < 0.05 : +s.a < 0.05) && at(s).now < 0.03 * at(s).top],
       ["Make the green grow all the way to 80 µm or deeper.", (s) => +s.z >= 80 && at(s).of > 0.3]],
     controls: [{ name: "m", label: "Crystal", options: ["Barium borate, tilted", "Lithium niobate, striped"], value: 0 },
@@ -58,7 +58,7 @@
         const a = P([0, 0]), b = P(r.c[r.i]); if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 8) k.arrow(a[0], a[1], b[0], b[1], k.ink, 3); }
       k.dot(P([0, 0])[0], P([0, 0])[1], 6, k.soft);
       k.text("each slice adds a small arrow", 200, 266, { align: "center", bold: true, size: 19 });
-      k.text("black: all of them together", 200, 540, { align: "center", c: k.soft, size: 16 });
+      k.text((parseInt(k.paper.slice(1, 3), 16) < 128 ? "white" : "black") + ": all of them together", 200, 540, { align: "center", c: k.soft, size: 16 });
       /* ---- green against depth ---- */
       const top = Math.max(r.top, 1e-9);
       const pl = k.plot({ x: 470, y: 282, w: 390, h: 180, xr: [0, ZMAX], yr: [0, 1.05], xt: [0, 25, 50, 75, 100], yt: [], xl: "depth (µm)", yl: "green" });

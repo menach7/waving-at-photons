@@ -38,7 +38,10 @@
   };
 
   function move(s, dt) {
-    if (s.wire) s.V *= Math.exp(-4 * dt); else s.V = Math.max(0, s.V + dt * 0.2 * out(s.V, lit(s)) / JL);
+    const light = lit(s);
+    if (s.wire || !light) s.V *= Math.exp(-4 * dt);
+    else { const r = out(s.V, light); s.V = Math.max(0, s.V + dt * 0.2 * r / (r > 0 ? Math.sqrt(light * JL) : JL)); }
+    if (s.V < 0.3) s.low = true;
     s.go += dt * (s.wire ? out(s.V, lit(s)) / JL : 0);
     s.due += 3.5 * dt;
     while (s.due > 1) {                                                                      // the same number of photons for every colour
@@ -102,7 +105,7 @@
     const bar = 437;                                                                          // the light still going, from the front (right) to the back
     for (let i = 0; i < 52; i++) { const x0 = X(uOf((i + 1) / 52)), x1 = X(uOf(i / 52)); k.area([[x0, bar], [x1, bar], [x1, bar + 17], [x0, bar + 17]], c, 0.85 * still(s.l, (i + 0.5) / 52)); }
     k.line([[X(20), bar], [X(720), bar], [X(720), bar + 17], [X(20), bar + 17], [X(20), bar]], k.soft, 1);
-    if (s.l < EDGE && half(s.l) <= THICK) { const x = X(uOf(fOf(half(s.l)))); const end = x > X(600); k.line([[x, bar - 6], [x, bar + 17]], k.ink, 2.5); k.text("half", x + (end ? -6 : 6), bar + 13, { size: 15, bold: true, align: end ? "right" : "left" }); }
+    if (s.l < EDGE && half(s.l) <= THICK) { const x = X(uOf(fOf(half(s.l)))); const end = x > X(90); k.line([[x, bar - 6], [x, bar + 17]], k.ink, 2.5); k.text("half", x + (end ? -6 : 6), bar + 13, { size: 15, bold: true, align: end ? "right" : "left" }); }
     const n = Math.round(14 * V / VOC);                                                       // the pile that makes the voltage
     for (let i = 0; i < 6 + n; i++) { const u = 705 - (i % 10) * 22, y = up(u, V) - 9 - 16 * Math.floor(i / 10); k.dot(X(u), y, 6, k.violet); const u2 = 35 + (i % 10) * 22; k.ring(X(u2), dn(u2, V) + 10 + 16 * Math.floor(i / 10), 6, k.violet, 2.5); }
     k.g.save(); k.g.beginPath(); k.g.rect(DX, DT, DW, DB - DT); k.g.clip();
@@ -126,7 +129,8 @@
     const mid = DX + DW / 2;
     k.text("energy inside the cell", mid, 28, { bold: true, align: "center", size: 19 });
     k.text("back", DX + 14, DT + 26, { bold: true }); k.text("front", DX + DW - 14, DT + 26, { bold: true, align: "right" });
-    k.text("photon " + (1239.84 / s.l).toFixed(2) + " eV, gap " + GAP + " eV", mid, DT + 26, { c: k.soft, align: "center", size: 18 });
+    const ev = 1239.84 / s.l;
+    k.text("photon " + ev.toFixed(Math.abs(ev - GAP) < 0.005 ? 3 : 2) + " eV, gap " + GAP + " eV", mid, DT + 26, { c: k.soft, align: "center", size: 18 });
     k.text("holes collect", DX + 14, DB - 6, { c: k.soft, size: 18 }); k.text("electrons collect", DX + DW - 14, DB - 6, { c: k.soft, align: "right", size: 18 }); k.text("slope", X(360), DB - 6, { c: k.soft, align: "center", size: 18 });
     if (s.l > EDGE) { k.text("too little energy: the light passes through", mid, 504, { bold: true, align: "center" }); return; }
     k.foot("half of this light is taken in within " + deep(half(s.l)), "this " + THICK / 1000 + " mm cell takes in " + percent(share(s.l)) + " of it");
@@ -135,13 +139,14 @@
 
   Lab("fig1", { h: 543, foot: true, animate: true, warm: 4, label: "A silicon solar cell with its wire open or joined, and the energy inside it",
     say: (s) => "Light of " + s.l + " nanometres, wire " + (s.wire ? "joined" : "open") + ". " + (s.l > EDGE ? "Each photon has less energy than the gap and passes straight through. " : "Half of it is taken in within " + deep(half(s.l)).replace("µm", "micrometres").replace("mm", "millimetres") + " of the front, and the cell takes in " + percent(share(s.l)) + " of it. Photons lift electrons and leave holes. The slope sorts them. ") + "The voltage is " + s.V.toFixed(2) + " volts" + (!s.wire && back(s.V) > 0.05 ? ", with electrons running back over the slope," : "") + " and the current in the wire " + milli(s) + " milliamperes.",
-    find: [["Find light that passes straight through.", (s) => s.l > EDGE], ["Let the voltage climb to its full value.", (s) => !s.wire && s.V > 0.62]],
+    find: [["Find light that passes straight through.", (s) => s.l > EDGE], ["Let the voltage climb to its full value.", (s) => s.low && !s.wire && lit(s) > 0 && s.V >= full(s) - 0.01]],
     controls: [{ name: "l", label: "Colour of the light", min: 400, max: 1300, step: 10, value: 600, show: (v) => v + " nm" }, { name: "wire", label: "Wire", options: ["Open", "Joined"], value: 0 }],
-    init(s) { s.V = 0; s.ph = []; s.due = 0; s.go = 0; s.ran = []; s.owed = 0; },
+    init(s) { s.V = 0; s.low = true; s.ph = []; s.due = 0; s.go = 0; s.ran = []; s.owed = 0; },
     change(s, name) {
       if (name === "wire") { s.ran = []; s.owed = 0; }
       if (performance.now() - s.moved < 200) return;                                         // playing: the picture follows by itself
       s.V = s.wire ? 0 : full(s); s.ph = []; s.ran = []; for (let i = 0; i < 75; i++) move(s, 1 / 30);      // standing still: work out a new picture
+      if (!name) s.low = false;
     },
     step(s, dt) { move(s, dt); s.moved = performance.now(); },
     draw(k, s) { setUp(k, s); diagram(k, s); } });

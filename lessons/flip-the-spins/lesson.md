@@ -20,7 +20,7 @@ Hang an iron rod on a thread and reverse its magnetism. Nothing touches it, yet 
 ::: fig
 <div id="fig1"></div>
 
-[An iron rod hangs inside a coil. The current in the coil decides which way the rod is magnetised. Beside it, a small piece of the rod is enlarged: each small arrow is the angular momentum of one electron's spin. It points against the magnetism, because the electron is negative. The rod's turning is shown 60 times faster than it is.]{.soft}
+[An iron rod hangs inside a coil. The current in the coil decides which way the rod is magnetised. Beside it, a small piece of the rod is enlarged: each small arrow is the angular momentum of one electron's spin. It points against the magnetism, because the electron is negative. The rod's turning is drawn 60 times larger than it is, both the angle and the speed. Each rod gets a thread that keeps the time of a swing the same.]{.soft}
 :::
 
 ::: txt
@@ -36,11 +36,11 @@ From inside. Each electron spin carries angular momentum. Turn them all over and
 
 Now choose **in step**: the current is reversed each time the rod swings through the middle.
 
-**One more guess.** Make the rod thinner. Does it turn more or less?
+**One more guess.** Make the rod thinner. Does one flip turn it faster or slower?
 
 <details><summary>Check your guess</summary>
 
-More. It has fewer spins, but it is much easier to turn. Half the radius gives four times the speed.
+Faster. It has fewer spins, but it is much easier to turn. Half the radius gives four times the speed.
 
 </details>
 :::
@@ -106,7 +106,7 @@ or 0.29° per second. A whole turn would take twenty minutes.
 ::: txt
 ### 5. Why kicking in step helps
 
-On its thread the rod swings with frequency $\Omega$. One kick gives the swing the size $\varphi_1=\omega/\Omega$. Each half swing, friction leaves a share $q<1$ of it, and a new kick adds $\varphi_1$. After many kicks
+On its thread the rod swings with angular frequency $\Omega$, in radians per second: $2\pi$ times the number of full swings each second. One kick gives the swing the size $\varphi_1=\omega/\Omega$. Each half swing, friction leaves a share $q<1$ of it, and a new kick adds $\varphi_1$. After many kicks
 $$\varphi=\varphi_1(1+q+q^2+\dots)=\frac{\varphi_1}{1-q}.$$
 If only 1% is lost each time, the swing becomes a hundred times larger.
 

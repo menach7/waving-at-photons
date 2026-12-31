@@ -20,8 +20,8 @@
   const low = (al) => al > 0 && Math.max(out(0.79 * al / 100), out(0.46 * al / 100)) > 0.5;
 
   Lab("fig1", { h: 623, foot: true, animate: true, warm: 1.5, label: "A laser chip cut open; the energy steps across its layers with the caught electrons and holes; and the light's strength across them",
-    say: (s) => "A layer " + (+s.d).toFixed(2) + " micrometres thick with " + s.al + " percent aluminium outside: " + (low(+s.al) ? "walls too low: heat lifts electrons or holes out of the layer." : +s.al ? "electrons and holes are held, and " + Math.round(100 * share(+s.d, +s.al)) + " percent of the light is in the layer." : "one material: nothing holds the electrons or the light."),
-    find: [["Hold at least half of the light inside the layer.", (s) => share(+s.d, +s.al) >= 0.5], ["With no aluminium, make the layer 0.40 µm or more. Is anything held?", (s) => +s.al === 0 && +s.d >= 0.4]],
+    say: (s) => "A layer " + (+s.d).toFixed(2) + " micrometres thick with " + s.al + " percent aluminium outside: " + (low(+s.al) ? "walls too low: heat lifts electrons or holes out of the layer. " + Math.round(100 * share(+s.d, +s.al)) + " percent of the light is in the layer." : +s.al ? "electrons and holes are held, and " + Math.round(100 * share(+s.d, +s.al)) + " percent of the light is in the layer." : "one material: nothing holds the electrons or the light."),
+    find: [["Hold at least half of the light inside the layer.", (s) => Math.round(100 * share(+s.d, +s.al)) >= 50], ["With no aluminium, make the layer 0.40 µm or more. Is anything held?", (s) => +s.al === 0 && +s.d >= 0.4]],
     controls: [{ name: "d", label: "Thickness of the layer", min: 0.02, max: 0.5, step: 0.01, value: 0.1, show: (v) => (+v).toFixed(2) + " µm" },
       { name: "al", label: "Aluminium outside", min: 0, max: 40, step: 5, value: 30, show: (v) => v + "%" }],
     draw(k, s, t) {
@@ -33,7 +33,7 @@
       layer(top - 1.5 * U, top, GOLD, 0.1 + x); layer(top, bot, RED, 0.75); layer(bot, bot + 1.5 * U, GOLD, 0.1 + x); layer(bot + 1.5 * U, bot + 1.5 * U + 30, k.soft, 0.4);
       k.box(130, top - 1.5 * U - 8, 160, 8, k.ink);
       const tag = (y, ...rows) => { k.line([[120, y], [130, y]], k.soft, 1.5); rows.forEach((str, i) => k.text(str, 116, y + 5 + 19 * (i - (rows.length - 1) / 2), { align: "right", size: 15 })); };      // names at the left, clear of the zoom lines and the chip; a long one on two rows
-      tag(top - 1.5 * U - 4, "metal contact"); tag(top - 36, ...(held ? ["with", "aluminium"] : ["plain"])); tag(mid, "thin layer"); tag(bot + 36, ...(held ? ["with", "aluminium"] : ["plain"])); tag(bot + 1.5 * U + 16, "thick base");
+      tag(top - 1.5 * U - 4, "metal contact"); tag(top - 36, ...(held ? ["with", "aluminium"] : ["plain"])); tag(mid, "thin layer"); tag(bot + 36, ...(held ? ["with", "aluminium"] : ["plain"])); tag(bot + 1.5 * U + 16, "thick base,", "cut short");
       k.line([[298, mid - U], [298, mid + U]], k.ink, 2); k.line([[293, mid - U], [303, mid - U]], k.ink, 2); k.line([[293, mid + U], [303, mid + U]], k.ink, 2);
       k.text("2 µm", 306, mid + 5, { size: 15 });
       k.text("the chip cut open (layers to scale)", 190, 30, { align: "center", bold: true, size: 17 });
@@ -58,7 +58,7 @@
       const f = profile(d, al);
       k.line(Array.from({ length: 391 }, (_, i) => { const y = -1 + 2 * i / 390; return [g.X(y), g.Y(f(y))]; }), RED, 3.5);
       k.text("the layer", g.X(half) + 6, g.Y(1.08), { size: 15 });
-      k.foot(low(al) ? "walls too low: heat lifts them out" : held ? Math.round(100 * G) + "% of the light is in the layer" : "one material: nothing holds electrons or light");
+      k.foot(low(al) ? "walls too low: heat lifts them out" : held ? Math.round(100 * G) + "% of the light is in the layer" : "one material: nothing holds electrons or light", low(al) && Math.round(100 * G) + "% of the light is in the layer");
     } });
 
   Lab("fig2", { h: 400, foot: true, label: "The current a chip laser needs against the thickness of its thin layer, in two parts",

@@ -38,6 +38,7 @@
     say: (s) => { const th = s.a * D, T = s.two ? gap(th, s.d / 633) : one(th), past = n * Math.sin(th) > 1; return "Light meets the surface at " + s.a + " degrees. " + (s.two ? "A second piece of glass is " + s.d + " nanometres away. " + +(100 * T).toPrecision(2) + " percent crosses the gap." : past ? "All of it is reflected. Outside there is only a fading field." : (100 * T).toFixed(0) + " percent gets out, and the rest is reflected."); },
     find: [["Trap all the light.", (s) => !s.two && n * Math.sin(s.a * D) > 1], ["Beyond that angle, get about half the light across a gap.", (s) => { const T = gap(s.a * D, s.d / 633); return s.two && s.a >= 42 && T > 0.4 && T < 0.6; }]],
    
+    change(s) { if (s.two && s.a < 42) s.a = 42; },      // the second glass only past the limit: below it a beam this narrow would not fit the sum for wide waves
     controls: [{ name: "two", options: ["Air above", "A second piece of glass"], value: 0 }, { name: "a", label: "Slant", min: 0, max: 80, step: 1, value: 25, show: (v) => v + "°" },
       { name: "d", label: "Gap", min: 0, max: 1200, step: 20, value: 200, show: (v) => v + " nm", when: (s) => s.two }],
     draw(k, s, time) {
@@ -64,6 +65,6 @@
     draw(k, s) {
       const p = k.plot({ x: 60, y: 50, w: 800, h: 270, xr: [0, 1200], yr: [0, 1.02], xl: "gap (nm), red light of 633 nm", yl: "share that gets across", xt: [0, 300, 600, 900, 1200], yt: [0, 0.5, 1] }), f = (d) => gap(s.a * D, d / 633);
       p.curve(f, k.violet, 3, [], 500); const c = 100 * f(s.d); k.dot(p.X(s.d), p.Y(f(s.d)), 8, k.violet); k.box(0, 396, 900, 48, k.wash); k.text((c >= 99.5 ? "100" : c < 0.01 ? "less than 0.01" : String(+c.toPrecision(2))) + "% gets across", 24, 427, { bold: true });
-      k.text("reach of the fading light: " + (633 / (2 * Math.PI * Math.sqrt((n * Math.sin(s.a * D)) ** 2 - 1))).toFixed(0) + " nm", 450, 427);
+      k.text("reach of the fading field: " + (633 / (2 * Math.PI * Math.sqrt((n * Math.sin(s.a * D)) ** 2 - 1))).toFixed(0) + " nm", 450, 427);
     } });
 })();

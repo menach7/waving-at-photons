@@ -49,7 +49,7 @@ No. Reading left the arrow up or down. The second H then makes it half and half 
 
 **One read, one bit.** The arrow has endless directions, but you cannot see it. Reading asks a single question with [two possible answers](../spin-has-two-answers/index.html), and the arrow jumps to the answer. The rest is lost. You cannot copy the bit first, either (step 4 below).
 
-**Phase matters.** Two arrows on the equator give the same chances, half and half. But **H** sends one to 0 and the opposite one to 1. The direction round the equator is the *phase*.
+**Phase matters.** **H** turns 0 into an arrow on the equator. That arrow and the opposite one give the same chances, half and half. But a second **H** sends the first to 0 and the opposite one to 1. The direction round the equator is the *phase*.
 
 **Many bits.** Three quantum bits have eight numbers behind them, one for each of 000 to 111. For 300 bits there are more numbers than atoms in the part of the universe we can see. But again: reading gives 300 plain bits, not more.
 
@@ -106,7 +106,7 @@ A change of phase, between two H, becomes a change of the answer. The device wit
 ::: txt
 ### 4. No copies
 
-Suppose a machine could copy any state: $|a\rangle|0\rangle\to|a\rangle|a\rangle$ and $|b\rangle|0\rangle\to|b\rangle|b\rangle$. Quantum steps never change the overlap of two states. Before, it is $\langle a|b\rangle$. After, it is $\langle a|b\rangle^2$. The two agree only for 0 or 1: opposite states or equal ones. Anything in between cannot be copied.
+Suppose a machine could copy any state: $|a\rangle|0\rangle\to|a\rangle|a\rangle$ and $|b\rangle|0\rangle\to|b\rangle|b\rangle$. Quantum steps never change the overlap of two states. Before, it is $\langle a|b\rangle$. After, it is $\langle a|b\rangle^2$. The two agree only if the overlap is 0 (opposite states) or 1 (equal ones). So no machine can copy two states that are neither, and none can copy a state you do not know.
 
 ### 5. Finding the prize
 
@@ -149,7 +149,7 @@ How many plain bits can you read from 10 quantum bits?
 :::
 
 ::: quiz
-A bit was treated with H. How does it differ from a coin under a cup?
+A bit started at 0 and was treated with H. How does it differ from a coin under a cup?
 
 - Not at all. Both are half and half. -> The first reading is alike. But a second H shows the difference.
 - The coin already lies one way. The quantum bit has a definite arrow, but no answer yet. => A second H brings it back to 0 for sure. No treatment of an unknown coin can do that.

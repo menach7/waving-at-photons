@@ -19,17 +19,17 @@ Dive a few metres down and a red shirt turns grey, while a blue one stays blue. 
 ::: fig
 <div id="fig1"></div>
 
-[Left: light from a lamp goes down through water, blood or grey glass to a red and a blue plate. Right: one slice of it enlarged. The dots are photons, the smallest lumps of light; the specks stand for what takes them in. Blood is shown full of oxygen.]{.soft}
+[Left: light from a lamp goes down through water, blood or grey glass to a red and a blue plate. Right, enlarged: one more slice of it, starting at the depth of the plates. The dots are photons, the smallest lumps of light; the specks stand for what takes them in. Blood is shown full of oxygen.]{.soft}
 :::
 
 ::: txt
 Light comes in lumps, called *photons*. In each metre of water some red photons are taken in by molecules. The rest go on.
 
-**Guess first.** One metre takes a quarter of the red light. What do four metres take, all of it?
+**Guess first.** One metre takes about a quarter of the red light. What do four metres take, all of it?
 
 <details><summary>Check your guess</summary>
 
-No. Each metre takes a quarter of what reaches it. After four metres about 31 of each 100 are still there.
+No. Each metre takes a little over a quarter of what reaches it. After four metres about 31 of each 100 are still there.
 
 </details>
 
@@ -83,7 +83,7 @@ The number $\alpha$ says how strongly the material takes the colour.
 
 ### 2. Where $\alpha$ comes from
 
-With $n$ takers in each cubic metre, each presenting an area $\sigma$ to the light, $\alpha=n\sigma$. Half is left after $z_{1/2}=\ln2/\alpha$.
+With $n$ takers in each cubic metre, each presenting an area $\sigma$ to the light, $\alpha=n\sigma$. This $\sigma$ is not the real size of a molecule: it is larger for a colour the molecule takes well, and smaller for one it hardly takes. Half is left after $z_{1/2}=\ln2/\alpha$.
 :::
 
 ::: txt

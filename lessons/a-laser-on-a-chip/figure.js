@@ -2,8 +2,8 @@
   "use strict";
   let GOLD, CYAN, RED, VIO;      // the kit's colours, taken at the start of each picture: they differ between a light and a dark page
   const hash = (i) => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
-  /* For each chip: the current where it starts, ith (mA), and the light for each mA above that, slope (mW per mA, all of it).
-     Gallium arsenide: from the numbers in the lesson. Gallium nitride: the typical values of a small 405 nm chip, see Sources. */
+  /* For each chip: the current where it starts, ith (mA), and the light for each mA above that, slope (mW per mA).
+     Gallium arsenide: from the numbers in the lesson, both ends together. Gallium nitride: the typical values of a small 405 nm chip, see Sources. */
   const power = (I, c) => (I <= c.ith ? 0.004 * I : 0.004 * c.ith + c.slope * (I - c.ith));
   const mw = (I, c) => power(I, c).toFixed(I > 0 && power(I, c) < 0.1 ? 2 : 1);      // a weak glow is not "0.0 mW"
   /* Atoms seen from the side, to scale. a: distance along the row before it repeats (nm); step: height of one double layer;
@@ -35,7 +35,7 @@
       const L = 500, R = 850, J = 118;
       k.box(L, 56, R - L, 50, CYAN, 0.12); k.box(L, 130, R - L, 50, GOLD, 0.12); k.box(L, 106, R - L, 24, k[c.beam], on ? 0.25 + 0.3 * strong : 0.1);
       k.line([[L, 56], [L, 180]], k.ink, 5); k.line([[R, 56], [R, 180]], k.ink, 5);
-      const many = Math.round(4 + Math.min(I, ITH) / 3);      // above the start the number held stays put: every extra pair becomes light
+      const many = I === 0 ? 0 : Math.round(4 + Math.min(I, ITH) / 3);      // above the start the number held stays put: every extra pair becomes light
       for (let i = 0; i < many; i++) { const x = L + 14 + (R - L - 28) * hash(i), f = (t * (0.3 + 0.2 * hash(i + 5)) * (1 + 3 * strong) + hash(i + 9)) % 1; k.dot(x, 85 + 27 * f, 5, k.ink); k.ring(L + 14 + (R - L - 28) * hash(i + 50), 151 - 27 * f, 5, k.ink, 2); }
       if (on) for (let row = 0; row < 3; row++) k.line(Array.from({ length: 141 }, (_, i) => { const x = L + 6 + (R - L - 12) * i / 140; return [x, J - 6 + 6 * row + (2 + 3 * strong) * Math.sin(i * 0.5 - 9 * t + 2 * row)]; }), k[c.beam], 1.8);
       else for (let i = 0; i < Math.round(I / 4); i++) { const x = L + 30 + (R - L - 60) * hash(i + 20), q = 2 * Math.PI * hash(i + 40), r = 8 + 26 * ((t * 0.8 + hash(i)) % 1); k.arrow(x, J, x + r * Math.cos(q), J + r * Math.sin(q), k[c.beam], 1.8); }
@@ -71,13 +71,13 @@
     const at = (E) => { const d = E - EG; if (d <= 0) return 0; const fc = 1 / (1 + Math.exp(d * MR / 0.063 / KT - ec)), fv = 1 / (1 + Math.exp(d * MR / 0.51 / KT - ev)); return Math.sqrt(d) * (fc + fv - 1); };
     return (cache[key] = { at, edge: ec + ev });
   };
-  Lab("fig2", { h: 372, foot: true, label: "What gallium arsenide does to light of each photon energy, for a chosen number of electrons in each cubic centimetre",
-    say: (s) => { const g = gain(+s.n); return (+s.n).toFixed(1) + " times ten to the eighteenth electrons in each cubic centimetre: " + (g.edge > 0.15 ? "light just above the gap grows." : g.edge < -0.15 ? "every colour above the gap is swallowed." : "light just above the gap is neither swallowed nor grown."); },
-    find: [["Find the number of electrons where light just above the gap is neither swallowed nor grown.", (s) => Math.abs(+s.n - 1.3) < 0.05]],
-    controls: [{ name: "n", label: "Electrons in each cm³", min: 0.5, max: 4, step: 0.1, value: 0.5, show: (v) => (+v).toFixed(1) + " × 10¹⁸" }],
+  Lab("fig2", { h: 372, foot: true, label: "What gallium arsenide does to light of each photon energy, for a chosen number of electrons, and as many holes, in each cubic centimetre",
+    say: (s) => { const g = gain(+s.n); return (+s.n).toFixed(1) + " times ten to the eighteenth pairs, an electron and a hole each, in each cubic centimetre: " + (g.edge > 0.15 ? "light just above the gap grows." : g.edge < -0.15 ? "every colour above the gap is swallowed." : "light just above the gap is neither swallowed nor grown."); },
+    find: [["Find the number of pairs where light just above the gap is neither swallowed nor grown.", (s) => Math.abs(+s.n - 1.3) < 0.05]],
+    controls: [{ name: "n", label: "Pairs in each cm³", min: 0.5, max: 4, step: 0.1, value: 0.5, show: (v) => (+v).toFixed(1) + " × 10¹⁸" }],
     draw(k, s) {
       ({ gold: GOLD, cyan: CYAN, red: RED, violet: VIO } = k);
-      const g = gain(+s.n), p = k.plot({ x: 80, y: 46, w: 780, h: 256, xr: [1.38, 1.6], yr: [-0.45, 0.25], xt: [1.38, 1.42, 1.46, 1.5, 1.54, 1.58], yt: [-0.4, -0.2, 0, 0.2], xl: "energy of one photon (eV)", yl: "grows ↑ swallowed ↓" });
+      const g = gain(+s.n), p = k.plot({ x: 80, y: 46, w: 780, h: 256, xr: [1.38, 1.6], yr: [-0.45, 0.25], xt: [1.38, 1.42, 1.46, 1.5, 1.54, 1.58], yt: [-0.4, -0.2, 0, 0.2], xl: "energy of one photon (eV)", yl: "grows ↑ swallowed ↓ (relative scale)" });
       k.line([[p.X(1.38), p.Y(0)], [p.X(1.6), p.Y(0)]], k.ink, 1.5, [6, 5]); k.line([[p.X(EG), p.Y(-0.45)], [p.X(EG), p.Y(0.25)]], k.soft, 1.5, [3, 4]);
       k.text("the gap, 1.42 eV", p.X(EG) + 8, p.Y(0.22), { c: k.soft, size: 16 });
       k.line(Array.from({ length: 441 }, (_, i) => { const E = 1.38 + 0.22 * i / 440; return [p.X(E), p.Y(Math.max(-0.45, Math.min(0.25, g.at(E))))]; }), RED, 3.5);

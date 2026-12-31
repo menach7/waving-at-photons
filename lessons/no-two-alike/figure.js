@@ -7,16 +7,16 @@
   /* The element as you would meet it at room temperature: how it is drawn, its colour, and the words. Colours and states from
      the "Appearance" line of each element's Wikipedia article, H to Kr. A gas with a stated glow is drawn glowing. */
   const G = "#b9bec9", SEEN = [
-    ["glow", "#c65fd0", "colourless gas; glows purple in a spark"], ["glow", "#b8b4c0", "colourless gas; glows grey in a spark"],
+    ["glow", "#c65fd0", "colourless gas; glows purple in a spark"], ["glow", "#b8b4c0", "colourless gas; glows grey in an electric field"],
     ["lump", "#d9dde3", "silvery-white metal"], ["lump", "#c3c6c4", "white-grey metal"], ["powder", "#3d3029", "black-brown solid"], ["lump", "#33343a", "black (graphite); clear as diamond"],
-    ["gas", "#dfe7f2", "colourless gas"], ["gas", "#dfe7f2", "colourless gas"], ["gas", "#f3f0b8", "very pale yellow gas"], ["glow", "#ff5a2c", "colourless gas; glows orange-red"],
+    ["gas", "#dfe7f2", "colourless gas"], ["gas", "#dfe7f2", "colourless gas"], ["gas", "#f3f0b8", "very pale yellow gas"], ["glow", "#ff5a2c", "colourless gas; glows orange-red in a spark"],
     ["lump", "#d6d8d4", "silvery-white metal"], ["lump", "#b4b7b9", "shiny grey metal"], ["lump", "#c5cad1", "silvery-grey metal"], ["crystal", "#77849a", "shiny crystals, bluish faces"],
-    ["lump", "#e9e4cf", "waxy and white (or red, violet, black)"], ["powder", "#f2dc2e", "lemon-yellow crystals"], ["gas", "#d8e68a", "pale yellow-green gas"], ["glow", "#a879e8", "colourless gas; glows lilac"],
+    ["lump", "#e9e4cf", "waxy and white (or red, violet, black)"], ["powder", "#f2dc2e", "lemon-yellow crystals"], ["gas", "#d8e68a", "pale yellow-green gas"], ["glow", "#a879e8", "colourless gas; glows lilac in a spark"],
     ["lump", "#cfcbd8", "silvery-white metal, bluish in air"], ["lump", "#dad8c6", "silver-white, pale yellow tint"], ["lump", "#d5d8dc", "silvery-white metal"], ["lump", "#b7bbbd", "silvery grey-white metal"],
     ["lump", "#93a2b3", "blue-silver-grey metal"], ["lump", "#cdd3da", "silvery metal"], ["lump", "#bdbcb8", "silvery metal"], ["lump", "#96938f", "shiny metal, greyish"],
     ["lump", "#8793a8", "hard, shiny, bluish-grey metal"], ["lump", "#c9c4ae", "silvery metal, a touch of gold"], ["lump", "#c9663f", "red-orange metal"], ["lump", "#aab0b6", "silver-grey metal"],
     ["lump", "#a9bdd2", "silvery-blue metal"], ["crystal", "#c4c3bd", "greyish-white solid"], ["crystal", "#83868a", "metallic grey solid"], ["lump", "#6d7076", "grey (or red, or black) solid"],
-    ["liquid", "#8a2f14", "reddish-brown liquid"], ["glow", "#e6ecff", "colourless gas; glows whitish"]];
+    ["liquid", "#8a2f14", "reddish-brown liquid"], ["glow", "#e6ecff", "colourless gas; glows whitish in a spark"]];
   function seen(k, Z, x, y) {      // in a box 92 wide and 92 high at x, y
     const [how, c] = SEEN[Z - 1], at = (pts) => pts.map(([a, b]) => [x + a, y + b]), shape = (pts, col, al) => { k.area(at(pts), col, al); k.line(at([...pts, pts[0]]), k.ink, 2); };
     if (how === "gas" || how === "glow") {

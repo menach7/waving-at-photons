@@ -19,8 +19,8 @@
   const shape = (s, T) => { const P = XS.map(() => [0, 0]); for (const [E, f] of s.parts) { const c = Math.cos(E * T), d = -Math.sin(E * T); for (let i = 0; i < P.length; i++) { P[i][0] += f[i][0] * c - f[i][1] * d; P[i][1] += f[i][0] * d + f[i][1] * c; } } return P.map(([u, v]) => [u * s.norm, v * s.norm]); };
   const say = (T) => (T > 0.1 ? (100 * T).toFixed(0) + "% get through" : "about 1 in " + Number((1 / T).toPrecision(2)).toLocaleString("en") + " get through");
   Lab("fig1", { h: 460, foot: true, animate: true, label: "A wave meets a wall and a little goes through",
-    say: (s) => (s.one ? "One electron as a lump, sent at the wall again and again. Part of it turns back and part goes on. About " + Math.round(100 * s.above) + "% of it has more energy than the wall. " : "") + "Wall 5 electronvolts high and " + s.a.toFixed(2) + " nanometres thick. Electron energy " + s.E.toFixed(2) + " electronvolts. The wave fades inside the wall, and " + say(wave(s.E, s.a).T) + ".",
-    find: [["Let at least half through with an energy of 3 eV.", (s) => Math.abs(s.E - 3) < 0.06 && wave(s.E, s.a).T >= 0.5], ["Let fewer than one in a million through.", (s) => wave(s.E, s.a).T < 1e-6]],
+    say: (s) => (s.one ? "One electron as a lump, sent at the wall again and again. Part of it turns back and part goes on. About " + Math.round(100 * s.above) + "% of it has more energy than the wall. " : "") + "Wall 5 electronvolts high and " + s.a.toFixed(2) + " nanometres thick. Electron energy " + s.E.toFixed(2) + " electronvolts. The wave fades inside the wall, and " + (s.one ? "for a steady stream, " : "") + say(wave(s.E, s.a).T) + ".",
+    find: [["Let at least half through with an energy of 3 eV.", (s) => !s.one && Math.abs(s.E - 3) < 0.06 && wave(s.E, s.a).T >= 0.5], ["Let fewer than one in a million through.", (s) => !s.one && wave(s.E, s.a).T < 1e-6]],
    
     init(s) { s.T = 0; }, step(s, dt) { s.T += 0.75 * dt; if (s.T > 5.2) s.T = 0; }, change(s) { s.T = 0; lump(s); },
     controls: [{ name: "one", options: ["A steady stream", "One electron"], value: 0 }, { name: "E", label: "Energy", min: 0.5, max: 4.9, step: 0.05, value: 3, show: (v) => v.toFixed(2) + " eV" },
@@ -31,11 +31,11 @@
       /* what such a wall can be: a narrow empty gap between two pieces of metal, lined up with the wall */
       for (const [l, r] of [[0, X(0)], [X(s.a), 900]]) k.box(l, 74, r - l, 30, Lab.parts.copper.c, 0.55);
       k.line([[0, 74], [X(0), 74], [X(0), 104], [0, 104]], k.soft, 1.5); k.line([[900, 74], [X(s.a), 74], [X(s.a), 104], [900, 104]], k.soft, 1.5);
-      k.text("metal", X(0) - 14, 95, { align: "right", size: 18 }); k.text("metal", 886, 95, { align: "right", size: 18 }); k.text("empty gap", X(s.a / 2), 130, { align: "center", size: 18, c: k.soft });
+      k.text("metal", X(0) - 14, 95, { align: "right", size: 18 }); k.text("metal", 886, 95, { align: "right", size: 18 }); k.text("empty gap", X(s.a / 2), 62, { align: "center", size: 18, c: k.soft });
       if (s.one) {
         const P = shape(s, s.T), h = P.map(([u, v]) => u * u + v * v), over = h.reduce((q, v, i) => q + (XS[i] > s.a ? v : 0), 0) * 3.9 / 420; k.line([[0, y], [900, y]], k.line_, 1.5);
         const edge = h.map((v) => 78 * Math.sqrt(v)); k.area([...XS.map((x, i) => [X(x), y - edge[i]]), ...XS.map((x, i) => [X(x), y + edge[i]]).reverse()], k.cyan, 0.28); k.line(XS.map((x, i) => [X(x), y - 78 * P[i][0]]), k.violet, 3.5);
-         k.text("5 eV wall", X(s.a / 2), 442, { align: "center", c: k.soft, size: 18 }); k.foot(Math.round(100 * over) + "% of the lump is behind the wall", [Math.round(100 * s.above) + "% of it has an energy above the wall", k.soft], ["time " + (0.6582 * s.T).toFixed(1) + " fs", k.soft]); return;
+         k.text("5 eV wall", X(s.a / 2), 442, { align: "center", c: k.soft, size: 18 }); k.foot(Math.round(100 * over) + "% of the lump is in view behind the wall", [Math.round(100 * s.above) + "% of it has an energy above the wall", k.soft], ["time " + (0.6582 * s.T).toFixed(1) + " fs", k.soft]); return;
       }
       k.area([[X(xs[0]), 410], ...xs.map((x) => { const [p, q] = w.at(x); return [X(x), 410 - 22 * (p * p + q * q)]; }), [X(xs[700]), 410]], k.cyan, 0.45);
       const f = cis(-3 * t); k.line([[0, y], [900, y]], k.line_, 1.5);

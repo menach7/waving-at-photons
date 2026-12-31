@@ -15,7 +15,7 @@
     const at = (u) => (s.a === 0 ? [G, 0, z0 + 2 * H * u] : [G - R + R * Math.cos(u), sg * R * Math.sin(u), z0 + (flat ? 0 : rise * u)]);
     return { sg, R, rise, flat, z0, full, at };
   }
-  const where = (s, p) => (s.a === 0 ? (s.f * r0(s) * 0.5 / (2 * H)) % 1 : p.flat ? s.f : s.f % p.full);      // the particle's u now
+  const where = (s, p) => (s.a === 0 ? (s.f * r0(s) / (2 * H)) % 1 : p.flat ? s.f : s.f % p.full);      // the particle's u now
 
   function tube(k, s) {
     const see = k.camera(270, 244, PX, s.yaw, s.pitch, 70), flat2 = (p) => p.slice(0, 2), P = path(s);
@@ -63,7 +63,7 @@
     name("upper coil", 14, 30, most(upper, (q) => -q[0] - q[1]));
     name("lower coil", 14, 478, most(lower, (q) => -q[0] + q[1]));
     name("glass bulb with a little gas", 548, 30, [c[0] + big * 0.5, c[1] - big * 0.866], true, [430, 37]);
-    name("glowing ring", 548, 66, most(trail.map((q) => [...q]), (q) => q[0] - q[1]), true);
+    name(s.a === 90 ? "glowing ring" : s.a === 0 ? "glowing beam" : "glowing spiral", 548, 66, most(trail.map((q) => [...q]), (q) => q[0] - q[1]), true);
     name("field", 14, 214, most([0, 1, 2, 3].map((i) => see(15.5 * Math.cos(Math.PI / 4 + i * Math.PI / 2), 15.5 * Math.sin(Math.PI / 4 + i * Math.PI / 2), 0)), (q) => -q[0]), false, [58, 208]);
     name(s.pos ? "positron gun" : "electron gun", 560, 372, gun, true);
     return flat2(p);
@@ -102,11 +102,11 @@
     draw(k, s) {
       const R = r0(s) * Math.sin(s.a * D);
       zoom(k, s, tube(k, s));
-      k.box(0, 496, 900, 48, k.wash); k.text(s.a === 0 ? "no force, no turn" : "circle: " + (2 * R).toFixed(1) + " cm wide", 24, 527, { bold: true }); k.text(s.a === 0 ? "" : "one turn: " + (35.72 / s.B).toFixed(0) + " ns", 330, 527); k.text("speed: " + (0.593 * Math.sqrt(s.V / 100)).toFixed(2) + " × 10⁷ m/s, constant", 876, 527, { align: "right" });
+      k.box(0, 496, 900, 48, k.wash); k.text(s.a === 0 ? "no force, no turn" : (s.a < 90 ? "spiral: " : "circle: ") + (2 * R).toFixed(1) + " cm wide", 24, 527, { bold: true }); k.text(s.a === 0 ? "" : "one turn: " + (35.72 / s.B).toFixed(0) + " ns", 330, 527); k.text("speed: " + (0.593 * Math.sqrt(s.V / 100)).toFixed(2) + " × 10⁷ m/s, constant", 876, 527, { align: "right" });
     } });
 
   Lab("fig2", { h: 430, animate: true, label: "A charge in a magnetic bottle",
-    say: (s) => { const hold = Math.sin(s.a * D) ** 2 > 1 / s.M; return "Ends " + s.M.toFixed(1) + " times as strong as the middle, path at " + s.a + " degrees to the field in the middle. " + (hold ? "The charge is held. It bounces between the ends." : "The charge gets out.") + " Angles above " + (Math.asin(Math.sqrt(1 / s.M)) / D).toFixed(0) + " degrees are held."; },
+    say: (s) => { const hold = Math.sin(s.a * D) ** 2 > 1 / s.M; return "Ends " + s.M.toFixed(1) + " times as strong as the middle, path at " + s.a + " degrees to the field in the middle. " + (hold ? "The charge is held. It bounces between the ends." : "The charge gets out.") + " Angles above about " + (Math.asin(Math.sqrt(1 / s.M)) / D).toFixed(1) + " degrees are held."; },
     find: [["Let the charge get out.", (s) => Math.sin(s.a * D) ** 2 < 1 / s.M], ["Hold a charge that starts at 35°, with ends as weak as possible.", (s) => s.a === 35 && s.M >= 3.05 && s.M < 3.35]],
     controls: [{ name: "M", label: "Field at the ends", min: 1.2, max: 10, step: 0.1, value: 4, show: (v) => v.toFixed(1) + " ×" }, { name: "a", label: "Angle in the middle", min: 5, max: 90, step: 5, value: 45, show: (v) => v + "°" }],
     init(s) { s.u = 0; }, change(s) { s.u = 0; }, step(s, dt) { s.u += 0.55 * dt; },
@@ -120,6 +120,6 @@
       k.line(tr, k.cyan, 2.5); const e = tr[tr.length - 1] || [X(z(T)), y0]; k.dot(e[0], e[1], 10, k.violet);
       if (hold) [-1, 1].forEach((d) => k.line([[X(d * zm), 60], [X(d * zm), 350]], k.gold, 2, [7, 7]));
       k.text("weak field", 450, 40, { align: "center", size: 18, c: k.soft }); k.text("strong", 866, 40, { align: "right", size: 18, c: k.soft }); k.text("strong", 34, 40, { size: 18, c: k.soft });
-      k.box(0, 382, 900, 48, k.wash); k.text(hold ? "held: it turns back at the dashed lines" : "it gets out", 24, 413, { bold: true }); k.text("held above " + (Math.asin(Math.sqrt(1 / s.M)) / D).toFixed(0) + "°", 876, 413, { align: "right" });
+      k.box(0, 382, 900, 48, k.wash); k.text(hold ? "held: it turns back at the dashed lines" : "it gets out", 24, 413, { bold: true }); k.text("held above about " + (Math.asin(Math.sqrt(1 / s.M)) / D).toFixed(1) + "°", 876, 413, { align: "right" });
     } });
 })();

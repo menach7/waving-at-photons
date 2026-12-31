@@ -103,9 +103,9 @@ $$\frac{x^2}{n_o^2}+\frac{z^2}{n_e^2}=1 .$$
 ::: txt
 ### 3. Why the ray walks off
 
-Energy flows across $\mathbf E$, not across $\mathbf D$. The two are not parallel. The angle $\rho$ between them is given by the part of $\mathbf E$ along the path, divided by the part along $\mathbf D$:
+Energy flows across $\mathbf E$, not across $\mathbf D$, so the ray leaves the path of the wave. The two are not parallel. The angle $\rho$ between them is given by the size of the part of $\mathbf E$ along the wave's path, divided by the part along $\mathbf D$:
 $$\tan\rho=\frac{n^2(\theta)}2\left(\frac1{n_e^2}-\frac1{n_o^2}\right)\sin2\theta .$$
-At $\theta=45^\circ$: $n^2=2.450$ and the bracket is 0.0890, so $\tan\rho=0.109$ and $\rho=6.2^\circ$. Through a block 10 mm thick the second image is shifted by 1.1 mm.
+At $\theta=45^\circ$: $n^2=2.450$ and the bracket is 0.0890, so $\tan\rho=0.109$ and $\rho=6.2^\circ$. If the light enters straight on, the second image is shifted by 1.1 mm through a block 10 mm thick.
 
 ### 4. Through a filter
 
@@ -117,7 +117,7 @@ Light crosses a sheet of thickness $d$, straight across the axis. The two swings
 $$\Delta=\frac{2\pi}\lambda(n_o-n_e)\,d .$$
 For a quarter of a turn, $\Delta=\pi/2$:
 $$d=\frac\lambda{4(n_o-n_e)} .$$
-Calcite in yellow light (589 nm): $589/(4\times0.172)=856$ nm. Quartz, with a difference of only 0.009, needs about 16 µm and is easier to make. Send in light at 45° to the axis, and two equal swings a quarter turn apart come out:
+Calcite in yellow light (589 nm): $589/(4\times0.172)=856$ nm. Quartz, with a difference of only 0.009, needs about 16 µm and is easier to make. Send in light that swings at 45° to the axis, and two equal swings a quarter turn apart come out:
 $$(E_x,E_z)=\tfrac{E_0}{\sqrt2}(\cos\omega t,\ \sin\omega t),$$
 a field that goes round in a circle.
 :::
@@ -160,7 +160,7 @@ You look along the special axis of the crystal. How many images are there?
 :::
 
 ::: quiz
-A thin slice delays one kind of light by a quarter of a wave. Equal parts of both kinds go in. What comes out?
+A thin slice delays one kind of light by a quarter of a wave. Light that swings along a straight line, at 45° to the axis, goes in, so both kinds get equal parts. What comes out?
 
 - Light that vibrates along a new line. -> That takes *half* a wave of delay.
 - Light whose field goes round in a circle. => One part is at its peak when the other passes zero, like the shadows of a wheel.
@@ -181,7 +181,7 @@ $0.0091\,d=589/2$ nm, so $d=32$ µm. That is thinner than a hair. Real plates of
 :::
 
 ::: txt
-**2.** In calcite at 45° the second ray walks off by 6.2°. How far apart are the two images through a piece 10 mm thick?
+**2.** In calcite at 45° the second ray walks off by 6.2°. How far apart are the two images through a piece 10 mm thick, if the light enters straight on?
 
 <details><summary>Worked answer</summary>
 

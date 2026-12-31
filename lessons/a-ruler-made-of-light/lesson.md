@@ -41,7 +41,7 @@ Turn **Power** up past 1. Then make the ring more even.
 
 **Two in, two out.** Two photons of the pump vanish, and two new ones appear: one a step higher in frequency, one the same step lower. Together they carry just what the pump photons had.
 
-**What makes them swap?** Strong light raises the index of the glass a little, at once. Two colours together make a beat, so the index beats too, and a beating index puts new colours on the light that passes. This is the [Kerr effect](../a-ring-that-warms-itself/index.html).
+**What makes them swap?** Strong light raises the index of the glass a little, at once. Even with one colour going in, tiny random fluctuations give a faint trace of a second colour to start with. Two colours together make a beat, so the index beats too, and a beating index puts new colours on the light that passes. This is the [Kerr effect](../a-ring-that-warms-itself/index.html).
 
 **Why it starts only above a threshold.** The new light leaks out of the ring, as all light there does. Below a certain brightness it leaks faster than it is made.
 
@@ -110,14 +110,14 @@ $$2f_0=f_++f_-.$$
 
 ### 2. Even spacing
 
-If $f_+=f_0+\Delta$, then $f_-=f_0-\Delta$. The new colours swap in pairs with the pump and with each other, and every swap keeps the sum. So all of them land on
+If $f_+=f_0+\Delta$, then $f_-=f_0-\Delta$. The new colours swap in pairs with the pump and with each other. Whenever one outgoing photon joins a colour already bright in the ring, keeping the sum locks the other onto
 $$f_0+m\,\Delta,$$
 with $m$ a whole number. Here $\Delta=c/(\pi Dn)=65.8$ GHz for a ring of diameter $D=1.0$ mm and $n=1.45$.
 
 ### 3. How far it reaches
 
-The ring's own colours are off these marks by about $\tfrac12D_2m^2$. A mark still works while that is less than half a line width:
-$$m\approx\sqrt{\text{width}/D_2}.$$
+The ring's own colours are off these marks by about $\tfrac12(D_2/2\pi)m^2$. A mark still works while that is less than half a line width:
+$$m\approx\sqrt{\text{width}/(D_2/2\pi)}.$$
 With a width of 1.93 MHz and $D_2/2\pi=1$, 5 or 20 kHz, $m$ is 43, 19 or 9: so 87, 39 or 19 lines.
 :::
 
@@ -130,7 +130,7 @@ Many evenly spaced colours, all in step, add up to one short flash that goes rou
 
 Every tooth is at
 $$f=f_\text{off}+N\,f_\text{rep},$$
-with $N$ a large whole number: 193.4 THz is near tooth number 2939. A laser near tooth $N$ is at that frequency plus or minus the beat. So two radio frequencies and a count give a frequency of light.
+with $N$ a large whole number: 193.4 THz is near tooth number 2939. So two radio frequencies and a count give a tooth's frequency, and adding or subtracting the beat (a third radio frequency) gives the laser's.
 
 ### 6. Finding the offset
 
@@ -150,7 +150,7 @@ Why are the new colours evenly spaced, when the ring's own colours are not quite
 
 <details><summary>One possible answer</summary>
 
-Each new photon is made with a partner, and the energies must add up to those that vanished. That fixes every new colour at a whole number of equal steps from the pump. The ring only has to have a colour close enough to hold it.
+Each new photon is made with a partner, and the energies must add up to those that vanished. When its partner joins a colour already bright in the ring, that sum fixes the new colour at a whole number of equal steps from the pump. The ring only has to have a colour close enough to hold it.
 
 </details>
 

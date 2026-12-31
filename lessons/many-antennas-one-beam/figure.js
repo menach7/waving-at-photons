@@ -12,7 +12,7 @@
     say: (s) => s.n + " aerials with " + s.d + " degrees between neighbours aim the beam " + Math.round(aim(+s.d) / RAD) + " degrees from straight up.",
     find: [["Turn the beam to 30° from straight up.", (s) => Math.abs(Math.abs(aim(+s.d) / RAD) - 30) <= 1.2],
       ["Make the beam narrower than 5°.", (s) => width(+s.n, 0.5, aim(+s.d)) < 5]],
-    controls: [{ name: "d", label: "Delay", min: -180, max: 180, step: 5, value: 0, show: (v) => (v < 0 ? "−" : "") + Math.abs(v) + "° each" },
+    controls: [{ name: "d", label: "Delay", min: -150, max: 150, step: 5, value: 0, show: (v) => (v < 0 ? "−" : "") + Math.abs(v) + "° each" },
       { name: "n", label: "Aerials", min: 2, max: 32, step: 1, value: 8, show: (v) => String(v) }],
     draw(k, s, t) {
       const delay = +s.d, N = +s.n, th0 = aim(delay), cx = 450, cy = 196;
@@ -53,9 +53,9 @@
 
   /* ---- fig2: strength against direction ---- */
   Lab("fig2", { h: 366, foot: true, label: "The strength sent in each direction by sixteen aerials, from one side to the other",
-    say: (s) => "Sixteen aerials " + (+s.w).toFixed(2) + " waves apart aimed at " + s.a + " degrees; the strongest other beam has " + Math.round(100 * other(16, +s.w, +s.a * RAD)) + " percent of the main one.",
+    say: (s) => "Sixteen aerials " + (+s.w).toFixed(2) + " waves apart aimed at " + s.a + " degrees; the strongest other peak has " + Math.round(100 * other(16, +s.w, +s.a * RAD)) + " percent of the main one.",
     find: [["Make a second beam as strong as the first.", (s) => other(16, +s.w, +s.a * RAD) >= 0.99],
-      ["Aim at 45° and find the widest spacing without a second beam.", (s) => +s.a === 45 && other(16, +s.w, 45 * RAD) < 0.5 && other(16, +s.w + 0.02, 45 * RAD) >= 0.5]],
+      ["Aim at 45° and find the widest spacing where a second beam is still under half strength.", (s) => +s.a === 45 && other(16, +s.w, 45 * RAD) < 0.5 && other(16, +s.w + 0.01, 45 * RAD) >= 0.5]],
     controls: [{ name: "w", label: "Spacing", min: 0.25, max: 1.5, step: 0.01, value: 0.5, show: (v) => (+v).toFixed(2) + " waves" },
       { name: "a", label: "Aim", min: -60, max: 60, step: 5, value: 20, show: (v) => deg(+v) }],
     draw(k, s) {
@@ -64,6 +64,6 @@
       const pts = Array.from({ length: 1801 }, (_, i) => { const a = -90 + i / 10; return [P.X(a), P.Y(af2(16, d, a * RAD, th0))]; });
       k.area(pts.concat([[P.X(90), P.Y(0)], [P.X(-90), P.Y(0)]]), k.violet, 0.2); k.line(pts, k.violet, 2.5);
       k.line([[P.X(+s.a), P.Y(0)], [P.X(+s.a), P.Y(1.06)]], k.soft, 1.5, [6, 5]);
-      k.foot("aimed at " + deg(+s.a), "", "strongest other beam: " + Math.round(100 * side) + "%");
+      k.foot("aimed at " + deg(+s.a), "", "strongest other peak: " + Math.round(100 * side) + "%");
     } });
 })();

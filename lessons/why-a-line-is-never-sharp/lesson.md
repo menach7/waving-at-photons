@@ -19,7 +19,7 @@ A choir whose singers are each a little off sings a wide note. Every sodium atom
 ::: fig
 <div id="fig1"></div>
 
-[Top: the set-up, not to scale, with the line on the screen much magnified. Below left: atoms in the lamp; violet ones move towards the slit, red ones away. Right: thin lines from single atoms, and the thick line of all of them; its scale stretches to fit the line. K is degrees above absolute zero.]{.soft}
+[Top: the set-up, not to scale, with the line on the screen much magnified. Below left: atoms in the lamp; violet ones move towards the slit, red ones away. Right: thin lines, each from the atoms of one speed and taller the more of them there are, and the thick line of all of them; its scale stretches to fit the line. K is degrees above absolute zero.]{.soft}
 :::
 
 ::: txt
@@ -39,7 +39,7 @@ Change the gas, the temperature and how crowded the gas is.
 
 ## The physics
 
-**Motion.** An atom flying towards you sends light that arrives a little bluer; one flying away, a little redder. This is the *Doppler shift*. Each atom gets its own shift, and all together they make a bell shape. Heavy atoms fly slower, so their line is narrower.
+**Motion.** An atom flying towards you sends light that arrives a little bluer; one flying away, a little redder. This is the *Doppler shift*. Each atom gets its own shift, and all together they make a bell shape. Heavy atoms fly slower, so for the same colour their line is narrower.
 
 **A short life.** An excited atom shines only for a short time. A tone that lasts only a moment has no exact pitch, and light is the same. This is *natural broadening*.
 
@@ -77,17 +77,17 @@ It halves. The longer the wave lasts, the more exact its colour.
 ::: txt
 ### 1. The same for every atom
 
-A life of $\tau$ gives a width of
+Every width here is measured at half the height of the curve. A life of $\tau$ gives a width of
 $$\Delta f=\frac{1}{2\pi\tau}.$$
-With knocks a time $T$ apart on average, add $1/\pi T$. For sodium's yellow line, $\tau=16.2$ ns: 9.8 MHz.
+With knocks a time $t$ apart on average, add $1/\pi t$. For sodium's yellow line, $\tau=16.2$ ns: 9.8 MHz.
 :::
 
 ::: txt
 ### 2. Different for each atom
 
-An atom with speed $v$ along the view shifts by $f v/c$. The spread of speeds in a gas at temperature $T$ gives
+An atom with speed $v$ along the view shifts by $f v/c$, where $f$ is the frequency of the light and $c$ its speed. The spread of speeds in a gas at temperature $T$ gives
 $$\Delta f=\frac{2f}{c}\sqrt{\frac{2\ln2\,kT}{m}}.$$
-Sodium at 300 K: 1320 MHz, 130 times more. The whole line is every atom's line, shifted, all added up.
+Here $m$ is the mass of one atom and $k$ is Boltzmann's constant, which turns a temperature into an energy. Sodium at 300 K: 1320 MHz, 130 times more. The whole line is every atom's line, shifted, all added up.
 :::
 :::::
 
@@ -128,7 +128,7 @@ Which widens every atom's line in the same way?
 :::
 
 ::: quiz
-At the same temperature, the narrowest line comes from
+At the same temperature, and for the same colour, the narrowest line comes from
 
 - the heaviest atom. => It moves the slowest.
 - the lightest atom. -> It moves the fastest.
@@ -168,5 +168,5 @@ $\sqrt2$ times the width at 300 K: about 1860 MHz.
 
 ## Go further
 
-- **Do:** look at a street lamp through the shiny side of an old disc. A pure yellow (low-pressure) sodium lamp shows a few sharp images; the common orange one shows wide bands, because knocks widen its lines; a hot filament shows a whole rainbow.
+- **Do:** look at the reflection of a street lamp in the shiny side of an old disc, and tilt the disc until colours appear. A pure yellow (low-pressure) sodium lamp shows a few sharp images; the common orange one shows wide bands, because knocks widen its lines; a hot filament shows a whole rainbow.
 - **Read:** [Spectral line](https://en.wikipedia.org/wiki/Spectral_line), on Wikipedia.

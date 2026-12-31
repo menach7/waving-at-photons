@@ -19,9 +19,9 @@
       const arm = (sg) => [[170, Y], [220, Y], [280, Y + sg * 40], [500, Y + sg * 40], [560, Y], [620, Y]];
       k.line(arm(-1), k.red, 4); k.line(arm(1), k.red, 4);
       k.box(300, Y - 12, 180, 24, k.gold); k.box(300, Y - 76, 180, 18, k.ink, 0.6); k.box(300, Y + 58, 180, 18, k.ink, 0.6);
-      k.line([[440, Y + 12], [440, 250]], k.gold, 2.5);
+      k.line([[480, Y], [490, Y], [490, 236], [440, 236], [440, 250]], k.gold, 2.5);      // round the end of the lower strip, which stays at 0 V
       k.line([[408, 250], [472, 250], [472, 282], [408, 282], [408, 250]], k.ink, 2); k.text((+s.V).toFixed(1) + " V", 440, 272, { align: "center", size: 17, bold: true });
-      k.text("voltage source", 482, 272, { c: k.soft, size: 16 }); k.text("metal strips", 500, Y - 62, { c: k.soft, size: 16 });
+      k.text("voltage source", 482, 272, { c: k.soft, size: 16 }); k.text("outer strips: 0 V", 500, Y - 62, { c: k.soft, size: 16 });
       k.line([[620, Y], [760, Y]], k.red, 1 + 5 * P); if (P < 0.99) for (const q of [-1, 1]) k.arrow(566, Y + q * 4, 606, Y + q * 44, k.soft, 1 + 3 * (1 - P));
       if (P < 0.99) k.text("the rest leaves", 736, Y + 70, { align: "right", c: k.soft, size: 16 }), k.text("sideways", 736, Y + 90, { align: "right", c: k.soft, size: 16 });
       k.text("fibre", 690, Y - 14, { align: "center", c: k.soft, size: 16 });

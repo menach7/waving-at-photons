@@ -47,11 +47,11 @@ Two. A third detector is needed to say which.
 
 ## The physics
 
-**Light blurs, sound does not.** Within about a millimetre of skin, light has been knocked about so often that it forgets its direction. The sound from the vessels is scattered hundreds of times less.
+**Light blurs, sound does not.** Within about a millimetre of skin, light has been knocked about so often that it forgets its direction. The sound from the vessels is scattered hundreds of times less. It is *ultrasound*, millions of swings a second, far too high for an ear.
 
 **Arcs cross where the sound began.** Draw every detector's arcs and add them. Where many cross, the colour on the screen is strongest: there is a vessel. This is *photoacoustic imaging*.
 
-**Two colours read the oxygen.** Blood that carries oxygen and blood that has given it up swallow colours differently. Flash once in each of two colours and compare the loudness.
+**Two colours read the oxygen.** Blood that carries oxygen and blood that has given it up swallow colours differently. Flash once in each of two colours and compare the loudness, which here means the pressure of the click.
 
 ::::: two
 ::: fig
@@ -135,7 +135,7 @@ One detector alone can tell
 The sound reaches a detector 10 µs after the flash. It began
 
 - 15 mm away. => $1500\times10\times10^{-6}$ m.
-- 30 mm away. -> The sound goes one way only.
+- 7.5 mm away. -> That would be right for an echo, there and back. This sound goes one way only.
 - 3 km away. -> That would be the light.
 :::
 
