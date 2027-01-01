@@ -42,6 +42,7 @@ def colours(p):
     return f'data-path="{KEY[p]}" style="--p-light:{light};--p-dark:{dark};--panel-light:{panel};--panel-dark:{deep}"'
 
 sign = lambda p: f'<svg class="sign" viewBox="0 0 32 32" aria-hidden="true">{MARKS[p][4]}</svg>'
+lit = lambda p: f'<svg class="sign" viewBox="0 0 32 32" aria-hidden="true"><g class="halo">{MARKS[p][4]}</g>{MARKS[p][4]}</svg>'      # the glowing sign of the home page
 
 def facts(slug):
     """What the top of lesson.md says: title, time in minutes, needs (folders), colour (symbols drawn in the colour they have in the figures), goals."""
@@ -222,8 +223,8 @@ def home(rows):
     words = {s: " ".join([title(s), topic(s), LINE[s], *FACTS[s]["goals"], *(r[0] for r in rows if r[1] == s), *sorted(said(s))]).lower() for s in ORDER}
     (ROOT / "find.js").write_text("// What the home page's search looks in, for each lesson. Made by build.py; fetched when the search box is first used.\nwindow.FIND = "
                                   + json.dumps(words, ensure_ascii=False) + ";\n", encoding="utf-8")
-    cards = "".join(f'<a href="#{KEY[p]}" {colours(p)}>{sign(p)}<span><b>{p.replace("Follow the ", "<i>Follow the </i>", 1)}</b><small>{len(L)} lessons</small></span></a>\n' for p, _, L in PATHS if L)
-    body = "".join(f'<section id="{KEY[p]}" {colours(p)}><div class="head">{sign(p)}<div><h2>{p}</h2>\n<p>{d}</p></div><p class="count">{len(L)} lessons</p></div>\n<ol class="path">\n' + "\n".join(
+    cards = "".join(f'<a href="#{KEY[p]}" {colours(p)}>{lit(p)}<span><b>{p.replace("Follow the ", "<i>Follow the </i>", 1)}</b><small>{len(L)} lessons</small></span></a>\n' for p, _, L in PATHS if L)
+    body = "".join(f'<section id="{KEY[p]}" {colours(p)}><div class="head">{lit(p)}<div><h2>{p}</h2>\n<p>{d}</p></div><p class="count">{len(L)} lessons</p></div>\n<ol class="path">\n' + "\n".join(
         f'<li data-lesson="{s}"><svg viewBox="0 0 240 150" aria-hidden="true">{PICTURES[s]}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     courses = ('<div class="courses" role="group" aria-labelledby="courses" hidden><span id="courses">Short courses:</span>'
                + "".join(f'<button type="button" data-course="{" ".join(L)}" data-name="{name}" aria-pressed="false">{name} <small>{len(L)}<span class="hide"> lessons</span></small></button>' for name, _, L in COURSES)
@@ -237,7 +238,7 @@ def home(rows):
 {cards}</nav>
 <div>
 {body}</div></div>
-<p class="soft">Start anywhere. Each path goes from left to right. Stop before the maths and you still have the idea. A tick means you got every question in that lesson right. Your ticks, and the last lesson you opened, are kept only in your browser.</p>''', "home", ' class="home"', '<script src="lab.js"></script>\n<script src="hero.js"></script>\n')
+<p class="soft">Start anywhere. Each path goes from left to right. Stop before the maths and you still have the idea. A tick means you got every question in that lesson right. Your ticks, and the last lesson you opened, are kept only in your browser.</p>''', "home", ' class="home"', '<script src="hero.js"></script>\n')
 
 def signs():
     """The table of signs at the foot of the Words page, from the table in signs.md: sign, how to say it, meaning, lesson folder.

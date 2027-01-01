@@ -98,29 +98,63 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .bar a[aria-current] { color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; }
 .next { display: flex; justify-content: space-between; gap: 40px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 21px; }
 .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 22px; max-width: none; margin: 12px 0 24px; padding: 0; list-style: none; }
-.path svg { display: block; width: 100%; aspect-ratio: 8 / 5; background: var(--paper); border: 1px solid color-mix(in srgb, var(--p) 30%, var(--panel)); border-radius: 10px; }
-/* The pictures on the tiles (pictures.py) are drawn for these two backgrounds. */
-@media screen { :root[data-theme="dark"] .path li svg { --paper: #0c0e1e; --ink: #f4f5ff; --red: #ff6177; --cyan: #39c5e3; } }
+/* The pictures on the tiles (pictures.py, tiles/) are light in a dark room: the same dark stage on the light page, on the dark page and on paper. */
+.path li svg { --p: var(--p-dark); --paper: #090b1a; --ink: #8d95bd; --red: #ff6177; --cyan: #39c5e3; display: block; width: 100%; aspect-ratio: 8 / 5;
+  background: #090b1a radial-gradient(ellipse 72% 85% at 50% 50%, color-mix(in srgb, var(--p) 19%, #090b1a), #090b1a); border: 1px solid color-mix(in srgb, var(--p) 38%, #090b1a); border-radius: 10px; }
 .path a { display: block; border-top: 5px solid var(--p); margin-top: 12px; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); text-decoration-color: var(--p); }
 .path p { font-size: 16px; line-height: 1.45; margin: 6px 0; }
 .path .topic { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 4px 0 0; color: var(--p); }     /* the physics term, under a lesson's name */
-.hero { position: relative; display: grid; margin: 20px 0 20px; }
-.hero > * { grid-area: 1 / 1; min-width: 0; }
-.hero #hero { margin: 0; }
-.hero #hero .view { box-sizing: border-box; height: 100%; margin: 0; display: flex; flex-direction: column; justify-content: center; }
-.hero .view { padding: 0; overflow: hidden; }
-/* The picture fills the banner from edge to edge: where the words make the banner taller, the picture grows and loses a little at its left, under them. */
-@media (min-width: 901px) { .hero #hero canvas { flex: 1 0 auto; object-fit: cover; object-position: right bottom; } }
-.welcome { position: relative; z-index: 1; margin-left: 4%; width: 50%; padding: 30px 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
-.welcome > p:last-child { margin-bottom: 0; }
+/* The home banner. hero.js paints the whole scene in #hero, night on the dark page and dawn on the light one; the words lie over it, on
+   a veil (--scrim) that keeps them readable. .lit: the picture is there and spells the name; .away: the lights show a figure instead. */
+.hero { --scrim: 255 250 246; --veil: .7; --over: #131a33; --over-soft: #2c3553; position: relative; height: 420px; margin: 20px 0; overflow: hidden; border: 1px solid var(--edge); border-radius: 10px;
+  background: linear-gradient(#c6dbf1, #e9eef2 55%, #f9d9bd); touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+@media screen { :root[data-theme="dark"] .hero, .hero[data-sky="night"] { --scrim: 5 9 22; --veil: .62; --over: #f3f7ff; --over-soft: #c9d4ea; background: linear-gradient(#050819, #0e1d3e 55%, #43235a); } }
+#hero { position: absolute; inset: 0; z-index: 0; }
+#hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.hero-tools button { font-size: 14px; padding: 4px 11px; }
+.hero-cap { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 204px); margin: 0; padding: 2px 8px; border-radius: 5px; font-size: 14px; color: var(--over); background: rgb(var(--scrim) / .6); pointer-events: none; }
+.hero-cap:empty { display: none; }
+.hero-name { margin-left: 14px; font-weight: 700; color: var(--over); white-space: nowrap; opacity: 0; transition: opacity .8s; }
+.hero.away .hero-name { opacity: 1; }
+/* A ring in two tones shows on every part of the scene. */
+.hero a:focus-visible, .hero button:focus-visible { outline: 3px solid var(--over); outline-offset: 2px; box-shadow: 0 0 0 2px rgb(var(--scrim)); }
+.welcome { position: absolute; z-index: 1; left: 0; bottom: 0; width: 62%; padding: 40px 28px 22px; pointer-events: none; color: var(--over); text-shadow: 0 0 10px rgb(var(--scrim) / .85); }
+.welcome::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: 125%; background: linear-gradient(90deg, rgb(var(--scrim) / var(--veil)) 78%, rgb(var(--scrim) / 0));
+  -webkit-mask-image: linear-gradient(transparent, #000 34px); mask-image: linear-gradient(transparent, #000 34px); }
 .welcome h1 { font-size: clamp(38px, 4.6vw, 68px); margin: 0 0 14px; }
-.welcome .sub { font-size: clamp(20px, 2vw, 28px); font-weight: 600; margin: -8px 0 14px; }
-.go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; }
+@media screen { .hero.lit h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }      /* the lights spell it; still there for screen readers */
+.welcome .sub { font-size: 16px; line-height: 1.4; margin: 0 0 6px; color: var(--over-soft); }
+.welcome .lead { font-size: 18px; line-height: 1.4; margin: 0 0 16px; }
+.welcome > p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; max-width: none; margin: 0; }
+.go { pointer-events: auto; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #ffd166; color: #14162b; font-weight: 600; text-decoration: none; text-shadow: none; }
 .go:hover { background: #ffe09a; }
-.welcome > p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-.goon { pointer-events: auto; color: var(--ink); text-underline-offset: 4px; }
-.hero .panel { position: absolute; right: 16px; top: 12px; margin: 0; padding: 0; background: none; border: 0; }
-.hero .view:has(+ .panel) { border-radius: 10px; }
+.goon { pointer-events: auto; color: var(--over); text-underline-offset: 4px; }
+/* A phone: the lights, then the words, then the land. */
+@media (max-width: 720px) {
+  .hero { height: auto; }
+  .welcome { position: relative; width: auto; padding: 28px 18px; }
+  .hero.lit .welcome { padding: 270px 18px 150px; }
+  .welcome::before { width: 100%; background: rgb(var(--scrim) / .5); }
+  .hero.lit .welcome::before { top: 246px; bottom: 126px; -webkit-mask-image: linear-gradient(transparent, #000 24px calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 24px calc(100% - 24px), transparent); }
+  .welcome .lead { font-size: 17px; }
+  .welcome .sub { position: relative; }      /* the small name sits at the end of the line, so that it never breaks it */
+  .hero-name { position: absolute; right: 0; top: 0; margin: 0; font-size: 14px; }
+  .hero-cap { top: auto; bottom: calc(100% - 267px); left: 10px; max-width: calc(100% - 20px); font-size: 13px; }      /* held at its lower edge: a second line goes up, never over the words */
+}
+/* Every background but "now" (data-back, see hero.js; without it: "calm"): the words keep below the figures, and on a phone two lines of caption fit between them. */
+@media screen and (min-width: 721px) {
+  .hero.lit:not([data-back="now"]) .welcome { width: min(100%, max(62%, 680px)); padding-top: 14px; }
+  .hero.lit:not([data-back="now"]) .welcome::before { -webkit-mask-image: linear-gradient(transparent, #000 14px); mask-image: linear-gradient(transparent, #000 14px); }
+}
+@media screen and (max-width: 720px) {
+  .hero.lit:not([data-back="now"]) .welcome { padding-top: 300px; }
+  .hero.lit:not([data-back="now"]) .welcome::before { top: 274px; }
+  .hero:not([data-back="now"]) .hero-cap { bottom: calc(100% - 293px); }
+}
+.hero[data-back="quiet"] .welcome::before { opacity: .6; }
+.hero[data-back="plain"] .welcome::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hero-name { transition: none; } }
 /* The home page: the list of paths stays in view at the left, the chosen path's panel is at the right. */
 /* The short courses, one quiet line under the search box. */
 #every { font-size: 14px; padding: 3px 9px; margin-left: 8px; }
@@ -144,6 +178,12 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .head h2 { margin: 0; font-size: 28px; }
 .head p { margin: 0; font-size: 16px; }
 .head .count { margin-left: auto; font-weight: 600; color: var(--p); white-space: nowrap; }
+/* The signs on the home page glow on small dark discs. The halo is the sign once more, underneath, with wide faint lines. */
+.home .cards .sign, .home .head .sign { color: var(--p-dark); border-radius: 50%; overflow: visible; background: radial-gradient(circle, color-mix(in srgb, var(--p-dark) 30%, #090b1a), #090b1a 72%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-dark) 38%, #090b1a); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.home .cards .sign { width: 34px; height: 34px; padding: 7px; }
+.home .head .sign { padding: 8px; }
+.home .sign .halo { opacity: .26; }
+.home .sign .halo * { stroke: currentColor; stroke-width: 9px; }
 .path li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 .path li.done a::before { content: "✓ "; color: var(--p); }
 [hidden] { display: none !important; }
@@ -247,8 +287,7 @@ footer p { max-width: none; }
 @media (min-width: 901px) and (max-height: 800px) { body[data-lesson] .bar { padding-block: 5px; } .name { margin: 6px 0 2px; } .name h1 { font-size: 38px; } .open > .fig .view { padding-block: 4px; } .open > .fig .row { margin: 5px 0; } .open > .fig .row:first-child { margin-top: 0; } .open > .fig .panel { padding: 3px 14px 5px; margin-bottom: 5px; } .open > .fig .sliders { row-gap: 0; } .open > .fig .panel input[type="range"] { height: 24px; } .open > .fig .buttons { margin-top: 2px; } .open > .fig .panel button { padding-block: 2px; } }
 @media (max-width: 900px) { .name .soft { margin-left: 0; flex-basis: 100%; } }     /* on a phone: title, physics name, minutes */
 @media (max-width: 900px) { .two:has(> .fig), .open { grid-template-columns: minmax(0, 1fr); gap: 0; } .two:has(> .fig) { gap: 24px; } .open > *, .open > .fig { grid-column: 1; grid-row: auto; } .open > .fig { margin-bottom: 20px; } .open h2 { margin: 20px 0 10px; } .two, .start, .open { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-@media (max-width: 900px) { .hero { display: block; } .welcome { position: static; width: auto; margin: 0 0 20px; padding: 0; } .hero #hero .view { height: auto; display: block; } .hero .panel { top: auto; bottom: 14px; right: auto; left: 14px; } }
-@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .hero .view canvas { width: 230%; margin-left: -130%; } .hero .view::before { content: none; } h2 { margin-top: 52px; }
+@media (max-width: 640px) { .path { grid-template-columns: 1fr 1fr; gap: 24px 14px; } h2 { margin-top: 52px; }
   .view { overflow-x: auto; padding: 14px; } .view canvas { width: 640px; } .view::before { content: "Slide the picture sideways, or turn your phone."; position: sticky; left: 0; display: block; width: max-content; font-size: 14px; color: var(--soft); }
   .view.two-up canvas { width: 100%; } .view.two-up::before { content: none; }      /* the kit shows these in two parts, one above the other */
   .panel { padding-inline: 14px; } .sliders { grid-template-columns: minmax(0, 1fr); } .slider { grid-template-columns: minmax(0, 1fr) var(--val); grid-template-areas: "name value" "slider slider"; } .slider > label { grid-area: name; } .slider > .val { grid-area: value; } .slider > input { grid-area: slider; } input[type="range"] { height: 36px; } .next { flex-direction: column; gap: 16px; } }
@@ -256,7 +295,7 @@ footer p { max-width: none; }
 @media (min-width: 901px) { .all { grid-template-columns: 304px minmax(0, 1fr); } .cards { gap: 4px; grid-template-columns: minmax(0, 1fr); } .cards a { padding: 6px 12px; gap: 12px; border-radius: 10px; } .cards .sign { width: 26px; height: 26px; }
   .cards a > span { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .cards b { font-size: 16px; white-space: nowrap; } .cards small { white-space: nowrap; } }
 @media (min-width: 860px) { .paths summary { padding-block: 5px; } }      /* and in the menu */
-@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .hero .view, .go, .goon, .search, .courses, .cards, footer, .view::before, .hero #hero { display: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; } }
+@media print { .view { background: none; padding: 0; } .bar, .skip, .row, .panel, .next, .go, .goon, .search, .courses, .cards, footer, .view::before, #hero, .hero-name, .welcome::before { display: none; } .hero, .hero.lit { height: auto; border: 0; background: none; } .welcome, .hero.lit .welcome { position: static; width: auto; padding: 0; color: var(--ink); text-shadow: none; } .all { display: block; } .head { break-inside: avoid; break-after: avoid; } .path svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .path li { break-inside: avoid; } body { font-size: 11pt; } main { padding: 0; } h2 { margin-top: 24pt; } details, canvas, .goals { break-inside: avoid; } details { background: none; border: 1px solid #999; } }
 /* the picture of a home project, under its title */
 .project { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 0 16px; }
 @media print { h2:has(+ .project) { break-after: avoid; } .project { break-inside: avoid; break-before: avoid; } }

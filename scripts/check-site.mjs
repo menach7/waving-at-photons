@@ -3,7 +3,7 @@
 //   node scripts/check-site.mjs              links, double words, a picture for every project, one start button to a figure
 //   node scripts/check-site.mjs --browser    also opens every page: errors in the console, the menu in one row, no sideways
 //                                            scroll on a phone, a name for every slider, typed values kept to the range,
-//                                            something drawn in the banner at once
+//                                            something drawn in the banner at once, and each of its figures
 //
 // Run python3 build.py first. The browser part needs Node 22 or later and a Chrome, Chromium or Edge (or Playwright's
 // Chromium, if that package is there). Set CHROME to the program's path if it is somewhere else.
@@ -130,8 +130,18 @@ async function inBrowser(program) {
         const done = new Promise((r) => { loaded = r; });
         await send("Page.navigate", { url: `${base}/${page}` }); await done;
         if (page === "index.html") {
-          const drawn = await run(`(() => { const c = document.querySelector("#hero canvas"); if (!c || !c.width) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 20) n++; return n; })()`);
-          if (!(drawn > 500)) wrong(page, "nothing is drawn in the banner when the page has loaded");
+          // The sky fills the canvas, so what counts is the points that differ clearly from the left end of their row.
+          const drawn = await run(`(() => { const c = document.querySelector(".hero.lit #hero canvas"); if (!c || !c.width) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, row = 4 * c.width; let n = 0; for (let i = 0; i < d.length; i += 4) { const j = i - i % row; if (Math.abs(d[i] - d[j]) + Math.abs(d[i + 1] - d[j + 1]) + Math.abs(d[i + 2] - d[j + 2]) > 60) n++; } return n; })()`);
+          if (!(drawn > 5000)) wrong(page, "nothing is drawn in the banner when the page has loaded");
+          // Every background, then every figure, asked for as a page would. A figure that fails writes an error to the console, which is looked at below.
+          const order = await run(`(async () => {
+            const box = document.querySelector(".hero"), keys = JSON.parse(box.dataset.figures ?? "[]").map((f) => f.key), pause = () => new Promise((r) => setTimeout(r, 40));
+            for (const back of ["now", "quiet", "plain", "calm"]) { box.dataset.back = back; await pause(); }
+            box.removeAttribute("data-back"); await pause();
+            for (const key of keys) { box.dispatchEvent(new CustomEvent("hero-show", { detail: key })); await pause(); if (!box.classList.contains("lit") || box.classList.contains("away") !== (key !== "title")) return "failed at " + key; }
+            return keys.join(" ");
+          })()`);
+          if (!order.startsWith("title hand ") || new Set(order.split(" ")).size !== 37) wrong(page, `the figures of the banner: 37 expected, the name and the hand first, got: ${order}`);
         }
         await sleep(150);
         for (const w of [1024, 900]) {

@@ -10,7 +10,8 @@ A mistake or an unclear sentence? Open an issue and say which lesson and what is
 | `lessons/<name>/figure.js` | The pictures, drawn with the kit in `lab.js` (its options are listed at the top) |
 | `parts.js` | Parts of a set-up that several figures draw (a battery, a frame with lines). Loaded only where a figure uses `Lab.parts` |
 | `paths.py` | The paths, each with its colour and sign, and their lessons in order with one line for each |
-| `pictures.py` | One picture for each lesson, for its tile on the home page |
+| `pictures.py`, `tiles/` | One picture for each lesson, for its tile on the home page |
+| `hero.js` | The banner of the home page: lights that spell the name, then a waving hand and 35 other figures, over a land of waves. The order of the figures, the backgrounds (`data-back`) and the first formulas are near the top; `check.py` tests the order and those formulas |
 | `project_pictures.py` | One picture for each project in `projects.md`, shown under its title |
 | `words.md` | The word list: one line for each word. See **Words** below |
 | `problems.md`, `projects.md`, `teach.md`, `about.md` | Four of the pages. The list of small experiments is collected from the **Do:** lines of the lessons |
@@ -42,7 +43,7 @@ node scripts/check-site.mjs
 node scripts/check-site.mjs --browser
 ```
 
-The first looks for broken links inside the site, a word written twice, a project without its picture and a figure with two start buttons. The second also opens every page in Chrome, Chromium or Edge: errors in the console, the menu in one row, no sideways scroll on a phone, a name for every slider, typed values kept to the range, and the first picture drawn at once. It says so if it finds no browser.
+The first looks for broken links inside the site, a word written twice, a project without its picture and a figure with two start buttons. The second also opens every page in Chrome, Chromium or Edge: errors in the console, the menu in one row, no sideways scroll on a phone, a name for every slider, typed values kept to the range, and the home page banner drawn at once, with each of its figures. It says so if it finds no browser.
 
 ## Rules for a lesson
 
@@ -64,16 +65,12 @@ The first looks for broken links inside the site, a word written twice, a projec
 
 ## A lesson's picture
 
-A new lesson needs its folder in `paths.py` and a picture in `pictures.py`; the build stops without the picture. It is the inside of an `<svg viewBox="0 0 240 150">`, added at the end of the file, and a few shapes are enough:
-
-```python
-PICTURES["my-lesson"] = '<circle cx="120" cy="75" r="45" fill="var(--p)"/><path d="M20 135H220" stroke="var(--ink)" stroke-width="4"/>'
-```
+A new lesson needs its folder in `paths.py` and a picture in `tiles/<its path>.py`; the build stops without the picture. It is the inside of an `<svg viewBox="0 0 240 150">`, drawn with the helpers in `tiles/kit.py`. The style and an example are in `notes/kit.md`.
 
 - Show one thing seen in the lesson, large. No words or labels. The tile is small, so draw lines at least 3 wide.
-- Colours: `var(--p)` is the path's colour, `var(--ink)` apparatus, `var(--cyan)` glass or a second thing, `var(--red)` a third, `var(--paper)` the background. A fixed colour is only for a thing that has one, such as a rainbow or the ground.
+- Every tile is a dark stage, on the light page and on the dark one. Only light and particles glow.
 - An `id` inside it starts with the lesson's folder name.
-- Keep it under 12 kB, and look at it on the light page and on the dark one.
+- Keep it under 14 kB.
 
 ## A new path
 
