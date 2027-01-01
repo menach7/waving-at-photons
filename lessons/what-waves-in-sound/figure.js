@@ -17,7 +17,7 @@
   const SITE = [
     { S: [62, 372], R: [338, 172], frame: [300, 248], quake: "quake" },
     { S: [62, 352], R: [338, 282], frame: [296, 282], quake: "bang under water" },
-    { S: [66, 232], R: [338, 352], frame: [268, 318], quake: "bang" },
+    { S: [66, 232], R: [302, 350], frame: [268, 318], quake: "bang" },
   ];
   const star = (k, x, y) => k.area(Array.from({ length: 16 }, (_, i) => { const r = i % 2 ? 7 : 17, a = i * Math.PI / 8; return [x + r * Math.cos(a), y + r * Math.sin(a)]; }), k.red, 1);
   const house = (k, x, y) => {                                              // x: left side, y: the ground it stands on
@@ -42,7 +42,7 @@
     star(k, sx, sy); k.box(14, sy + 24, source.length * 10 + 12, 26, k.paper, 0.85); k.text(source, 20, sy + 43, { c: k.ink, bold: true, size: 18 });
     if (s.m === 0) { house(k, 300, top); k.text("house", 335, top - 76, { align: "center", c: k.soft, size: 18 }); }
     else if (s.m === 1) { const hull = [[300, 160], [384, 160], [370, 180], [314, 180]]; k.area(hull, k.paper); k.line([...hull, hull[0]], k.ink, 2.5); k.line([[342, 160], [342, 128], [370, 150], [342, 150]], k.ink, 2.5); k.line([[rx, 180], [rx, ry]], k.ink, 2); k.dot(rx, ry, 9, k.ink); k.text("boat", 342, 116, { align: "center", c: k.soft, size: 18 }); k.text("microphone", rx + 6, ry + 58, { align: "right", c: k.soft, size: 18 }); }
-    else { house(k, 320, 380); k.line([[rx - 36, 380], [rx - 36, 352]], k.ink, 2); k.dot(rx - 36, 350, 8, k.ink); k.text("microphone", rx - 30, 406, { align: "center", c: k.soft, size: 18 }); }
+    else { house(k, 320, 380); k.line([[rx, 380], [rx, ry + 2]], k.ink, 2); k.dot(rx, ry, 8, k.ink); k.text("microphone", rx + 6, 406, { align: "center", c: k.soft, size: 18 }); }
     k.text(["the ground, cut open", "the sea, cut open", "the air"][s.m], 16, region[1] + region[3] + 26, { c: k.soft, size: 18 });
     /* the recorder: a line on paper, flat until the wave arrives */
     const x0 = 24, y0 = 62, wide = 262, span = 10, arrive = v ? Math.hypot(rx - sx, ry - sy) / v : Infinity, A = s.w ? 26 : 13;

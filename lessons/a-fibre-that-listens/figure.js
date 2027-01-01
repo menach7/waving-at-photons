@@ -35,8 +35,8 @@
       if (s.src === 0) {                                          // walker
         const st = sp ? Math.sin(2 * Math.PI * tau / 1.1) * 9 : 0;
         k.dot(xs, gy - 52, 9, k.ink); k.line([[xs, gy - 44], [xs, gy - 22], [xs - st, gy]], k.ink, 3); k.line([[xs, gy - 22], [xs + st, gy]], k.ink, 3); k.line([[xs - 9, gy - 30], [xs, gy - 38], [xs + 9, gy - 30]], k.ink, 3);
-      } else if (s.src === 1) {                                   // train, 100 m long
-        for (let i = 0; i < 3; i++) { const x = xs - 33 + i * 23; k.box(x, gy - 30, 20, 22, k.violet, 0.9); k.dot(x + 5, gy - 5, 4, k.ink); k.dot(x + 15, gy - 5, 4, k.ink); }
+      } else if (s.src === 1) {                                   // train, 100 m long (33 px), its front at the source's place, as in the record
+        for (let i = 0; i < 2; i++) { const x = xs - 33 + i * 17.5; k.box(x, gy - 22, 15.5, 15, k.violet, 0.9); k.dot(x + 4, gy - 4, 3, k.ink); k.dot(x + 11.5, gy - 4, 3, k.ink); }
       } else {                                                    // digging machine
         const hit = src.shake(tau) !== 0 && (tau % 1.2) < 0.45;
         k.box(xs - 40, gy - 30, 34, 20, k.gold, 0.95); k.box(xs - 34, gy - 46, 16, 18, k.gold, 0.75); k.line([[xs - 42, gy - 5], [xs - 4, gy - 5]], k.ink, 9);

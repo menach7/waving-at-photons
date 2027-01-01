@@ -55,7 +55,7 @@
       k.box(0, 412, 900, 58, k.wash); k.text(s.k && s.th === 180 ? "calculated: no atoms reach the third magnet" : "calculated" + (s.k ? " at magnet 3: " : ": ") + (100 * chance(s)).toFixed(0) + "% up, " + (100 - 100 * chance(s)).toFixed(0) + "% down", 24, 448, { bold: true }); k.text(n + (n === 1 ? " atom counted" : " atoms counted"), 876, 448, { align: "right" });
     } });
 
-  Lab("fig2", { h: 420, label: "The chance of each answer against the angle",
+  Lab("fig2", { h: 420, label: "The average answer against the angle, and how many of 100 atoms say up or down",
     say: (s) => "At " + s.th + " degrees, " + (100 * chance(s)).toFixed(0) + " percent say up and " + (100 - 100 * chance(s)).toFixed(0) + " percent say down. The average is " + Math.cos(s.th * Math.PI / 180).toFixed(2) + ".",
     find: [["Find the angle where the average is zero.", (s) => s.th === 90], ["Find where nine in ten say “up”.", (s) => Math.abs(chance(s) - 0.9) < 0.012]],
     controls: [{ name: "th", label: "Second magnet turned by", min: 0, max: 180, step: 1, value: 60, show: (v) => v + "°" }],

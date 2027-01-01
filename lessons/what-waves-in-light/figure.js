@@ -27,7 +27,7 @@
       const cx = 330, cy = 240, N = 20, span = 2.4, now = where(s, s.t), M = 170;
       k.g.save(); k.g.beginPath(); k.g.rect(0, 0, 660, 480); k.g.clip();
       for (let i = 0; i < N; i++) { const th = T * (i + 0.5) / N, c0 = Math.cos(th), pts = []; for (let j = 0; j <= M; j++) { const q = span * j / M, t = s.t - q, y = where(s, t), b = (where(s, t + 0.004) - where(s, t - 0.004)) / 0.008 / C, c = (c0 + b) / (1 + b * c0), n = Math.sqrt(Math.max(0, 1 - c * c)) * Math.sign(Math.sin(th)); pts.push([cx + C * q * n, cy - y - C * q * c]); } k.line(pts, k.violet, 2.5); }
-      if (s.k === 1) s.p.forEach(([t0]) => { const r = C * (s.t - t0); if (r > 0 && r < 520) k.ring(cx, cy, r, k.gold, 1.5, [6, 8]); });
+      if (s.k === 1) s.p.forEach(([t0, d]) => { const r = C * (s.t - t0); if (r > 0 && r < 520) k.ring(cx, cy + d * STEP / 2, r, k.gold, 1.5, [6, 8]); });      // round the place where that push began
       k.g.restore(); k.dot(cx, cy - now, 13, k.red); k.text("+", cx, cy - now + 7, { align: "center", bold: true, c: k.paper });
       k.box(660, 0, 240, 480, k.wash); k.text("light sent each way", 780, 60, { align: "center", size: 18, c: k.soft });
       const g = s.k ? 92 * (s.k === 2 ? 0.45 + 0.55 * s.f : 0.8) : 0; k.line([[780, 130], [780, 350]], k.line_, 2); k.area(Array.from({ length: 181 }, (_, i) => { const a = i * T / 180, r = g * Math.sin(a) ** 2; return [780 + r * Math.sin(a), 240 - r * Math.cos(a)]; }), k.gold, 0.5); k.text(s.k ? "none up or down," : "none", 780, 400, { align: "center" }); if (s.k) k.text("most to the sides", 780, 426, { align: "center" });

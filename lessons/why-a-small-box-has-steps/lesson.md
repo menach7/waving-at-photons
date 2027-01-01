@@ -104,7 +104,7 @@ $$\psi_n=\sqrt{\frac2L}\,\sin\frac{n\pi x}{L}.$$
 
 For two different steps $n$ and $j$, use $2\sin a\sin b=\cos(a-b)-\cos(a+b)$:
 $$\int_0^L\psi_n\psi_j\,dx=\frac1L\int_0^L\left[\cos\frac{(n-j)\pi x}{L}-\cos\frac{(n+j)\pi x}{L}\right]dx=0 .$$
-Each term is a sine that vanishes at both ends. This is why an electron on one step has no chance of being found on another.
+Each term integrates to a sine that vanishes at both ends. This is why an electron on one step has no chance of being found on another.
 
 ### 6. Why it cannot sit still
 

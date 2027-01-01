@@ -65,7 +65,7 @@
         p.curve((u) => peak(s) * Math.cos(s.th + u * TAU * s.n / SLOW), k.violet); k.dot(p.X(0), p.Y(peak(s) * q.emf), 8, k.violet);
         k.box(0, 610, 900, 48, k.wash); k.text(s.lamp ? "you must push: up to " + (K * peak(s) / (R + RL) * 1000).toFixed(1) + " mN m" : "no current: the coil turns freely", 24, 641, { bold: true });
       } else {
-        const p = k.plot({ x: 90, y: 422, w: 790, h: 124, xr: [-6, 0], yr: [0, 7], xl: "time (s), slowed down", yl: "volts (dashed: battery)", xt: [-6, -4, -2, 0], yt: [0, 2, 4, 6] }), I = (s.V - K * s.w) / R;
+        const p = k.plot({ x: 90, y: 422, w: 790, h: 124, xr: [-6, 0], yr: [0, 7], xl: "time (s)", yl: "volts (dashed: battery)", xt: [-6, -4, -2, 0], yt: [0, 2, 4, 6] }), I = (s.V - K * s.w) / R;
         k.line([[p.X(-6), p.Y(s.V)], [p.X(0), p.Y(s.V)]], k.ink, 2, [9, 7]); if (s.h.length > 1) k.line(s.h.map(([t, v]) => [p.X(t - s.t), p.Y(v)]), k.violet, 3.5); k.dot(p.X(0), p.Y(K * s.w), 8, k.violet);
         k.box(0, 610, 900, 48, k.wash); k.text("back voltage " + (K * s.w).toFixed(1) + " V,  current " + I.toFixed(2).replace("-", "−") + " A", 24, 641, { bold: true });
       }

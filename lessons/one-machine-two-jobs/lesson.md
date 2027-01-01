@@ -20,7 +20,7 @@ A wire that carries a current in a magnetic field is pushed. A wire that is move
 ::: fig
 <div id="fig1"></div>
 
-[Shown slowed down 40 times. A coil turns between the two poles of a magnet. Only the two long sides matter. By hand, the curve and the numbers are those of this coil. With the battery they are those of a motor with many coils, where the back voltage stays steady. Drag to look from another side.]{.soft}
+[The turning is shown slowed down 40 times. By hand, so is the curve; with the battery, the curve runs in real time. A coil turns between the two poles of a magnet. Only the two long sides matter. By hand, the curve and the numbers are those of this coil. With the battery they are those of a motor with many coils, where the back voltage stays steady. Drag to look from another side.]{.soft}
 :::
 
 ::: txt

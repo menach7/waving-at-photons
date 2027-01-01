@@ -51,7 +51,7 @@
       for (const i of at) k.dot(p.X(30 * i), p.Y(V[i]), 5, k.ink);
       k.ring(p.X(1500), p.Y(V[50]), 13, k.ink, 2);
       /* ---- the three places ---- */
-      const mean = (V[40] + V[60]) / 2, d = V[50] - mean, lift = Math.max(-1, Math.min(1, d / 0.08)), front = [...V.slice(40, 61)].some((v, i, q) => i && Math.abs(v - q[i - 1]) > 0.1), strong = Math.abs(lift) > 0.12;
+      const mean = (V[40] + V[60]) / 2, d = V[50] - mean, lift = Math.max(-1, Math.min(1, d / 0.03)), front = [...V.slice(40, 61)].some((v, i, q) => i && Math.abs(v - q[i - 1]) > 0.1), strong = Math.abs(d) > 0.0096;      // strong: the dot is then at least 19 px off the line, so the arrow (12 px from the dot) has room and points to the line
       k.box(625, 172, 260, 286, k.paper); k.line([[625, 172], [885, 172], [885, 458], [625, 458], [625, 172]], k.ink, 2);
       k.text("at 1200, 1500, 1800 km", 755, 196, { align: "center", bold: true, size: 16 });
       const yA = 300, yB = 300 - 62 * lift;      // the middle one drawn above or below the line between its neighbours, much enlarged

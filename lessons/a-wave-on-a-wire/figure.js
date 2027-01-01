@@ -42,7 +42,7 @@
         k.line([[px - dx, py - dy], [px + dx, py + dy]], k.soft, 3); k.dot(px + dx, py + dy, 4, RED); k.dot(px - dx, py - dy, 4, CYAN);
       }
       const gap = 36 / e;                                                              // the more the insulation can give, the more charge a length holds
-      for (let px = 446; px < Math.min(F, 820); px += gap) { k.text("+", px, mid + 6, { align: "center", bold: true, size: 17 }); k.text("−", px, mid - 77, { align: "center", bold: true, size: 17, c: k.paper }); k.text("−", px, mid + 89, { align: "center", bold: true, size: 17, c: k.paper }); }
+      for (let px = 446, i = 0; px < Math.min(F, 820); px += gap, i++) { k.text("+", px, mid + 6, { align: "center", bold: true, size: 17 }); k.text("−", px, i % 2 ? mid + 89 : mid - 77, { align: "center", bold: true, size: 17, c: k.paper }); }      // one minus for each plus, above and below in turn
       for (let px = 472; px < Math.min(F, 820); px += 36) { k.arrow(px, mid - 15, px, mid - 72, CYAN, 2); k.arrow(px, mid + 15, px, mid + 72, CYAN, 2); }
       if (x > 0 && !there) { k.line([[F, mid - 92], [F, mid + 92]], RED, 3, [6, 5]); k.arrow(F, mid + 108, F + 56, mid + 108, RED, 4); k.text("front", F - 8, mid + 114, { align: "right", bold: true, size: 16 }); }
       k.text("shield", 446, 66, { size: 15 }); k.text("core", 834, mid + 5, { size: 15 }); k.text("arrows: electric field", 862, 66, { align: "right", size: 15 });
