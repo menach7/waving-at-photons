@@ -91,7 +91,7 @@ One pump photon can give at most one signal photon, which has less energy. So at
 
 A box with gain $G$ adds $F\,G\,hf$ watts of noise for each hertz. $F$ is its *noise figure*, and $hf$ is the energy of one photon. Even the best possible box with a large gain has $F=2$ (3 dB). In a band 0.1 nm wide, after $N$ boxes, the signal stands above the noise by about, in dB,
 $$58+P-F-\text{loss}-10\log_{10}N.$$
-Here all is in dB: $P$ is the power of one colour in dBm (0 dBm is 1 mW), $F$ the noise figure, and the loss is that of one stretch. The 58 is there because $hf$ in a band 0.1 nm wide is 58 dB below 1 mW. With $P=0$ and $F=5$ dB (3.2 times): 23 dB at a spacing of 40 km, 18 dB at 80, 5 dB at 160.
+Here all is in dB: $P$ is the power of one colour as it leaves each box, in dBm (0 dBm is 1 mW), $F$ the noise figure, and the loss is that of one stretch. The 58 is there because $hf$ for each hertz, added up over a band 0.1 nm wide at 1550 nm, is 58 dB below 1 mW. With $P=0$ and $F=5$ dB (3.2 times): 23 dB at a spacing of 40 km, 18 dB at 80, 5 dB at 160.
 :::
 :::::
 

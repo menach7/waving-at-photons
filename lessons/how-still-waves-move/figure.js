@@ -44,7 +44,7 @@
 
   const n0 = 15, w1 = 2 * Math.PI / 4 / (2 * n0), M = 300;
   Lab("fig2", { h: 326, foot: true, animate: true, label: "A lump made of many steps bouncing in a box",
-    say: (s) => s.n < 0.15 ? "Only step 15 is in the mix. The chance stands still, spread over the whole box." : (s.n < 0.4 ?"Hardly more than one step is in the mix. " : "About " + Math.round(4 * s.n) + " steps are mixed. ") + (s.n < 0.6 ? "The electron is a blur over the whole box." : "A lump about " + (100 / (2 * Math.PI * s.n) * 2).toFixed(0) + " percent of the box wide runs to and fro, spreads, and much later comes together again."),
+    say: (s) => s.n < 0.15 ? "Only step 15 is in the mix. The chance stands still, spread over the whole box." : (s.n < 0.4 ?"Hardly more than one step is in the mix. " : "About " + Math.round(4 * s.n) + " steps are mixed, those nearest to 15 most strongly. ") + (s.n < 0.95 ? "The electron is a blur over the whole box." : "A lump about " + (100 / (2 * Math.PI * s.n) * 4).toFixed(0) + " percent of the box wide runs to and fro, spreads, and much later comes together again."),
     find: [["Make a lump you can follow with your eyes.", (s) => s.n >= 2], ["Let it blur, and wait a minute for a lump to come back.", (s) => s.n >= 1.5 && s.time > 58]],
     controls: [{ name: "n", label: "Spread of steps", min: 0, max: 4, step: 0.1, value: 0, show: (v) => "± " + v.toFixed(1) }],
     init(s) { s.time = 0; }, step(s, dt) { s.time += dt; }, change(s) { s.time = 0; const c = []; let sum = 0; for (let n = 1; n <= 32; n++) { const g = s.n < 0.05 ? +(n === n0) : Math.exp(-(((n - n0) / 2 / s.n) ** 2)); c.push(g); sum += g * g; } s.c = c.map((g) => g / Math.sqrt(sum)); },

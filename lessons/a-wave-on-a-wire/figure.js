@@ -7,7 +7,7 @@
   const arrive = (m) => LEN / speed(m) * 1e9;                                      // nanoseconds
 
   Lab("fig1", { h: 589, foot: true, label: "A battery, a switch, twenty metres of cable and a resistor; the cable cut open where the front is; and the front's place along the cable",
-    say: (s) => { const x = speed(+s.m) * s.t * 1e-9; return insulation[+s.m].name + " insulation, " + s.t + " nanoseconds after closing the switch: " + (s.t >= Math.round(arrive(+s.m)) ? "the front has reached the far end." : "the front is " + x.toFixed(1) + " metres along."); },
+    say: (s) => { const x = speed(+s.m) * s.t * 1e-9; return insulation[+s.m].name + " insulation, " + (+s.t === 0 ? "the switch still open: nothing yet." : s.t + " nanoseconds after closing the switch: " + (s.t >= Math.round(arrive(+s.m)) ? "the front has reached the far end." : "the front is " + x.toFixed(1) + " metres along.")); },
     find: [["With solid plastic, find the moment the far end first knows.", (s) => +s.m === 2 && +s.t >= 100 && +s.t <= 101], ["Choose the fastest insulation, and find when its front arrives.", (s) => +s.m === 0 && +s.t >= 67 && +s.t <= 69]],
     controls: [{ name: "m", label: "Insulation", options: insulation.map((x) => x.name), value: 2 },
       { name: "t", label: "Time", min: 0, max: 120, step: 1, value: 40, show: (v) => v + " ns" }],
@@ -38,7 +38,7 @@
       if (insulation[m].c) for (let i = 0; i < 24; i++) {                              // bound charges: pulled apart behind the front, together ahead of it
         const col = i % 12, up = i < 12 ? -1 : 1, px = 454 + 36 * col, py = mid + up * 44;
         if (px >= F) { k.dot(px, py, 4, k.soft); continue; }
-        const dx = 0, dy = 11 * up;
+        const dx = 0, dy = 12 * (e - 1) * up;                                          // pulled apart more where the insulation gives more
         k.line([[px - dx, py - dy], [px + dx, py + dy]], k.soft, 3); k.dot(px + dx, py + dy, 4, RED); k.dot(px - dx, py - dy, 4, CYAN);
       }
       const gap = 36 / e;                                                              // the more the insulation can give, the more charge a length holds
@@ -61,7 +61,7 @@
     draw(k, s, t) {
       ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const v = 1 / Math.sqrt(s.L * 1e-9 * s.C * 1e-12), Z = Math.sqrt(s.L * 1e-9 / (s.C * 1e-12)), at = (t * v / 2e8 * 2.6) % 12 - 1;
-      const g = k.plot({ x: 80, y: 46, w: 780, h: 180, xr: [0, 10], yr: [0, 2.4], xt: [0, 2, 4, 6, 8, 10], yt: [0, 1, 2], xl: "distance (m)", yl: "strength (1: as in a 50 Ω cable)" });
+      const g = k.plot({ x: 80, y: 46, w: 780, h: 180, xr: [0, 10], yr: [0, 2.4], xt: [0, 2, 4, 6, 8, 10], yt: [0, 1, 2], xl: "distance (m)", yl: "how many times its own size in a 50 Ω cable" });
       const bump = (x) => Math.exp(-(((x - at) / 0.7) ** 2));
       for (const [f, c, dash] of [[1, RED, null], [50 / Z, CYAN, [7, 5]]]) k.line(Array.from({ length: 401 }, (_, i) => { const x = i / 40; return [g.X(x), g.Y(f * bump(x))]; }), c, 3, dash);
       k.line([[610, 62], [640, 62]], RED, 3); k.text("voltage", 648, 68, { size: 16 }); k.line([[730, 62], [760, 62]], CYAN, 3, [7, 5]); k.text("current", 768, 68, { size: 16 });

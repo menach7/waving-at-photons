@@ -10,7 +10,7 @@ goals:
 ---
 
 ::: lead
-Stick a few layers of clear packing tape on a piece of clear plastic. Hold it in front of an LCD computer screen that shows plain white (its light already swings one way only) and look through sunglasses that are polarising. The clear tape shows colours.
+Stick a few layers of clear packing tape, at a slant, on a flat piece of glass. Hold it in front of an LCD computer screen that shows plain white (its light already swings one way only) and look through sunglasses that are polarising. The clear tape shows colours.
 :::
 
 ## See it
@@ -85,7 +85,7 @@ For red light, 633 nm: quartz, $\Delta n\approx0.009$, needs 17.6 µm for a quar
 ::: txt
 ### 2. What comes out
 
-Take the two parts along the sheet's directions, and multiply one by $e^{i\delta}$. Here $\delta=2\pi\,\Delta n\,d/\lambda$ is the delay as an angle: a whole wave is $2\pi$. For half a wave, $\delta=\pi$ and $e^{i\pi}=-1$, so that part is flipped: a swing at $\theta$ to the sheet leaves at $-\theta$, so it has turned by $2\theta$. (Turned by $120^\circ$ is the same line as turned by $60^\circ$ the other way; the figures give the smaller angle.)
+Take the two parts along the sheet's directions. Write each swing as the real part of $e^{-i\omega t}$; then falling behind multiplies it by $e^{i\delta}$. Here $\delta=2\pi\,\Delta n\,d/\lambda$ is the delay as an angle: a whole wave is $2\pi$. For half a wave, $\delta=\pi$ and $e^{i\pi}=-1$, so that part is flipped: a swing at $\theta$ to the sheet leaves at $-\theta$, so it has turned by $2\theta$. (Turned by $120^\circ$ is the same line as turned by $60^\circ$ the other way; the figures give the smaller angle.)
 
 ### 3. Back through the cube
 
@@ -172,5 +172,5 @@ $0.012\times26/0.633=0.49$ of a wave, almost exactly half. So it is a half-wave 
 
 ## Go further
 
-- **Do:** put clear packing tape, in layers at different angles, on clear plastic between a white LCD computer screen and polarising sunglasses. Tilt your head and watch the colours change.
+- **Do:** put clear packing tape, in layers at different angles, on a flat piece of glass (clear plastic can add colours of its own) between a white LCD computer screen and polarising sunglasses. Tilt your head and watch the colours change.
 - **Read:** [Polarizer](https://en.wikipedia.org/wiki/Polarizer), on Wikipedia.

@@ -36,7 +36,7 @@
       k.text(where(s), x0 - 28, (top + bot) / 2 + 6, { align: "right", bold: true, size: 20 });
       [0, 1].forEach((c) => { const x = x0 + 30 + 100 * c, y = bot + 14, share = left(s.m, c, z); k.box(x, y, 60, 30, "#55586a"); k.box(x, y, 60, 30, rgba(c, share));
         k.line([[x, y], [x + 60, y], [x + 60, y + 30], [x, y + 30], [x, y]], k.ink, 1.5); k.text(NAME[c] + " plate", x + 22 + 16 * c, bot + 82, { align: "center", c: k.soft, size: 16 });
-        k.text((100 * share < 0.05 ? "0" : few(100 * share)) + " of 100", x + 22 + 16 * c, bot + 104, { align: "center", size: 16 }); });
+        k.text((100 * share < 0.05 ? "<0.1" : few(100 * share)) + " of 100", x + 22 + 16 * c, bot + 104, { align: "center", size: 16 }); });
       if (s.m === 0) {                                             // the diver beside the plates
         const dx = x1 + 46, dy = bot + 22;
         k.dot(dx, dy - 2, 11, k.ink); k.line([[dx + 8, dy + 6], [dx + 46, dy + 22]], k.ink, 7); k.line([[dx + 46, dy + 22], [dx + 74, dy + 12]], k.ink, 4); k.line([[dx + 46, dy + 22], [dx + 70, dy + 36]], k.ink, 4);

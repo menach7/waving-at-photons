@@ -19,7 +19,7 @@ A glass fibre on a bridge can tell how much the bridge stretches, if you know wh
 ::: fig
 <div id="fig1"></div>
 
-[A press squeezes a small block, whose sides are held. Infrared light, which eyes cannot see, goes through it between two crossed filters, both set at 45° to the press. Left: the set-up. Right: a sketch of the atoms at the middle, and what the light meets there.]{.soft}
+[A press squeezes a small block, whose sides are held. Infrared light, which eyes cannot see, goes through it between two crossed filters, both set at 45° to the press. Left: the set-up. Right: a sketch of the atoms at the middle, and what the light meets there. The oval's change of shape is drawn larger still than the squeeze.]{.soft}
 :::
 
 ::: txt
@@ -98,7 +98,7 @@ $$p_{44}=\tfrac12(p_{11}-p_{12}).$$
 ::: txt
 ### 3. The block in the press
 
-A squeeze $e$ along the press, at an angle $\theta$ to a cube edge, splits the two swings by
+With the sides held, a squeeze $e$ along the press, at an angle $\theta$ to a cube edge, splits the two swings by
 $$\Delta n=\tfrac12n^3e\,\sqrt{(p_{11}-p_{12})^2\cos^{2}2\theta+(2p_{44})^2\sin^{2}2\theta}.$$
 For gallium arsenide $n=3.44$, $p_{11}=-0.165$, $p_{12}=-0.140$ and $p_{44}=-0.072$, so $2p_{44}$ is 5.8 times as large as $p_{11}-p_{12}$. With $e=0.0001$ and 2 mm of block, one swing falls behind by 102 nm at 0° and 586 nm at 45°. In glass ($n=1.45$ for this infrared light) it is 45 nm at every angle. Between 0° and 45° the crystal's egg also leans away from the press, and that too changes how much light gets through.
 
@@ -106,9 +106,9 @@ At 0° only $p_{11}-p_{12}$ counts, at 45° only $p_{44}$. In glass this is the 
 
 ### 4. The stretched fibre
 
-For silica, $p_{11}=0.121$, $p_{12}=0.270$, $p_{44}=-0.075$. For light in a telecom fibre take $n=1.468$. Stretched by 0.001 with its sides held, its index drops by 0.00019 for light swinging along and 0.00043 across. A free fibre also gets thinner, by $\nu=0.17$ times the stretch. Then light along the fibre sees $\Delta n/n=-p_e\,\varepsilon$, with
+For silica, $p_{11}=0.121$, $p_{12}=0.270$, $p_{44}=-0.075$. For light in a telecom fibre take $n=1.468$. Stretched by 0.001 with its sides held, its index drops by 0.00019 for light swinging along the fibre and 0.00043 across. A free fibre also gets thinner, by $\nu=0.17$ times the stretch. Light that runs along the fibre swings across it, and then sees $\Delta n/n=-p_e\,\varepsilon$, with
 $$p_e=\tfrac12n^2\left[p_{12}-\nu\,(p_{11}+p_{12})\right]=0.22.$$
-The colour sent back moves by $(1-p_e)\,\varepsilon=0.78\,\varepsilon$.
+The wavelength sent back grows by the share $(1-p_e)\,\varepsilon=0.78\,\varepsilon$.
 :::
 :::::
 

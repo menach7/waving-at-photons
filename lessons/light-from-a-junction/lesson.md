@@ -118,7 +118,7 @@ The best is 44%, near 1.1 eV. A real cell must also glow a little itself and can
 
 ### What this picture leaves out
 
-In silicon the top of the lower band and the bottom of the upper band belong to different $k$, so an electron cannot simply drop and give light. It needs the crystal to shake at the same time. That is why silicon makes poor lamps. It still makes good solar cells, because its gap is close to the best one. Real blue lamps also trap the electrons in very thin layers, so that they meet holes sooner.
+In silicon the top of the lower band and the bottom of the upper band belong to different momenta, and a photon carries far too little momentum to make up the difference. So an electron cannot simply drop and give light. It needs the crystal to shake at the same time. That is why silicon makes poor lamps. It still makes good solar cells, because its gap is close to the best one. Real blue lamps also trap the electrons in very thin layers, so that they meet holes sooner.
 
 ## Say it back
 

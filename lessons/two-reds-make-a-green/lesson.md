@@ -79,9 +79,9 @@ More. While little is used up, each green photon needs two infrared ones to meet
 
 Take a swing $x$ that answers a push $E$ as
 $$x=\chi_1E+\chi_2E^2.$$
-The numbers $\chi_1$ and $\chi_2$ belong to the crystal. With $E=\cos\omega t$, the second term is
-$$\chi_2\cos^2\omega t=\tfrac12\chi_2\,(1+\cos2\omega t):$$
-a steady shift, and a swing at $2\omega$.
+The numbers $\chi_1$ and $\chi_2$ belong to the crystal. With $E=A\cos\omega t$, the second term is
+$$\chi_2A^2\cos^2\omega t=\tfrac12\chi_2A^2\,(1+\cos2\omega t):$$
+a steady shift, and a swing at $2\omega$. Both grow as $A^2$, the plain swing only as $A$.
 
 In an even crystal, turning $E$ round must turn $x$ round, so $\chi_2=0$.
 :::

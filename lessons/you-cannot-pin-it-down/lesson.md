@@ -174,7 +174,7 @@ Why does the electron in hydrogen not fall into the nucleus?
 <details><summary>Worked answer</summary>
 
 $$\Delta v\ge\frac{\hbar}{2m\,\Delta x}=\frac{1.055\times10^{-34}}{2\times9.11\times10^{-31}\times5.0\times10^{-11}}=1.2\times10^6\ \text{m/s}.$$
-The energy is $\frac12m\,\Delta v^2=3.8$ eV, the right size for chemistry.
+The energy, from the speed before rounding, is $\frac12m\,\Delta v^2=3.8$ eV, the right size for chemistry.
 
 </details>
 :::

@@ -68,7 +68,7 @@
     const wave = (lag) => Array.from({ length: 397 }, (_, i) => { const x = 482 + i, through = Math.max(0, Math.min(1, (x - 590) / 180)); return [x, 336 - 40 * Math.sin(2 * Math.PI * ((x - 482) / 66 + (SLOW - lag) * through))]; });
     const waves = R / GREEN, lag = sigma >= 0 ? waves : -waves;                       // stretched: the swing along the stretch is the slower, with more waves in the block; squeezed: the other way
     k.line(wave(-lag / 2), k.red, 6); if (!s.a) k.line(wave(lag / 2), k.cyan, 2.5);      // filters along the ruler: only the one swing enters
-    k.foot("stress here: " + (Math.abs(sigma) / 1e6).toFixed(1) + " MPa", s.a ? "only one swing: it comes out unchanged" : "green comes out " + waves.toFixed(2) + " of a wave apart");
+    k.foot("stress here: " + (Math.abs(sigma) / 1e6).toFixed(1) + " MPa", s.a ? "only one swing: it keeps its direction" : "green comes out " + waves.toFixed(2) + " of a wave apart");
 
   }
 
@@ -83,11 +83,11 @@
   /* ---- fig2: one spot of the plastic ruler, three colours ---- */
   const COL = [450, 550, 650], C = STUFF[0].C;
   Lab("fig2", { h: 460, label: "How much of blue, green and red light gets through one spot as the stress grows",
-    say: (s) => { const R = late(C, s.p * 1e6); return "At " + (+s.p).toFixed(2) + " megapascals the share that gets through is " + COL.map((l, i) => ["blue ", "green ", "red "][i] + Math.round(100 * share(R, l)) + " percent").join(", ") + "."; },
+    say: (s) => { const R = late(C, s.p * 1e6); return "At " + (+s.p).toFixed(2) + " megapascals the share of the light from the first filter that gets through is " + COL.map((l, i) => ["blue ", "green ", "red "][i] + Math.round(100 * share(R, l)) + " percent").join(", ") + "."; },
     find: [["Find a stress where green is stopped but blue and red get through.", (s) => { const R = late(C, s.p * 1e6); return share(R, 550) < 0.02 && share(R, 450) > 0.15 && share(R, 650) > 0.15; }]],
     controls: [{ name: "p", label: "Stress", min: 0, max: 10, step: 0.05, value: 1, show: (v) => (+v).toFixed(2) + " MPa" }],
     draw(k, s) {
-      const p = k.plot({ x: 70, y: 50, w: 560, h: 340, xr: [0, 10], yr: [0, 1.04], xt: [0, 2, 4, 6, 8, 10], yt: [0, 0.5, 1], xl: "stress (MPa)", yl: "share that gets through" }), R = late(C, s.p * 1e6);
+      const p = k.plot({ x: 70, y: 50, w: 560, h: 340, xr: [0, 10], yr: [0, 1.04], xt: [0, 2, 4, 6, 8, 10], yt: [0, 0.5, 1], xl: "stress (MPa)", yl: "share of the first filter's light that gets through" }), R = late(C, s.p * 1e6);
       COL.forEach((l) => p.curve((v) => share(late(C, v * 1e6), l), Lab.colour(l), 3.5));
       k.line([[p.X(s.p), p.Y(0)], [p.X(s.p), p.Y(1.04)]], k.soft, 2, [6, 5]);
       COL.forEach((l) => k.dot(p.X(s.p), p.Y(share(R, l)), 9, Lab.colour(l)));

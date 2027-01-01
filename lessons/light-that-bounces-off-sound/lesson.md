@@ -20,7 +20,7 @@ A lorry rumbles past and your tea is covered in tiny ripples. Glass is never qui
 ::: fig
 <div id="fig1"></div>
 
-[Left: a dam wall with a fibre in it, and a screen showing how far the echo's pitch has moved. The screen hears all the fibre's sounds, so it always shows the one that fits the light. Right: the glass in the fibre, with just one of its sounds, which you choose, as stripes of denser and thinner glass, drawn far stronger than real. 1 µm is a thousandth of a millimetre.]{.soft}
+[Left: a dam wall with a fibre in it, and a screen showing how far the echo's pitch has moved. The screen hears all the fibre's sounds, so it always shows the one that fits the light. Right: the glass in the fibre, with just one of its sounds, which you choose, as stripes of denser and thinner glass, drawn far stronger than real. The light sent in, 1550 nm, is infrared, which no eye can see; it is drawn red. 1 µm is a thousandth of a millimetre.]{.soft}
 :::
 
 ::: txt
@@ -52,7 +52,7 @@ Lower, like a [siren](../light-switched-by-sound/index.html) going away. From a 
 
 **The sound moves, so the pitch moves.** It moves by exactly the pitch of the sound.
 
-**Stretch and warmth change the sound's speed.** Sound runs a little faster in glass that is stretched or warmed. The stripes that answer stay the same distance apart, fixed by the light, so their pitch rises, and the line on the screen moves.
+**Stretch and warmth change the sound's speed.** Sound runs a little faster in the silica glass of a fibre when it is stretched or warmed. The stripes that answer stay the same distance apart, fixed by the light, so their pitch rises, and the line on the screen moves.
 
 ::::: two
 ::: fig
@@ -95,7 +95,7 @@ So the sound in the middle of the fibre runs at $v=5811$ m/s, a little slower th
 ::: txt
 ### 3. How sharp the line is
 
-Such a sound dies away in $\tau\approx10$ ns, after about 60 µm. A short life blurs the pitch: the line is about $1/(\pi\tau)\approx30$ MHz wide.
+The height of such a sound wave falls to $1/e$, about a third, in $\tau\approx10$ ns, after about 60 µm. A short life blurs the pitch: the line is about $1/(\pi\tau)\approx30$ MHz wide.
 
 ### 4. Reading stretch and warmth
 
@@ -106,7 +106,7 @@ $$\Delta f\approx0.05\ \text{MHz}\times\varepsilon+1\ \text{MHz}\times\Delta T.$
 
 ### What this picture leaves out
 
-Both pitches come back at once, about equally strong, since warm glass hums in all directions. Sounds with wider stripes can send light sideways, out of the fibre. The echo is very weak, and its change of colour is far too small to see. The numbers differ a little from one kind of fibre to another. [A fibre that listens](../a-fibre-that-listens/index.html) follows quick shakes; this follows slow stretch and warmth. Send in much more light and it [makes its own sound](../light-that-makes-its-own-sound/index.html).
+Both pitches come back at once, about equally strong, since warm glass hums in all directions. Sounds with wider stripes can send light sideways, out of the fibre. The echo is very weak, and its change of colour is far too small to see. Stretch and warmth also change the index of the glass a little; the figure puts the whole move down to the sound's speed. The numbers differ a little from one kind of fibre to another. [A fibre that listens](../a-fibre-that-listens/index.html) follows quick shakes; this follows slow stretch and warmth. Send in much more light and it [makes its own sound](../light-that-makes-its-own-sound/index.html).
 
 ## Say it back
 

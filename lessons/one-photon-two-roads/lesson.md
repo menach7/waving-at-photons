@@ -20,7 +20,7 @@ A half-mirror, or *beam splitter*, sends half of the light one way and half the 
 ::: fig
 <div id="fig1"></div>
 
-[Red light, 633 nm, drawn in violet. The small waves show where the photon could be found, and how strongly. Each photon gives one click, never two. The chances are calculated and the clicks are drawn at random from them.]{.soft}
+[Red light, 633 nm, drawn in violet. The small waves show where the photon could be found: twice as tall means four times the chance. Each photon gives one click, never two. The chances are calculated and the clicks are drawn at random from them.]{.soft}
 :::
 
 ::: txt
@@ -72,7 +72,7 @@ Yes, for one photon in four. Closing a road lets photons arrive where none came 
 :::
 
 ::: txt
-Glass in the upper road turns the violet arrow. With equal roads (0 nm), the two arrows are in line at one detector and opposite at the other.
+Making the upper road longer turns the violet arrow. With equal roads (0 nm), the two arrows are in line at one detector and opposite at the other.
 
 **Guess first.** Let the first mirror reflect only 10% of the light. Can one detector still be silent?
 
@@ -98,7 +98,7 @@ Going through multiplies the arrow by $1/\sqrt2$. Bouncing off multiplies it by 
 
 ### 2. The two roads
 
-The upper road bounces first, then picks up a phase $\varphi$ in the glass. The lower road goes straight through first. After the first mirror:
+The upper road bounces first, then picks up a phase $\varphi$ from its extra way. The lower road goes straight through first. After the first mirror:
 $$\text{upper: }\frac{i}{\sqrt2}e^{i\varphi},\qquad\text{lower: }\frac1{\sqrt2}.$$
 An extra way $d$ turns the arrow by $\varphi=2\pi d/\lambda$. The two ordinary mirrors turn both arrows alike, so we leave them out.
 
@@ -108,7 +108,7 @@ To get to the *right*, the upper road goes through and the lower road bounces. T
 $$a_{\text{right}}=\frac i2\left(e^{i\varphi}+1\right),\qquad a_{\text{top}}=\frac12\left(1-e^{i\varphi}\right).$$
 The squares are
 $$P_{\text{right}}=\cos^2\frac\varphi2,\qquad P_{\text{top}}=\sin^2\frac\varphi2.$$
-They add up to 1 for every $\varphi$. Without the quarter turns they would not.
+They add up to 1 for every $\varphi$. Without the quarter turns they would not. (The second figure leaves out the $i$ that both arrows for the right share: it turns them alike and changes no length.)
 :::
 
 ::: txt
@@ -116,7 +116,7 @@ They add up to 1 for every $\varphi$. Without the quarter turns they would not.
 
 Now only one arrow is left. Half the photons are lost at the block. For the rest there is nothing to add: each detector gets $\left(\tfrac12\right)^2=\tfrac14$ of all photons.
 
-So a click at the top says "something is in the lower road", although that photon was not stopped by it. This is called a *measurement without touching*.
+With equal roads the top was silent before. So a click there says "something is in the lower road", although that photon was not stopped by it. This is called a *measurement without touching*.
 
 ### 5. An unequal first mirror
 

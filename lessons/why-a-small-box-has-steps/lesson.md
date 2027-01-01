@@ -50,7 +50,7 @@ They become four times as high, and the gaps between them four times as wide. A 
 
 **Walls choose the waves.** Only a whole number of half waves fits between two walls, just as on a guitar string. Every other wave cancels itself. A wave that does fit stays in place: it is a *standing wave*.
 
-**So walls choose the energies.** This is all that "quantised" means here. Nothing about the electron itself comes in steps. The box does it.
+**So walls choose the energies.** This is all that "quantised" means here. A free electron can have any energy. The box makes the steps.
 
 ### The quantum dot
 
@@ -124,11 +124,11 @@ Averaged over one wiggle, the cosine is gone and $1/L$ is left: the same everywh
 
 ### What this picture leaves out
 
-Real walls are not infinitely high. The wave then leaks a little into them, the steps sit slightly lower, and only a few of them exist. [Through the wall](../through-the-wall/index.html) follows the wave into the wall.
+Real walls are not infinitely high. The wave then leaks a little into them, the steps sit slightly lower, and their number is limited. [Through the wall](../through-the-wall/index.html) follows the wave into the wall.
 
 ## Say it back
 
-Where do the energy steps come from, if the electron itself has none?
+Where do the energy steps come from, if a free electron has none?
 
 <details><summary>One possible answer</summary>
 

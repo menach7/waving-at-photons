@@ -69,7 +69,7 @@
     name("wall with", WALL, 470); name("two slits", WALL, 492);
 
     // the detector: stronger the surer it could tell which slit
-    const on = s.D / 100, box = [[222, 98], [270, 98], [270, 128], [222, 128]];
+    const on = s.m === 2 ? s.D / 100 : 0, box = [[222, 98], [270, 98], [270, 128], [222, 128]];
     for (const q of [-1, 1]) { k.g.globalAlpha = on; k.line([[240, 128], [WALL + 6, CY + q * GAP]], k.gold, 2, [5, 5]); k.g.globalAlpha = 1; }
     k.area(box, k.paper); k.area(box, k.gold, 0.85 * on); k.line([...box, box[0]], on ? k.ink : k.soft, 2);
     k.box(on ? 204 : 186, 68, on ? 84 : 120, 24, k.paper, 0.85);             // so the waves do not run through its name
@@ -84,7 +84,7 @@
   }
 
   Lab("fig1", { h: 540, animate: true, warm: 2.4, label: "Electrons land one by one behind two slits: the set-up seen from above, and the screen seen from the front",
-    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D === 100 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are weaker." : "They gather in full stripes with empty gaps between."),
+    say: (s) => ["Only slit 1 is open", "Only slit 2 is open", "Both slits are open"][s.m] + ". " + s.dots.length + " electrons have landed. " + (s.m < 2 ? "They make one broad patch without stripes." : s.D === 100 ? "The way is known, and there are no stripes." : s.D > 40 ? "The way is partly known, and the stripes are weaker." : s.D > 10 ? "The way is known a little, and the gaps between the stripes are almost empty." : "They gather in full stripes with empty gaps between."),
     find: [["Make an empty place where one slit alone would send electrons.", (s) => s.m === 2 && s.D < 30 && s.dots.length > 200], ["Open both slits and remove the stripes completely.", (s) => s.m === 2 && s.D === 100]],
 
     controls: [{ name: "m", options: ["Slit 1", "Slit 2", "Both"], value: 0 },

@@ -134,9 +134,10 @@
       ladder(k, s);
     } });
 
+  const between = (s) => level(1, s.N, s.N, s.a) - level(0, 1, s.N, s.a);      // from the highest level of the lower band to the lowest of the upper one, as drawn; under 0 the bands overlap
   Lab("fig2", { h: 492, foot: true, label: "Levels of a row of atoms spread into bands",
-    say: (s) => { const gap = A[1] - 2 * beta(1, s.a) - A[0] - 2 * beta(0, s.a); return s.N + (s.N === 1 ? " atom" : " atoms " + s.a.toFixed(3) + " nanometres apart") + ", " + (s.e ? "two electrons" : "one electron") + " from each. " + (s.N === 1 ? "Two sharp levels. " : "Each sharp level has become " + s.N + ". ") + (s.N < 8 ? "Too few atoms to call it a solid." : !s.e ? "The lower band is half full, so it conducts." : A[1] - 2 * beta(1, s.a) >= A[0] + 2 * beta(0, s.a) ? "The lower band is full, with a gap of " + gap.toFixed(1) + " electronvolts above it. It does not conduct." : "The two bands overlap, so it conducts."); },
-    find: [["Build an insulator with a gap of more than 5 eV.", (s) => s.N >= 8 && s.e && A[1] - 2 * beta(1, s.a) - A[0] - 2 * beta(0, s.a) > 5], ["Make a solid conduct with two electrons from each atom.", (s) => s.N >= 8 && s.e && A[1] - 2 * beta(1, s.a) < A[0] + 2 * beta(0, s.a)]],
+    say: (s) => { const gap = between(s); return s.N + (s.N === 1 ? " atom" : " atoms " + s.a.toFixed(3) + " nanometres apart") + ", " + (s.e ? "two electrons" : "one electron") + " from each. " + (s.N === 1 ? "Two sharp levels. " : "Each sharp level has become " + s.N + ". ") + (s.N < 8 ? "Too few atoms to call it a solid." : !s.e ? "The lower band is half full, so it conducts." : gap >= 0 && gap < 0.05 ? "The lower band is full, but there is almost no gap above it. A little heat makes it conduct." : gap >= 0 ? "The lower band is full, with a gap of " + gap.toFixed(1) + " electronvolts above it. It does not conduct." : "The two bands overlap, so it conducts."); },
+    find: [["Build an insulator with a gap of more than 5 eV.", (s) => s.N >= 8 && s.e && between(s) > 5], ["Make a solid conduct with two electrons from each atom.", (s) => s.N >= 8 && s.e && between(s) < 0]],
    
     controls: [{ name: "e", label: "Electrons from each atom", options: ["One", "Two"], value: 0 },
       { name: "N", label: "Atoms", min: 1, max: 40, step: 1, value: 1 }, { name: "a", label: "Spacing", min: 0.24, max: 0.7, step: 0.005, value: 0.4, show: (v) => v.toFixed(3) + " nm" }],
@@ -147,8 +148,8 @@
       const all = [0, 1].flatMap((i) => Array.from({ length: s.N }, (_, q) => level(i, q + 1, s.N, s.a))).sort((a, b) => a - b), full = s.N * (s.e + 1);
       all.forEach((E, i) => { const n = Math.max(0, Math.min(2, full - 2 * i)); k.line([[620, p.Y(E)], [820, p.Y(E)]], k.soft, 1.5); if (n) k.line([[620, p.Y(E)], [n === 1 ? 720 : 820, p.Y(E)]], k.red, s.N > 12 ? 3 : 5); });      // one electron: half the line
       k.text(full === 1 ? "half full" : "filled", 830, p.Y(all[0]) + 6, { size: 17 }); k.text("empty", 830, p.Y(all[all.length - 1]) + 6, { size: 17, c: k.soft });
-      const bottom2 = A[1] - 2 * beta(1, s.a), top1 = A[0] + 2 * beta(0, s.a), metal = s.e === 0 || bottom2 < top1;
-      k.foot(s.N < 8 ? "Too few atoms to call it a solid" : metal ? "Free places right above: it conducts" : "Full band, gap of " + (bottom2 - top1).toFixed(1) + " eV: it does not conduct");
+      const gap = between(s), metal = s.e === 0 || gap < 0;
+      k.foot(s.N < 8 ? "Too few atoms to call it a solid" : metal ? "Free places right above: it conducts" : gap < 0.05 ? "Full band, almost no gap: a little heat makes it conduct" : "Full band, gap of " + gap.toFixed(1) + " eV: it does not conduct");
     } });
 
   Lab("fig3", { h: 430, label: "The factor that heat and the gap put on the share of electrons lifted across",

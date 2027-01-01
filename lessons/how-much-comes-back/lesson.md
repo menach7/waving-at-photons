@@ -19,7 +19,7 @@ At night your window is a mirror. By day it is not. Did the glass change?
 ::: fig
 <div id="fig1"></div>
 
-[Left: a lamp, a surface and an eye, from the side. Right: the surface, much enlarged, with the electric field of the three waves. Angles are measured from the straight-on line, the dashed one.]{.soft}
+[Left: a lamp, a surface and an eye, from the side. Right: the surface, much enlarged, with the electric field of the three waves; the one below the surface is going through. A ring with a dot is a field pointing out of the page, a ring with a cross one pointing into it, and a larger ring is a stronger field. The small blue rings are electrons, not fields; they swing in and out of the page. Angles are measured from the straight-on line, the dashed one.]{.soft}
 :::
 
 ::: txt

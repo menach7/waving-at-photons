@@ -38,7 +38,7 @@
       for (let b = 0; b < 32; b++) { const v = p[b * SP + o]; if (BITS[b] === "1") one = Math.min(one, v); else zero = Math.max(zero, v); }
       if (one - zero > best) { best = one - zero; off = o; mid = (one + zero) / 2; }
     }
-    const out = { p, off, mid: best > 0 ? mid : 0.5, open: Math.max(0, Math.min(1, best)) };
+    const out = { p, off, mid: best > 0 ? mid : 0.5, open: Math.round(100 * Math.max(0, Math.min(1, best))) / 100 };      // in whole percent, as it is shown, so that the words and the task agree with the number
     seen.set(key, out); return out;
   }
   const open = (rate, L) => wave(spread(rate, L)).open;
@@ -78,7 +78,7 @@
       for (let b = 0; b < 32; b++) k.line(Array.from({ length: 2 * SP + 1 }, (_, i) => [ex(i), py(w.p[((b * SP + w.off - SP + i) % N + N) % N])]), k.violet, 1.4);
       k.line([[ex(SP), 246], [ex(SP), 436]], k.soft, 1.5, [6, 5]); k.line([[560, 436], [ex(2 * SP), 436]], k.soft, 1.5);
       k.text("the receiver looks here", ex(SP), 460, { align: "center", c: k.soft, size: 15 });
-      k.text(w.open >= 0.5 ? "open" : w.open > 0.02 ? "closing" : "closed", 707, 234, { align: "center", size: 17, bold: true, c: w.open >= 0.5 ? k.ink : k.red });
+      k.text(w.open >= 0.5 ? "open" : w.open > 0 ? "closing" : "closed", 707, 234, { align: "center", size: 17, bold: true, c: w.open >= 0.5 ? k.ink : k.red });
       k.foot("eye " + pct(w.open) + " open", "one bit lasts " + Math.round(1000 / rate) + " ps", "careful limit " + km(+(1 / (16 * BETA * Math.pow(rate * 1e9, 2))).toPrecision(2)));
     } });
 

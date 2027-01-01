@@ -22,7 +22,7 @@
     k.g.globalAlpha = 1;
   }
   Lab("fig1", { h: 560, animate: true, turn: true, label: "A state of the hydrogen atom",
-    say: (s) => "State n = " + s.n + ", l = " + s.l + ", m = " + s.m + ". It has " + many(s.n - s.l - 1, "empty shell") + " and " + many(s.l - s.m, "empty cone or plane", "empty cones or planes") + " across the axis. " + (s.m ? "The wave makes " + many(s.m, "full turn") + " round the axis." : "It is the same all the way round."),
+    say: (s) => "State n = " + s.n + ", l = " + s.l + ", m = " + s.m + ". It has " + many(s.n - s.l - 1, "empty shell") + " and " + many(s.l - s.m, "empty cone or plane", "empty cones or planes") + " across the axis. " + (s.m ? "The wave repeats " + many(s.m, "time") + " on the way round the axis." : "It is the same all the way round."),
     find: [["Find a state with two empty shells.", (s) => s.n - s.l - 1 === 2], ["Find the flattest ring with n = 4.", (s) => s.n === 4 && s.m === 3]],
    
     controls: [{ name: "wave", options: ["In 3D", "A slice, chance", "A slice, wave"], value: 0 },
@@ -56,7 +56,7 @@
     } });
 
   Lab("fig2", { h: 464, foot: true, label: "The valley an electron lives in, and its cloud",
-    say: (s) => "n = " + s.n + ", l = " + s.l + ". Energy " + (-13.6057 / s.n ** 2).toFixed(2) + " electronvolts. " + (s.l ? "The valley has a wall near the nucleus that keeps the electron away from it." : "The valley has no wall near the nucleus, so the electron can be found right at it."),
+    say: (s) => "n = " + s.n + ", l = " + s.l + ". Energy " + (-13.6057 / s.n ** 2).toFixed(2) + " electronvolts. " + (s.l ? "The valley has a wall near the nucleus that keeps the electron away from it." : "The valley has no wall near the nucleus, so the wave does not fade away there. The chance curve still starts from zero, because there is so little room so close in."),
     find: [["Raise a wall that keeps the electron away from the nucleus.", (s) => s.l > 0]],
    
     controls: [{ name: "n", label: "n", min: 1, max: 4, step: 1, value: 1 }, { name: "l", label: "ℓ", min: 0, max: 3, step: 1, value: 0 }],

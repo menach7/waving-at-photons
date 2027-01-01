@@ -30,7 +30,7 @@ In an **even** field the two ends feel equal and opposite pushes. The magnet tur
 
 <details><summary>Check your guess</summary>
 
-It turns, and then it moves. Once it is lined up, its north end sits in slightly stronger field than its south end. The two pushes no longer cancel, and it is pulled to where the field is stronger.
+It turns, and it also moves. If its north end starts on the weaker side, it first drifts a little to the left. Once it is lined up, its north end sits in slightly stronger field than its south end. The two pushes no longer cancel, and it is pulled to where the field is stronger.
 
 </details>
 
@@ -106,7 +106,7 @@ Take the disc from [the last lesson](../a-current-is-a-magnet/index.html): radiu
 $$m=MV=\frac{1.3\ \text T}{\mu_0}V=0.41\ \text{A m}^2 .$$
 The Earth's field is about 50 microtesla, so the largest torque is
 $$\tau=mB=2\times10^{-5}\ \text{N m},$$
-enough to swing it on a thread. The field changes over a distance like the Earth's radius, $dB/dr\approx3B/R_E=2.4\times10^{-11}$ T/m, so the pull is
+enough to swing it on a thread. The field changes over a distance like the Earth's radius. It changes fastest going up, $dB/dr\approx3B/R_E=2.4\times10^{-11}$ T/m, and less going north. So the pull is at most
 $$F\approx10^{-11}\ \text N .$$
 The magnet weighs 0.03 N, three billion times more. The Earth turns it and does not pull it.
 
@@ -125,6 +125,8 @@ Doubling $z$ divides them by $2^3=8$ and $2^4=16$.
 :::::
 
 ### What this picture leaves out
+
+In the first figure the arrows of the uneven field are all parallel. In a real field that gets stronger along its own direction, the lines also draw closer together.
 
 A magnetised body also has some turning inside it, because its electrons spin. Then a torque does not only swing it. It can also make it go round sideways, like a tilted top. For a compass needle the effect is far too small to see. For a single spin it is everything: see [Why a spin goes round](../why-a-spin-goes-round/index.html).
 

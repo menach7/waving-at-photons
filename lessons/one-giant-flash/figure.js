@@ -41,8 +41,8 @@
       k.box(80, Y - 12, 160, 24, rod.c, 0.75); k.line([[80, Y - 12], [240, Y - 12], [240, Y + 12], [80, Y + 12], [80, Y - 12]], k.ink, 1.5);
       k.box(40, Y - 34, 10, 68, k.ink); k.box(350, Y - 34, 10, 68, k.ink); k.box(420, Y - 28, 18, 56, k.soft);
       if (sh === 0) k.box(286, Y - 28, 9, 56, k.ink); else { k.box(286, Y - 78, 9, 56, k.ink); }
-      const out = sh === 1 ? now.q / now.f.top : 0;
-      if (sh === 1 && out > 0.03) { k.line([[50, Y], [350, Y]], rod.beam, 2 + 8 * out); k.line([[360, Y], [420, Y]], rod.beam, 2 + 8 * out); k.dot(420, Y, 4 + 16 * out, rod.beam); }
+      const out = sh === 1 ? Math.min(1, Math.sqrt(now.q / 2.4)) : 0;      // against the strongest flash the slider allows, so a weak flash has a thin beam
+      if (sh === 1 && now.q > 0.03 * now.f.top) { k.line([[50, Y], [350, Y]], rod.beam, 2 + 8 * out); k.line([[360, Y], [420, Y]], rod.beam, 2 + 8 * out); k.dot(420, Y, 4 + 16 * out, rod.beam); }
       if (sh === 2 && now.n > 0.999) { k.line([[50, Y], [350, Y]], rod.beam, 1.5); k.line([[360, Y], [420, Y]], rod.beam, 1.5); }
       k.text("lamp", 160, 72, { align: "center", c: k.soft, size: 16 }); k.text("crystal rod", 160, 200, { align: "center", c: k.soft, size: 16 });
       k.text("mirror", 45, 228, { align: "center", c: k.soft, size: 16 }); k.text("mirror", 355, 228, { align: "center", c: k.soft, size: 16 });
@@ -64,7 +64,7 @@
       k.line(N, GOLD, 3.5); if (sh === 1) k.line(Q, RED, 3.5);
       if (u < 0.999) k.line([[g.X(T * u), g.Y(0)], [g.X(T * u), g.Y(50)]], k.ink, 1.5);
       k.line([[636, 322], [660, 322]], GOLD, 3.5); k.text("lifted atoms", 668, 328, { size: 16 }); k.line([[784, 322], [808, 322]], RED, 3.5); k.text("light", 816, 328, { size: 16 });
-      k.foot([lifted + " of them lifted, and saved: about " + (hold === 3 ? "3 ms" : "0.23 ms") + " before they give up", "flash: " + Math.round(flash(+s.r).length * STAY) + " ns long, uses " + Math.round(100 * flash(+s.r).used) + "% of the store", "never more than 10 lifted: a weak, steady beam"][sh]);
+      k.foot([lifted + " of them lifted, and saved: about " + (hold === 3 ? "3 ms" : "0.23 ms") + " before they give up", "flash: about " + Math.round(flash(+s.r).length * STAY) + " ns without its faint ends, uses " + Math.round(100 * flash(+s.r).used) + "% of the store", "never more than 10 lifted: a weak, steady beam"][sh]);
     } });
 
   Lab("fig2", { h: 370, foot: true, label: "The share of the store used, the length of the flash and its height, against how full the store is",

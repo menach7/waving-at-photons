@@ -77,7 +77,7 @@ A *femtosecond*, fs, is a millionth of a billionth of a second. One swing of thi
 ::: txt
 ### 1. The sum
 
-Add $N$ equal waves, evenly spaced in frequency and in step. Their strength is
+Add $N$ equal waves, evenly spaced in frequency and in step. Smoothed over the fast swings of the light, and with one wave alone as 1, their strength is
 $$\frac{\sin^2(Nx/2)}{\sin^2(x/2)},\qquad x=2\pi\,\Delta f\,t.$$
 The peak is $N^2$ and the average $N$: the peak is $N$ times the average. It repeats every $1/\Delta f=2L/c$.
 :::
@@ -85,7 +85,7 @@ The peak is $N^2$ and the average $N$: the peak is $N$ times the average. It rep
 ::: txt
 ### 2. Band and length
 
-For a bell-shaped flash of length $\Delta t$ made of a band $W$ wide,
+For a bell-shaped flash of length $\Delta t$ made of a band $W$ wide, both measured at half the highest strength,
 $$\Delta t\ge\frac{0.441}{W}.$$
 In wavelength the band is $\Delta\lambda=\lambda^2W/c$ wide.
 Helium-neon, 1.5 GHz wide: about 300 ps at best. Titanium-sapphire, 128 THz wide: about 3.4 fs.

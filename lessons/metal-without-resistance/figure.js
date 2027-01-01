@@ -19,11 +19,11 @@
     init(s) { s.y = SIT; s.v = 0; s.near = cold(s) ? 1 : 0; }, step(s, dt) { const goal = cold(s) ? TOP : SIT; s.v += (22 * (goal - s.y) - 5 * s.v) * dt; s.y = Math.max(SIT, s.y + s.v * dt); if (s.y === SIT && s.v < 0) s.v = 0; },
     draw(k, s) {
       const on = cold(s), y = matchMedia("(prefers-reduced-motion: reduce)").matches ? (on ? TOP : SIT) : s.y, X = (x) => X0 + PX * x, Y = (v) => Y0 - PX * v, g = k.g;
-      k.box(0, Y0, 720, 86, on ? k.cyan : k.soft, on ? 0.35 : 0.2);
-      lines(y, on).forEach((p) => k.line(p.map(([a, b]) => [X(a), Y(b)]), k.violet, 2)); if (on) k.line([[0, Y0], [720, Y0]], k.cyan, 6);
+      k.box(0, Y0, 720, 86, on ? k.violet : k.soft, on ? 0.35 : 0.2);      // colours as in the second figure: the field cyan, the superconductor violet
+      lines(y, on).forEach((p) => k.line(p.map(([a, b]) => [X(a), Y(b)]), k.cyan, 2)); if (on) k.line([[0, Y0], [720, Y0]], k.violet, 6);
       Lab.parts.magnet(k, X(0), Y(y), 10 * PX, 10 * PX, -90, true);
       if (y > SIT + 2) { k.arrow(X(12), Y(y / 2), X(12), Y(y), k.gold, 3); k.arrow(X(12), Y(y / 2), X(12), Y(0), k.gold, 3); k.text("z = " + y.toFixed(0) + " mm", X(14), Y(y / 2) + 6, { bold: true }); }
-      k.text(on ? "superconducting plate" : "warm plate", 20, 452, { size: 18 }); k.box(735, 60, 24, 360, k.wash); const q = (v) => 420 - 360 * (v - 77) / 33; k.box(735, q(s.T), 24, 420 - q(s.T), on ? k.cyan : k.red, 0.9); k.line([[728, q(TC)], [768, q(TC)]], k.gold, 3); k.text("92 K", 776, q(TC) + 6, { size: 18 }); k.text(s.T + " K", 747, 46, { align: "center", bold: true });
+      k.text(on ? "superconducting plate" : "warm plate", 20, 452, { size: 18 }); k.box(735, 60, 24, 360, k.wash); const q = (v) => 420 - 360 * (v - 77) / 33; k.box(735, q(s.T), 24, 420 - q(s.T), on ? k.violet : k.red, 0.9); k.line([[728, q(TC)], [768, q(TC)]], k.gold, 3); k.text("92 K", 776, q(TC) + 6, { size: 18 }); k.text(s.T + " K", 747, 46, { align: "center", bold: true });
       k.box(0, 500, 900, 48, k.wash); k.text("resistance: " + (on ? "zero" : "normal"), 24, 531, { bold: true }); k.text(y > SIT + 2 ? "the magnet floats" : "the magnet rests on the plate", 876, 531, { align: "right" });
     } });
 

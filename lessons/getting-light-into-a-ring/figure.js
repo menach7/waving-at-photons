@@ -43,15 +43,17 @@
       k.box(30, 472, 840, 22, k.violet); k.box(30, 472, 840 * Math.max(0, Math.min(1, q.T)), 22, k.gold);
     } });
 
+  const tooWide = (q) => q.k / MHZ > 60;                                         // wider than the 60 MHz that fig2 shows
   Lab("fig2", { h: 482, label: "The dip in the light left in the fibre",
-    say: (s) => { const q = state(s.g, 0); return "Gap " + s.g + " nanometres. On the ring's own colour " + pct(q.T) + " of the light is left in the fibre. The dip is " + (q.k / MHZ).toFixed(1) + " megahertz wide, and the ring holds " + (100 * q.held / MOST).toFixed(0) + " percent of the most it can."; },
+    say: (s) => { const q = state(s.g, 0); return "Gap " + s.g + " nanometres. On the ring's own colour " + pct(q.T) + " of the light is left in the fibre. The dip is " + (q.k / MHZ).toFixed(1) + " megahertz wide" + (tooWide(q) ? ", wider than the graph" : "") + ", and the ring holds " + (100 * q.held / MOST).toFixed(0) + " percent of the most it can."; },
     find: [["Find a dip that touches zero.", (s) => state(s.g, 0).T < 0.001], ["Make a dip at least 5 times wider than the ring's own line.", (s) => state(s.g, 0).k / KI >= 5]],
     controls: [{ name: "g", label: "Gap", min: 0, max: 1200, step: 1, value: 800, show: (v) => v + " nm" }],
     draw(k, s) {
       const q = state(s.g, 0);
       const a = k.plot({ x: 60, y: 60, w: 500, h: 310, xr: [-30, 30], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: [-30, -15, 0, 15, 30], yt: [0, 0.5, 1] });
       a.curve((d) => state(s.g, d).T, k.gold, 3.5, [], 600);
-      const b = k.plot({ x: 640, y: 60, w: 230, h: 310, xr: [0, 1200], yr: [0, 1.04], xl: "gap (nm)", yl: "held in the ring", xt: [0, 541, 1200], yt: [0, 0.5, 1] });
+      if (tooWide(q)) k.text("dip wider than the graph", 560, 48, { align: "right", c: k.soft, size: 18 });
+      const b = k.plot({ x: 640, y: 60, w: 230, h: 310, xr: [0, 1200], yr: [0, 1.04], xl: "gap (nm)", yl: "ring holds (1 = most)", xt: [0, 541, 1200], yt: [0, 0.5, 1] });
       b.curve((g) => state(g, 0).held / MOST, k.violet);
       k.dot(b.X(s.g), b.Y(q.held / MOST), 9, k.violet);
       k.box(0, 434, 900, 48, k.wash); k.text("dip " + (q.k / MHZ).toFixed(1) + " MHz wide", 30, 465, { bold: true });

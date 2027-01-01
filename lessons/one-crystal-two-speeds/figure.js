@@ -28,7 +28,7 @@
     controls: [{ name: "c", label: "Turn the crystal", min: 0, max: 360, step: 5, value: 30, show: (v) => v + "°" }, { name: "f", options: ["No filter", "Filter"], value: 0 }, { name: "p", label: "Turn the filter", min: 0, max: 180, step: 5, value: 0, show: (v) => v + "°", when: (s) => s.f }],
     draw(k, s) {
       const g = k.g, a = s.c * D, d = 62, ex = d * Math.cos(a), ey = -d * Math.sin(a), I = [Math.sin((s.p - s.c) * D) ** 2, Math.cos((s.p - s.c) * D) ** 2], see = s.f ? I : [0.5, 0.5];
-      const strength = (i) => Math.max(0.02, see[i] * (s.f ? 0.95 : 1.3)), block = [[-205, -107], [139, -107], [205, 107], [-139, 107]];
+      const strength = (i) => Math.max(0.02, see[i] * (s.f ? 0.65 : 1.3)), block = [[-205, -107], [139, -107], [205, 107], [-139, 107]];
       /* left: from straight above */
       k.text("from straight above", 232, 36, { align: "center", c: k.soft, size: 18 });
       g.save(); g.translate(232, 250); g.scale(0.74, 0.74);

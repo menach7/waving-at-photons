@@ -47,7 +47,7 @@
       const x = 170, y = 240, R = 62, g = k.g, e = emf(s.u), my = y + R * s.u, half = (front) => Lab.parts.turn(k, x, y, R, 17, front, 10);
       half(false); Lab.parts.magnet(k, x, my, 40, 34, 90); half(true);
       if (Math.abs(e) > 0.03) { const d = s.u < 0 ? 1 : -1, L = 34 + 34 * Math.abs(e); k.arrow(x - d * L / 2, y + 40, x + d * L / 2, y + 40, k.violet, 6); if (e * e > 0.05) { k.arrow(x + 112, my + 32 * e * e, x + 112, my - 32 * e * e, k.ink, 4); k.text("force", x + 126, my + 6, { size: 18 }); } } else k.text("no current now", x, y + 50, { align: "center", size: 18 });      // the force goes as the square of the push
-      const p = k.plot({ x: 420, y: 50, w: 450, h: 150, xr: [-3, 3], yr: [0, 1.05], yl: "field through the ring" }), q = k.plot({ x: 420, y: 260, w: 450, h: 170, xr: [-3, 3], yr: [-1.05, 1.05], yl: "push on the charges", xl: "place of the magnet (ring radii, falling to the right)", xt: [-3, -2, -1, 0, 1, 2, 3] });
+      const p = k.plot({ x: 420, y: 50, w: 450, h: 150, xr: [-3, 3], yr: [0, 1.05], yl: "field through the ring (flux)" }), q = k.plot({ x: 420, y: 260, w: 450, h: 170, xr: [-3, 3], yr: [-1.05, 1.05], yl: "push on the charges", xl: "place of the magnet (ring radii, falling to the right)", xt: [-3, -2, -1, 0, 1, 2, 3] });
       p.curve(flux, k.cyan); k.dot(p.X(s.u), p.Y(flux(s.u)), 8, k.cyan); k.line([[420, q.Y(0)], [870, q.Y(0)]], k.line_, 1.5); q.curve(emf, k.violet); k.dot(q.X(s.u), q.Y(e), 8, k.violet);
     } });
 })();

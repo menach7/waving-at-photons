@@ -91,6 +91,6 @@
       k.text("turns " + (w / TAU).toFixed(0) + " times a second", 640, 208, { align: "center" }); k.text("(" + w.toFixed(0) + " radians a second)", 640, 232, { align: "center", c: k.soft, size: 17 });
       const rows = [[I >= 0 ? "battery gives" : "battery is charged with", BV * I, k.gold], ["becomes heat", I * I * R, k.red], [K * w * I >= 0 ? "axle gives out" : "you put into the axle", K * w * I, k.violet]];
       rows.forEach(([name, v, col], i) => { const y = 284 + 70 * i, len = 10 * v; k.text(name + ":  " + Math.abs(v).toFixed(1) + " W", 90, y, { bold: true }); k.box(90, y + 10, 720, 24, k.wash); k.box(450 + Math.min(0, len), y + 10, Math.abs(len), 24, col); k.line([[450, y + 6], [450, y + 38]], k.ink, 2); });
-      k.text("← the other way round", 90, 490, { c: k.soft, size: 17 }); k.text("the way a motor works →", 810, 490, { c: k.soft, size: 17, align: "right" });
+      k.text("← as a generator", 90, 490, { c: k.soft, size: 17 }); k.text("0 W", 450, 490, { c: k.soft, size: 17, align: "center" }); k.text("as a motor, heat always →", 810, 490, { c: k.soft, size: 17, align: "right" });
     } });
 })();

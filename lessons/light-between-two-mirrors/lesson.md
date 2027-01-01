@@ -84,7 +84,7 @@ So a mirror moved by much less than a wavelength already shifts the lines. With 
 
 ### Where such pairs are used
 
-A [laser](../light-that-copies-itself/index.html) is built between two of them. So are the 4 km arms of gravitational-wave detectors. There the light goes to and fro about 300 times, so when a mirror moves a tiny bit, the wave shifts about 300 times as much as in a single trip. For both arms, see [One photon, two roads](../one-photon-two-roads/index.html).
+A [laser](../light-that-copies-itself/index.html) is built between two of them. So are the 4 km arms of gravitational-wave detectors. There the light goes to and fro about 300 times, so when a mirror moves a tiny bit, the wave shifts about 300 times as much as in a single trip there and back. For both arms, see [One photon, two roads](../one-photon-two-roads/index.html).
 
 ## The maths
 

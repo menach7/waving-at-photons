@@ -90,7 +90,7 @@ $$\frac{\partial^2V}{\partial t^2}=\frac{1}{LC}\frac{\partial^2V}{\partial x^2}.
 
 Any shape $f(x-vt)$ solves it, running unchanged, with
 $$v=\frac{1}{\sqrt{LC}},\qquad Z=\sqrt{\frac LC}.$$
-For 250 nH and 100 pF in each metre (nanohenry, the unit for the coil, and picofarad, for the capacitor): $2.0\times10^8$ m/s and 50 Ω. Also $v=c/\sqrt{\varepsilon}$, with $c$ the speed of light and $\varepsilon$ the number of times the insulation makes the capacitor larger: 1 for air, about 1.5 for foam, 2.25 for solid plastic.
+For 250 nH and 100 pF in each metre (nanohenry, the unit for the coil, and picofarad, for the capacitor): $2.0\times10^8$ m/s and 50 Ω. Also $v=c/\sqrt{\varepsilon}$, with $c$ the speed of light and $\varepsilon$ the number of times the insulation makes the capacitor larger: 1 for air, about 1.5 for foam, 2.25 for the solid plastic here (polyethylene).
 :::
 :::::
 

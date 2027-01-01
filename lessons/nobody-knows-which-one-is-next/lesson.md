@@ -85,14 +85,14 @@ For iodine-131, $T=8.02$ days: after 30 days 7.5% is left.
 
 With $\lambda=\ln2/T$ the chance for one atom in a short time $\Delta t$ is $\lambda\,\Delta t$. So a crowd of $N$ atoms has
 $$\text{changes each second}=\lambda N.$$
-One gram of radium-226, with $T=1600$ years, has $3.7\times10^{10}$ each second.
+One gram of radium-226, with $T=1600$ years ($5.05\times10^{10}$ seconds), has $3.7\times10^{10}$ each second.
 :::
 
 ::: txt
 ### 3. How ragged
 
 A count that is a matter of chance wanders by about its square root. In a whole run the share left strays from the law by about
-$$\frac1{\sqrt N}$$
+$$\frac1{\sqrt{N_0}}$$
 at its furthest. With 400 atoms that is about 5%; with a gram of anything it is far too little to see.
 
 ### 4. The same law with dice

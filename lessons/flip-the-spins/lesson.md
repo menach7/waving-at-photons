@@ -20,7 +20,7 @@ Hang an iron rod on a thread and reverse its magnetism. Nothing touches it, yet 
 ::: fig
 <div id="fig1"></div>
 
-[An iron rod hangs inside a coil. The current in the coil decides which way the rod is magnetised. Beside it, a small piece of the rod is enlarged: each small arrow is the angular momentum of one electron's spin. It points against the magnetism, because the electron is negative. The rod's turning is drawn 60 times larger than it is, both the angle and the speed. Each rod gets a thread that keeps the time of a swing the same.]{.soft}
+[An iron rod hangs inside a coil. The current in the coil decides which way the rod is magnetised. Beside it, a small piece of the rod is enlarged: each small arrow is the angular momentum of one electron's spin. It points against the magnetism, because the electron is negative. The rod's turning is drawn 60 times larger than it is, both the angle and the speed. Each rod gets a thread that keeps the time of a swing the same. "Everything else" is first the rod and then, through the thread, the Earth.]{.soft}
 :::
 
 ::: txt
@@ -30,7 +30,7 @@ Magnetise the rod **up**, then **down**. Watch the mark on the rod.
 
 <details><summary>Check your guess</summary>
 
-From inside. Each electron spin carries angular momentum. Turn them all over and their total changes. The sum has to stay the same, so the rod turns to make up for it.
+From inside. Each electron spin carries angular momentum. In iron a few in each atom line up and make the magnetism. Turn those over and their total changes. The sum has to stay the same, so the rod turns to make up for it.
 
 </details>
 
@@ -118,7 +118,7 @@ The measured $g'=1.92$ gives $x=0.04$.
 
 ### 7. Backwards
 
-Seen from a rod that turns at rate $\omega$, everything behaves as if there were a field
+Seen from a rod that turns at rate $\omega$, the magnetism of the iron behaves as if there were a field of size
 $$B=\frac\omega\gamma .$$
 At 100 turns per second, $B=628/1.69\times10^{11}=3.7\times10^{-9}$ T, ten thousand times weaker than the Earth's field. Barnett managed to measure it.
 :::

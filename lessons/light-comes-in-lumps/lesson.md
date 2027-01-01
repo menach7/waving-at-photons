@@ -20,7 +20,7 @@ Shine light on clean metal and electrons can jump out. This is the *photoelectri
 ::: fig
 <div id="fig1"></div>
 
-[Each streak is one photon. In this drawing every photon with enough energy frees one electron. In a real metal only a small share do. Electrons come out with different speeds. The very slowest are left out here; in a real metal even a small negative voltage turns some back. A red dot is one that the voltage turns back. Ultraviolet (UV), which no eye sees, is drawn violet. Atoms are drawn to scale; the light and the freed electrons are not.]{.soft}
+[Each streak is one photon. In this drawing every photon with enough energy frees one electron. In a real metal only a small share do. Electrons come out with different speeds. The very slowest are left out here; in a real metal even a small negative voltage turns some back. A dot turns red when the voltage has turned it back. Ultraviolet (UV), which no eye sees, is drawn violet. Atoms are drawn to scale; the light and the freed electrons are not.]{.soft}
 :::
 
 ::: txt

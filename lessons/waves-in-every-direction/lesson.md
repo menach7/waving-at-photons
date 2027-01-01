@@ -57,7 +57,7 @@ A satellite navigation receiver times waves from satellites about 20 200 km up: 
 ::: fig
 <div id="fig2"></div>
 
-[Flat crests coming down on a level line, such as the ground. The dots mark where the crests touch it.]{.soft}
+[Flat crests coming down on a level line, such as the ground. The dots mark where the crests touch it. The angle is counted from straight above, not from the ground as in the first figure.]{.soft}
 :::
 
 ::: txt
@@ -154,7 +154,7 @@ $S=10^4/(4\pi\times10^8)=7.96$ µW/m². $E_0=\sqrt{754\times7.96\times10^{-6}}=0
 :::
 
 ::: txt
-**2.** A wave has $\mathbf k=(3,4,0)$ per metre. What are its wavelength, frequency and direction?
+**2.** A radio wave in empty space has $\mathbf k=(3,4,0)$ per metre. What are its wavelength, frequency and direction?
 
 <details><summary>Worked answer</summary>
 

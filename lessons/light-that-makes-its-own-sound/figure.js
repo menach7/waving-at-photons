@@ -36,7 +36,7 @@
       const at = (t % 2) / 1.6;
       if (at <= 1 && s.P > 0) { k.dot(88 + 102 * at, 119, 3 + 0.3 * s.P, RED(1)); if (going) k.dot(190 - 52 * at, 119, 3 + 0.3 * s.P * R, "rgba(200, 150, 30, 1)"); }
       const meter = (x, name, v, col) => { k.box(x - 70, 272, 140, 62, k.paper); k.line([[x - 70, 272], [x + 70, 272], [x + 70, 334], [x - 70, 334], [x - 70, 272]], k.ink, 2);
-        k.text(mw(v), x, 300, { align: "center", bold: true, size: 22 }); k.box(x - 56, 312, 112, 12, k.soft, 0.22); k.box(x - 56, 312, 112 * Math.min(1, v / 10), 12, col, 0.95); k.text(name, x, 358, { align: "center", c: k.soft, size: 17 }); };
+        k.text(mw(v), x, 300, { align: "center", bold: true, size: 22 }); k.box(x - 56, 312, 112, 12, k.soft, 0.22); k.box(x - 56, 312, 112 * Math.min(1, v / 15), 12, col, 0.95); k.text(name, x, 358, { align: "center", c: k.soft, size: 17 }); };
       meter(138, "meter: light back", s.P * R, k.gold); meter(360, "meter: light out", out(s.P, s.L, R), k.red);
       Lab.parts.frame(k, [146, 107, 170, 131], [466, 56], [466, 250]);
       /* ---- the sound along the fibre ---- */

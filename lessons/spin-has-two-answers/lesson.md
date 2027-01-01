@@ -30,13 +30,13 @@ The first magnet stands upright. We keep only the atoms that said **up**. Then w
 
 <details><summary>Check your guess</summary>
 
-Always "up" again. The answer is real: ask twice and you get it twice.
+Always "up" again. The answer holds: ask the same question twice and you get the same answer twice.
 
 </details>
 
 Turn the second magnet to 90°. Now it is half and half, atom by atom, at random.
 
-**One more guess.** Keep 90° and choose **three magnets**. The third stands upright like the first, and only "up" atoms went in. Will any say "down"?
+**One more guess.** Keep 90° and choose **three magnets**. The third stands upright like the first, and only atoms that said "up" there went into the second. Will any say "down"?
 
 <details><summary>Check your guess</summary>
 
@@ -52,7 +52,7 @@ Whether the answers were there all along is a harder question, which takes pairs
 
 **It is not a spinning ball.** A little ball could lean by any amount, and the beam would smear into a line. In 1922 Otto Stern and Walther Gerlach sent silver atoms through such a magnet and found two spots.
 
-**A direction is a mix of two answers.** A spin that points sideways is not "neither". It is an equal mix of up and down, and also a clean "right".
+**A direction is a mix of two answers.** A spin that points sideways is not "neither". It is an equal mix of up and down within each atom, and also a clean "right". A crowd with half its atoms up and half down is something else: it gives no sure "right".
 
 **In a hard disk.** The reading head has two very thin magnetic layers. The first passes mostly electrons of one spin, and the second asks them again. Layers magnetised the same way are your two magnets at 0°: much current. Opposite ways are 180°: little. Each bit on the disk is a tiny magnet that swings one layer, so the current reads the bit. Real layers sort only partly, so the current changes by a share, not from all to nothing. You cannot watch this happen at home.
 

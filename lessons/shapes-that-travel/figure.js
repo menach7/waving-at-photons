@@ -118,7 +118,7 @@
   const off = (z) => { const b = setUp().beat, f = (z / b) % 1; return 2 * PI * Math.min(f, 1 - f); };
   Lab("fig2", { h: 446, foot: true, label: "Two patterns of red light together in one core: the light along two millimetres of fibre, the end face at the chosen length, and each pattern's share in the core against V",
     say: (s) => "At " + (+s.z).toFixed(2) + " millimetres the light leans " + (Math.cos(2 * PI * s.z / setUp().beat) > 0.3 ? "one way." : Math.cos(2 * PI * s.z / setUp().beat) < -0.3 ? "the other way." : "neither way."),
-    find: [["Find a length, past the first, at which the end of the fibre looks as it did at the start.", (s) => +s.z > 0.25 && off(+s.z) < 0.2]],
+    find: [["Find another length at which the end of the fibre looks as it did at 0 mm.", (s) => +s.z > 0.25 && off(+s.z) < 0.2]],
     controls: [{ name: "z", label: "Length", min: 0, max: FAR, step: 0.01, value: 0.13, show: (v) => (+v).toFixed(2) + " mm" }],
     draw(k, s) {
       ({ gold: GOLD, cyan: CYAN, red: RED } = k);

@@ -118,7 +118,7 @@ with $m$ a whole number. Here $\Delta=c/(\pi Dn)=65.8$ GHz for a ring of diamete
 
 The ring's own colours are off these marks by about $\tfrac12(D_2/2\pi)m^2$. A mark still works while that is less than half a line width:
 $$m\approx\sqrt{\text{width}/(D_2/2\pi)}.$$
-With a width of 1.93 MHz and $D_2/2\pi=1$, 5 or 20 kHz, $m$ is 43, 19 or 9: so 87, 39 or 19 lines.
+With a line 1.93 MHz wide (193.4 THz divided by $Q$) and $D_2/2\pi=1$, 5 or 20 kHz, $m$ is 43, 19 or 9: so 87, 39 or 19 lines.
 :::
 
 ::: txt
@@ -130,7 +130,7 @@ Many evenly spaced colours, all in step, add up to one short flash that goes rou
 
 Every tooth is at
 $$f=f_\text{off}+N\,f_\text{rep},$$
-with $N$ a large whole number: 193.4 THz is near tooth number 2939. So two radio frequencies and a count give a tooth's frequency, and adding or subtracting the beat (a third radio frequency) gives the laser's.
+with $N$ a large whole number: in the comb of the figure, 193.4 THz is tooth number 2939. So two radio frequencies and a count give a tooth's frequency, and adding or subtracting the beat (a third radio frequency) gives the laser's.
 
 ### 6. Finding the offset
 

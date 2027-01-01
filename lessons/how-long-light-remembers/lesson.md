@@ -83,7 +83,7 @@ White light, spread over 300 nm: 1 µm. A green lamp, 20 nm: 15 µm. A gas laser
 
 ### 2. How clear
 
-The stripes are as clear as the *Fourier transform* of the colours: add one wave of stripes for each colour in the light. Two equal colours give $|\cos(\pi\,\Delta f\,\tau)|$, with $\tau$ the delay: gone, back, gone.
+How clear the stripes are is the size of the *Fourier transform* of the light's brightness at each frequency: add one wave of stripes for each colour in the light. Two equal colours give $|\cos(\pi\,\Delta f\,\tau)|$, with $\tau$ the delay: clear, gone, back, gone.
 :::
 
 ::: txt
@@ -97,7 +97,7 @@ The stripes of all the points between the edges then lie evenly over that whole 
 
 ### What this picture leaves out
 
-Two separate lamps do make stripes, but they jump far too fast to see. The stripes fade gradually, so the length is only a measure: other definitions differ by up to about three times. A real laser may hold several sharp colours, and its stripes come back at some lengths, which the picture leaves out. The waves drawn hold far fewer beats than real ones.
+Two separate lamps do make stripes, but they jump far too fast to see. The stripes fade gradually, so the length is only a measure: other definitions differ by up to about three times. A real laser may hold several sharp colours, and its stripes come back at some lengths, which the picture leaves out. The sodium lamp's two colours are taken as equally bright; in a real lamp one is brighter, so where the two colours' stripes fall between each other they fade but do not quite vanish, until each colour forgets its own step after some 7 cm. The waves drawn hold far fewer beats than real ones.
 
 ## Say it back
 

@@ -72,7 +72,7 @@ Here the field is weak in the middle and strong at the ends. Such a field is cal
 
 <details><summary>Check your guess</summary>
 
-It turns faster and faster, and the motion along the field gets slower, since the total speed cannot change. If the end is strong enough, it stops and comes back.
+More and more of its speed goes into the circling, so the motion along the field gets slower, since the total speed cannot change. If the end is strong enough, it stops and comes back.
 
 </details>
 
@@ -117,7 +117,7 @@ Split the velocity into $v_\parallel$ along the field and $v_\perp$ across it. T
 
 Travel along with the circle. The field through it grows, and a changing field makes a voltage round the loop, $\pi r^2\,dB/dt$. The charge goes round once and gains
 $$\Delta K_\perp=q\,\pi r^2\,\frac{\Delta B}t=\frac{q^2Br^2}{2m}\,\Delta B=K_\perp\frac{\Delta B}B,$$
-where we used $r=mv_\perp/qB$ from step 3, so that $K_\perp=\tfrac12mv_\perp^2=q^2B^2r^2/2m$. Hence
+where we used $r=mv_\perp/qB$ from step 3, so that $K_\perp=\tfrac12mv_\perp^2=q^2B^2r^2/2m$. Hence, as long as the field changes only a little in one turn,
 $$\frac{K_\perp}B=\text{constant}.$$
 Now stand still beside the bottle. The sideways speed is the same, so this still holds. But here the field does not change in time, so the total $K$ is constant too (step 2). What $K_\perp$ wins, $K_\parallel$ loses.
 

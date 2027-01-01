@@ -46,7 +46,7 @@
       k.text(src.name, s.src === 2 ? Math.min(xs, 372) : xs, 36, { align: "center", c: k.soft, size: 17 });      // the long name stays clear of the heading on its right
       Lab.parts.frame(k, [xs - 14, 170, xs + 14, 200], [466, 56], [466, 290]);
       /* ---- about 10 m of the fibre under the source, at this moment ---- */
-      const shake = s.src === 0 && !sp ? () => 0 : src.shake;      // a walker who stands still shakes nothing
+      const shake = (u) => ((s.src === 0 && !sp) || s.x + sp * u - (s.src === 1 ? 100 : 0) > 1000 ? 0 : src.shake(u));      // a walker who stands still shakes nothing, nor does a source past the end of the fibre (the train: all its 100 m)
       const e = shake(tau), L0 = 466, R0 = 890, mid = 678;
       k.box(L0, 56, R0 - L0, 234, k.paper);
       const W = 372 * (1 + 0.07 * e), a = mid - W / 2;

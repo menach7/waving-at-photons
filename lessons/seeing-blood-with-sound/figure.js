@@ -2,7 +2,7 @@
   "use strict";
   /* blood in water, seen in cross section. Prahl's table, per cm per M: [with oxygen, without] at 750 and 850 nm */
   const EPS = [[518, 1405], [1058, 691]], NM = [750, 850];
-  const loud = (oxy, c) => (oxy * EPS[c][0] + (1 - oxy) * EPS[c][1]) / 1500;     // share of the loudest it could be
+  const loud = (oxy, c) => (oxy * EPS[c][0] + (1 - oxy) * EPS[c][1]) / 1405;     // share of the loudest it could be: no oxygen, at 750 nm
   const ratio = (oxy) => loud(oxy, 0) / loud(oxy, 1);
   /* three vessels, mm from the middle of the arm: artery, vein, a small one by a lump */
   const V = [{ x: -12, y: -6, oxy: 0.97, r: 1.9 }, { x: 10, y: -9, oxy: 0.72, r: 2.4 }, { x: 3, y: 13, oxy: 0.55, r: 1.1 }];
@@ -24,7 +24,7 @@
   const WHAT = ["artery", "vein", "flesh without blood"];
 
   Lab("fig1", { h: 520, animate: true, warm: 1.2, label: "An arm in water inside a ring of sound detectors: each detector's arcs are added until the blood vessels show",
-    say: (s) => s.n + (s.n === 1 ? " detector" : " detectors") + " around the arm, light of " + NM[s.c] + " nanometres. " + (s.n === 1 ? "The screen shows only arcs: one detector knows how far, not which way." : picture(s.n, s.c).clear >= 2 ? "The three vessels stand clear." : "False spots are still as strong as half a true one."),
+    say: (s) => s.n + (s.n === 1 ? " detector" : " detectors") + " around the arm, light of " + NM[s.c] + " nanometres. " + (s.n === 1 ? "The screen shows only arcs: one detector knows how far, not which way." : picture(s.n, s.c).clear >= 2 ? "The three vessels stand clear." : "False spots are still more than half as strong as the faintest vessel."),
     find: [["Use a single detector. What can it tell?", (s) => s.n === 1], ["Add detectors until the three vessels stand clear of false spots.", (s) => s.n > 1 && picture(s.n, s.c).clear >= 2]],
     controls: [{ name: "n", label: "Detectors", min: 1, max: 64, step: 1, value: 3, show: (v) => String(v) },
       { name: "p", label: "Look closely at", options: ["Artery", "Vein", "Flesh without blood"], value: 0 },
@@ -88,9 +88,9 @@ circle(zx, zy, rr), "rgba(75, 70, 200, " + (L * (1 - (rr - rad) / 150)).toFixed(
       k.dot(200, 74, 40, RED(0.25));
       for (let i = 0; i < 40; i++) { const [u, w, r] = CELLS[i]; k.dot(200 + u * 32, 74 + w * 32, 6, r < oxy ? RED(0.95) : DARK(0.95)); }
       k.text("with oxygen: bright. without: dark", 200, 140, { align: "center", c: k.soft, size: 16 });
-      [0, 1].forEach((c) => { const x = 100 + c * 140, h = 210 * L[c]; k.box(x, 380 - h, 60, h, k.violet, 0.85); k.text(Math.round(100 * L[c]), x + 30, 372 - h, { align: "center", bold: true, size: 18 }); k.text(NM[c] + " nm", x + 30, 404, { align: "center", size: 18 }); });
+      [0, 1].forEach((c) => { const x = 100 + c * 140, h = 197 * L[c]; k.box(x, 380 - h, 60, h, k.violet, 0.85); k.text(Math.round(100 * L[c]), x + 30, 372 - h, { align: "center", bold: true, size: 18 }); k.text(NM[c] + " nm", x + 30, 404, { align: "center", size: 18 }); });
       k.line([[70, 380], [330, 380]], k.ink, 2);
-      k.text("loudness of the sound", 200, 430, { align: "center", c: k.soft, size: 17 });
+      k.text("loudness (the most is 100)", 200, 430, { align: "center", c: k.soft, size: 17 });
       const p = k.plot({ x: 450, y: 70, w: 400, h: 270, xr: [0, 100], yr: [0, 2.2], xt: [0, 25, 50, 75, 100], yt: [0, 1, 2], xl: "oxygen (%)", yl: "loudness at 750 ÷ loudness at 850" });
       p.curve((x) => ratio(x / 100), k.violet, 3.5);
       k.line([[p.X(0), p.Y(ratio(oxy))], [p.X(s.o), p.Y(ratio(oxy))], [p.X(s.o), p.Y(0)]], k.soft, 1.5, [5, 5]);

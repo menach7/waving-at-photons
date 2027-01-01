@@ -18,7 +18,7 @@
       /* the spot one point makes: round like the lens, and half a round when half the lens is covered and the screen is not at the sharp place. Behind that place the open lower half lands at the top */
       const spot = (x, y) => { if (cut) k.area(Array.from({ length: 17 }, (_, j) => [x + R * Math.cos(Math.PI * j / 16), y + side * R * Math.sin(Math.PI * j / 16)]), k.ink, a); else k.dot(x, y, R, k.ink, a); };
       k.text("on the screen", 300, 440, { size: 18, c: k.soft }); k.g.save(); k.g.beginPath(); k.g.rect(280, 450, 340, 160); k.g.clip(); letter.forEach(([x, y]) => spot(450 + 20 * M * (0.9 - x), 530 + 20 * M * (y - 1.5))); k.g.restore();
-      k.text(sharp(s) ? "sharp" : "blurred", 876, 500, { align: "right", bold: true, size: 26, c: sharp(s) ? k.green : k.ink }); k.text("size: " + M.toFixed(2) + " ×", 876, 536, { align: "right" }); k.text("light: " + (s.half ? "half" : "all"), 876, 566, { align: "right" });
+      k.text(sharp(s) ? "sharp" : "blurred", 876, 500, { align: "right", bold: true, size: 26, c: sharp(s) ? k.green : k.ink }); k.text(sharp(s) ? "size: " + M.toFixed(2) + " ×" : "sharp size: " + m.toFixed(2) + " ×", 876, 536, { align: "right" }); k.text("light: " + (s.half ? "half" : "all"), 876, 566, { align: "right" });
     } });
 
   const late = (D, y) => y * y / 2 * (10 - D) / 0.55, n = 81;           // y in mm, result in waves of 0.55 µm; 10 per metre is the right strength for 30 cm and 15 cm

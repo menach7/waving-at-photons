@@ -63,6 +63,8 @@ The third was Einstein's idea, in 1917. It is what the letters S and E stand for
 ::::: two
 ::: fig
 <div id="fig2"></div>
+
+[Violet atoms are high and copy the light. Grey atoms are low, and here, unlike in the first figure, they swallow it.]{.soft}
 :::
 
 ::: txt
@@ -86,7 +88,7 @@ Many lasers, like the one in the first figure, use a fourth state too. The drop 
 ::: txt
 ### 1. Einstein's balance
 
-Put atoms and light in a closed box at temperature $T$. Let $N_1$ atoms be low, $N_2$ high, and let $u$ be the energy of light at the right frequency. Up and down must balance:
+Put atoms and light in a closed box at temperature $T$. Let $N_1$ atoms be low, $N_2$ high, and let $u$ be the energy of light per volume and per frequency, at the right frequency. Up and down must balance:
 $$N_1B_{12}\,u=N_2A+N_2B_{21}\,u .$$
 Heat fixes $N_2/N_1=e^{-hf/k_BT}$. Solve for $u$:
 $$u=\frac{A}{B_{12}\,e^{hf/k_BT}-B_{21}} .$$

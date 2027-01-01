@@ -9,7 +9,7 @@
   const num = (x) => x < 10 ? x.toFixed(1) : x.toFixed(0);
 
   Lab("fig1", { h: 527, foot: true, animate: true, label: "A wave in the ground runs along a fibre: between two marks it stretches some parts and squeezes others, and only the sum is heard",
-    say: (s) => "In " + GROUND[s.g].name + " a sound of " + s.f + " hertz is " + num(wl(s)) + " metres long. With marks " + (+s.G).toFixed(1) + " metres apart the signal is worth " + felt(s.G, wl(s)).toFixed(1) + " metres of even stretch.",
+    say: (s) => "In " + GROUND[s.g].name + " a sound of " + s.f + " hertz is " + num(wl(s)) + " metres long. With marks " + (+s.G).toFixed(1) + " metres apart the signal is worth " + felt(s.G, wl(s)).toFixed(1) + " metres of glass stretched as much as at a crest.",
     find: [["Make a loud sound that the fibre does not hear.", (s) => Math.round(s.G / wl(s)) >= 1 && Math.abs(s.G / wl(s) - Math.round(s.G / wl(s))) < 0.02],
       ["At 20 Hz in soil, make the signal as large as it can be.", (s) => s.g === 0 && s.f === 20 && Math.abs(Math.sin(Math.PI * s.G / wl(s))) > 0.995]],
     controls: [{ name: "g", label: "Ground", options: ["Soil", "Wet sand", "Rock"], value: 0 },
@@ -53,7 +53,7 @@
       k.text("sum between the marks, now", 220, 272, { align: "center", c: k.soft, size: 17 });
       k.line([[bx, 284], [bx, 316]], k.soft, 2);
       k.box(Math.min(bx, bx + now * bw), 288, Math.abs(now) * bw, 24, now > 0 ? RED(0.8) : BLUE(0.8));
-      k.foot("signal: like " + peak.toFixed(1) + " m of glass stretched evenly");
+      k.foot("signal: like " + peak.toFixed(1) + " m of glass stretched as much as at a crest");
       k.text("the wave is drawn far slower than real", 220, 458, { align: "center", c: k.soft, size: 16 });
       /* ---- the signal against the distance between the marks ---- */
       const top = [4, 8, 16, 32].find((v) => v >= 1.1 * felt(Math.min(30, L / 2), L)) || 32;   // the scale follows the wave, so the shape shows

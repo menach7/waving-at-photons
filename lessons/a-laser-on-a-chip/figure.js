@@ -26,7 +26,7 @@
       if (on) { k.area([[150, 130], [262, 98], [262, 166], [150, 134]], k[c.beam], 0.15 + 0.35 * strong); k.area([[262, 98], [420, 98], [420, 166], [262, 166]], k[c.beam], 0.15 + 0.35 * strong); }
       else if (I > 0) for (let i = 0; i < 6; i++) { const q = -1.2 + 0.48 * i; k.line([[154, 132], [154 + 30 * Math.cos(q), 132 + 30 * Math.sin(q)]], k[c.beam], 1.5); }
       k.text("wire", 36, 64, { c: k.soft, size: 16 }); k.text("metal block", 100, 222, { align: "center", c: k.soft, size: 16 });
-      k.text("chip on top, 0.3 mm long", 120, 244, { align: "center", c: k.soft, size: 16 }); k.text("lens", 262, 74, { align: "center", c: k.soft, size: 16 });
+      k.text(c.nm === 870 ? "chip on top, 0.3 mm long" : "chip on top", 120, 244, { align: "center", c: k.soft, size: 16 }); k.text("lens", 262, 74, { align: "center", c: k.soft, size: 16 });
       if (on) k.text("beam", 388, 88, { align: "center", bold: true, size: 17 });
       Lab.parts.frame(k, [92, 123, 150, 141], [470, 40], [470, 300]);
       /* ---- the junction from the side ---- */

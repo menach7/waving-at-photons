@@ -29,7 +29,7 @@ Each button is a *gate*. **Flip** turns the arrow half way round a level axis. *
 
 <details><summary>Check your guess</summary>
 
-0 again, for sure. So after the first H the bit was not "0 or 1, we don't know which". A random bit could not find its way back.
+0 again, for sure. So after the first H the bit was not "0 or 1, we don't know which". A random bit would stay random, whichever gate you pressed.
 
 </details>
 
@@ -77,7 +77,7 @@ No, it falls to 33%. The wave swings past the goal. You must know when to stop.
 
 </details>
 
-**Count the steps.** Opening boxes one by one takes about half as many tries as there are boxes. Here it takes about the *square root*. For a million boxes that is 800 steps.
+**Count the steps.** Opening boxes one by one takes about half as many tries as there are boxes. Here it takes a little less than the *square root*: for a million boxes, about 800 steps.
 :::
 :::::
 
@@ -122,7 +122,7 @@ For $N=4$, $\beta=30°$, and a single step gives $\sin^2 90°=1$.
 
 ### What this picture leaves out
 
-Real quantum bits touch the world around them. The arrow then shrinks towards the middle of the ball, and the phase is lost, often within a fraction of a millisecond. Protecting it takes many real bits for one good one. And each step of the search needs a circuit that can recognise the prize. It does not need to know where the prize is.
+Real quantum bits touch the world around them. The arrow then shrinks towards the upright axis of the ball, and the phase is lost, often within a fraction of a millisecond. In time it also settles into its resting state. Protecting it takes many real bits for one good one. And each step of the search needs a circuit that can recognise the prize. It does not need to know where the prize is.
 
 ## Say it back
 
@@ -152,7 +152,7 @@ How many plain bits can you read from 10 quantum bits?
 A bit started at 0 and was treated with H. How does it differ from a coin under a cup?
 
 - Not at all. Both are half and half. -> The first reading is alike. But a second H shows the difference.
-- The coin already lies one way. The quantum bit has a definite arrow, but no answer yet. => A second H brings it back to 0 for sure. No treatment of an unknown coin can do that.
+- The coin already lies one way. The quantum bit has a definite arrow, but no answer yet. => A second H brings it back to 0 for sure. No way of turning an unknown coin over, without looking, can do that.
 - The quantum bit is half a 0 and half a 1, like a torn coin. -> You never read half an answer.
 :::
 

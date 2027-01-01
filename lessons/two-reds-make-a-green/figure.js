@@ -13,7 +13,7 @@
     find: [["In KTP, make the doubled part at least 10% of the part that keeps time with the light.", (s) => s.m === 0 && Math.round(100 * ratio(s)) >= 10],
       ["With salt or glass, turn the light up full, and look for a doubled part.", (s) => s.m === 1 && +s.A > 0.95]],
     controls: [{ name: "m", label: "Doubling crystal", options: ["KTP", "Salt or glass"], value: 0 },
-      { name: "A", label: "Light", min: 0.1, max: 1, step: 0.01, value: 0.4, show: (v) => Math.round(100 * v) + "%" },
+      { name: "A", label: "The light's push", min: 0.1, max: 1, step: 0.01, value: 0.4, show: (v) => Math.round(100 * v) + "%" },
       { name: "L", label: "Lopsidedness", min: 0, max: 0.5, step: 0.01, value: 0.25, when: (s) => s.m === 0, show: (v) => (+v).toFixed(2) },
       { name: "f", label: "Filter", options: ["In place", "Missing"], value: 0 }],
     draw(k, s, t) {

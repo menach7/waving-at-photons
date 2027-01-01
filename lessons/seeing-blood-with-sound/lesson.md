@@ -65,7 +65,7 @@ Two. A third detector is needed to say which.
 
 <details><summary>Check your guess</summary>
 
-Little. Without oxygen, blood swallows more at 750 nm; with it, more at 850 nm.
+Little. Without oxygen, blood swallows more at 750 nm; with it, more at 850 nm. The two are equally loud at 57% oxygen.
 
 </details>
 

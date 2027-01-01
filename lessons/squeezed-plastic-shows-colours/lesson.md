@@ -19,7 +19,7 @@ Look at a white computer or phone screen (LCD) through polarised sunglasses, and
 ::: fig
 <div id="fig1"></div>
 
-[Left: a clear ruler held at its ends and bent, between two filters that are crossed. Its colours are worked out from the stress in each thin strip. Right: a sketch of one small block, with its change of shape drawn far too large.]{.soft}
+[Left: a clear ruler held at its ends and bent, between two filters that are crossed. Its colours are worked out from the stress in each thin strip. Right: a sketch of one small block, with its change of shape drawn far too large. Its two swings are really at right angles; they are drawn flat, one over the other, so that the step between them shows.]{.soft}
 :::
 
 ::: txt
@@ -37,7 +37,7 @@ Nothing. The ruler is stretched and squeezed along its length. Light swinging al
 
 <details><summary>Check your guess</summary>
 
-Much darker. For the same stress, glass answers about 28 times more weakly than this plastic. (Glass is also far stiffer, so it would hardly curve: the picture draws its bend too large.)
+Much darker. For the same stress, the two swings get out of step about 28 times less in glass than in this plastic, so far less light gets past. (Glass is also far stiffer, so it would hardly curve: the picture draws its bend too large.)
 
 </details>
 :::
@@ -63,7 +63,7 @@ Stress shows in polarised light. Glass makers measure it that way to check a tem
 ::: fig
 <div id="fig2"></div>
 
-[One spot of the plastic ruler, with the filters at 45° to the stretch. The curves are for blue (450 nm), green (550 nm) and red (650 nm). The square shows the colour of white light after it.]{.soft}
+[One spot of the plastic ruler, 3 mm thick, with the filters at 45° to the stretch. The curves are for blue (450 nm), green (550 nm) and red (650 nm). The square shows the colour of white light after it.]{.soft}
 :::
 
 ::: txt
@@ -89,6 +89,7 @@ Now find a stress where green is stopped and the other two get through.
 
 The difference of the two indices grows with the difference of the two main stresses:
 $$\Delta n=C\,(\sigma_1-\sigma_2).$$
+The main stresses are the largest and the smallest at a spot, at right angles to each other. In the bent ruler one runs along it, $\sigma$, and the other is zero.
 $C$ belongs to the material: $78\times10^{-12}$ per pascal for polycarbonate and $2.75\times10^{-12}$ for a soda-lime glass, in size. A stress is in pascals, newtons on each square metre; a million of them is 1 MPa.
 
 ### 2. How much gets through
@@ -100,7 +101,7 @@ $$\sin^{2}2\alpha\;\sin^2\!\frac{\pi C(\sigma_1-\sigma_2)t}{\lambda}.$$
 ::: txt
 ### 3. One whole wave
 
-For 550 nm and $t=3$ mm, $C\sigma t=\lambda$ gives $\sigma=2.35$ MPa in polycarbonate. In the glass it takes 66.7 MPa.
+For 550 nm and $t=3$ mm, $C\sigma t=\lambda$ gives $\sigma=2.35$ MPa in polycarbonate. In the glass it takes 66.7 MPa. Each whole wave more gives one more dark line. So count outwards from the dark middle, which is line 0: at line $N$ the stress is $N$ times as large.
 
 ### 4. The bent ruler
 

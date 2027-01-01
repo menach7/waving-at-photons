@@ -164,7 +164,7 @@ $\sqrt2$ times the width at 300 K: about 1860 MHz.
 - D. A. Steck, [Sodium D line data](https://steck.us/alkalidata/sodiumnumbers.pdf). The life of the excited state and the natural width.
 - Wikipedia, [Doppler broadening](https://en.wikipedia.org/wiki/Doppler_broadening). The width from motion, and reading temperatures.
 - Wikipedia, [Spectral line](https://en.wikipedia.org/wiki/Spectral_line). Widths from a short life and from knocks.
-- Wikipedia, [Helium–neon laser](https://en.wikipedia.org/wiki/Helium%E2%80%93neon_laser). The width of the red neon line.
+- Wikipedia, [Helium–neon laser](https://en.wikipedia.org/wiki/Helium%E2%80%93neon_laser). The width of the red neon line, about 1.5 GHz in a warm tube; the first figure gives the same for neon at 400 K.
 
 ## Go further
 

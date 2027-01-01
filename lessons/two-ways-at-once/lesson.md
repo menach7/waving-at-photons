@@ -34,7 +34,7 @@ No. Stripes appear. At the empty places *fewer* electrons arrive than with one s
 
 </details>
 
-Now use **How well we watch the slits**. This is how surely something, anything, could tell which slit each electron took.
+Now use **How well we watch the slits**. This is how surely something, anything, could tell which slit each electron took. At 0% a guess is no better than tossing a coin, at 50% it is right three times in four, at 100% always.
 
 **One more guess.** What is left of the stripes at 100%?
 
@@ -52,7 +52,7 @@ Nothing. The two patches simply add. In between, the stripes fade little by litt
 
 **The chance comes from a wave.** Each way of getting to a place has an *amplitude*, a number with a size and a phase. The phase says where the wave is in its cycle, like the direction of a clock hand. If nothing records which way was taken, you add the amplitudes first and square afterwards. Two ways can then cancel. This adding and cancelling is called *interference*, and the wave that gives the amplitudes is the *wave function*.
 
-**A record kills the stripes.** If the two ways leave different marks anywhere in the world, they no longer cancel. It does not matter whether a person reads the mark.
+**A record kills the stripes.** If the two ways leave marks anywhere in the world that surely tell them apart, they no longer cancel. It does not matter whether a person reads the mark.
 
 This is what "two states at once" means, where a *state* is all there is to know about the electron at one moment. It is not one or the other with us not knowing which. If it were, the patches would add and there would be no empty stripes.
 
@@ -180,7 +180,7 @@ The electrons go through one at a time. Where do the stripes come from?
 ::: quiz
 A detector marks which slit each electron took. Nobody reads it. What appears on the screen?
 
-- Stripes, because nobody looked. -> It is the record that matters, not a person. The two ways now leave different marks, so they cannot cancel.
+- Stripes, because nobody looked. -> It is the record that matters, not a person. The two ways now leave marks that surely tell them apart, so they cannot cancel.
 - No stripes. => The mark is enough. The two patches simply add.
 - Stripes, but fainter by half. -> That happens when the record is only partly reliable. A sure record removes them completely.
 :::

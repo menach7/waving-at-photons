@@ -20,7 +20,7 @@ Two hydrogen nuclei push each other away. Give them one electron to share and th
 ::: fig
 <div id="fig1"></div>
 
-[Two hydrogen nuclei and one electron, cut through the middle. Stronger colour means the electron is more likely to be there. Violet and blue are the two signs of the wave. The gold arrows show which way the nuclei are driven. The lamp on top is a drawing, not to scale.]{.soft}
+[Two hydrogen nuclei and one electron, cut through the middle. Stronger colour means a stronger wave, so the electron is more likely to be there. Violet and blue are the two signs of the wave. The gold arrows show which way the nuclei are driven. The lamp on top is a drawing, not to scale.]{.soft}
 :::
 
 ::: txt
@@ -122,6 +122,7 @@ In step, the lowest point is at $R=2.49$ (0.132 nm), 1.76 eV below a lone atom. 
 
 Use $e^{-\zeta r}$ instead. Squeezing lengths by $\zeta$ multiplies the energy of motion $T$ by $\zeta^2$ and the energy of position $V$ (the attraction together with the push between the nuclei) by $\zeta$:
 $$E=\zeta^2\,T(\zeta R)+\zeta\,V(\zeta R).$$
+These are whole energies; the bars in the figure show only the change from a lone atom.
 The best is $\zeta=1.24$, $R=2.00$ (0.106 nm), with a depth of 2.35 eV. The exact answer, with the nuclei held still, is 0.106 nm and 2.79 eV. A trial wave can never go below the true energy, so we know we are still too high.
 
 ### 6. Why the motion goes up

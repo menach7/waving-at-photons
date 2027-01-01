@@ -136,7 +136,7 @@ Why is the middle of a dumb-bell shape empty?
 
 <details><summary>One possible answer</summary>
 
-The electron has angular momentum. Near the nucleus the cost of turning grows faster than the pull, so the wave has to go to zero there. In the angles the same thing shows as a flat cut where the wave changes sign.
+The electron has angular momentum. Near the nucleus the cost of turning grows faster than the pull, so the wave has to go to zero there. The dumb-bell also has a flat cut through the middle, near and far, where the wave changes sign.
 
 </details>
 

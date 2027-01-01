@@ -109,7 +109,7 @@ The path is $c\tau/n=17$ m, or 54 000 laps.
 
 ### 6. One more layer
 
-From step 1, $\delta\lambda/\lambda=\delta R/R$. A layer 0.1 nm thick on the 50 µm bead moves a tooth by
+Count the layer as a little more of the same glass; a real layer of molecules gives a shift of similar size. From step 1, $\delta\lambda/\lambda=\delta R/R$. A layer 0.1 nm thick on the 50 µm bead moves a tooth by
 $$\delta\lambda=1550\ \text{nm}\times\frac{0.1}{50\,000}=3.1\ \text{pm}.$$
 The tooth itself is only $\lambda/Q=0.016$ pm wide. The shift is two hundred widths.
 :::
@@ -173,7 +173,7 @@ $2\pi\times100\times1.45/1.55=588$.
 :::
 
 ::: txt
-**2.** A layer 0.1 nm thick, less than one molecule, covers a ball of radius 50 µm. How far does a line at 1550 nm move? The ball has $Q=10^8$. Can you see it?
+**2.** A layer 0.1 nm thick, less than one molecule, covers a ball of radius 50 µm. Count it as more glass. How far does a line at 1550 nm move? The ball has $Q=10^8$. Can you see it?
 
 <details><summary>Worked answer</summary>
 

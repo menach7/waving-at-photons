@@ -34,7 +34,7 @@
    
     controls: [{ name: "n", label: "Step", min: 1, max: 30, step: 1, value: 1 }],
     draw(k, s) {
-      const p = k.plot({ x: 60, y: 50, w: 780, h: 260, xr: [0, 1], yr: [0, 2.2], xl: "place in the box", yl: "chance of finding the electron there" });
+      const p = k.plot({ x: 60, y: 50, w: 780, h: 260, xr: [0, 1], yr: [0, 2.2], xl: "place in the box", yl: "chance there, compared with an even spread" });
       const f = (x) => 2 * Math.sin(s.n * Math.PI * x) ** 2, pts = Array.from({ length: 1201 }, (_, i) => [p.X(i / 1200), p.Y(f(i / 1200))]);
       k.area([[60, p.Y(0)], ...pts, [840, p.Y(0)]], k.violet, 0.25); k.line(pts, k.violet, s.n > 12 ? 2 : 3);
       k.line([[60, p.Y(1)], [840, p.Y(1)]], k.red, 2, [8, 6]); k.line([[610, 30], [650, 30]], k.red, 2, [8, 6]); k.text("a bouncing ball", 664, 36, { size: 18 });

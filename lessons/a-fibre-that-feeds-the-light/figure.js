@@ -60,8 +60,8 @@
   const snr = (L) => 0 - noise(L, SEA / L);
 
   Lab("fig2", { h: 377, foot: true, label: "The power of one colour along 6600 kilometres of cable, falling in each stretch and lifted at each box, with the noise below it growing",
-    say: (s) => "With a box every " + s.L + " kilometres the signal ends " + Math.round(snr(+s.L)) + " decibels above the noise.",
-    find: [["Use the fewest boxes that keep the signal 15 dB above the noise.", (s) => Math.round(snr(+s.L)) >= 15 && Math.round(snr(+s.L + 2)) < 15]],
+    say: (s) => "With a box every " + s.L + " kilometres the signal ends " + snr(+s.L).toFixed(1) + " decibels above the noise.",
+    find: [["Use the fewest boxes that keep the signal 15 dB above the noise.", (s) => snr(+s.L) >= 15 && snr(+s.L + 2) < 15]],
     controls: [{ name: "L", label: "Spacing", min: 40, max: 160, step: 2, value: 60, show: (v) => v + " km" }],
     draw(k, s) {
       const L = +s.L, P = k.plot({ x: 90, y: 40, w: 770, h: 268, xr: [0, SEA], yr: [-60, 8], xt: [0, 2000, 4000, 6000], yt: [-50, -40, -30, -20, -10, 0], xl: "distance across the ocean (km)", yl: "power of one colour (dBm: 0 is 1 mW)" });
@@ -74,6 +74,6 @@
       k.line(sig, k.gold, 2); k.line(dirt, k.red, 2);
       k.text("signal", P.X(SEA) - 6, P.Y(0) - 8, { align: "right", c: k.gold, size: 16, bold: true });
       k.text("noise", P.X(SEA / 2), P.Y(noise(L, SEA / 2 / L) - LOSS * L) + 22, { align: "center", c: k.red, size: 16, bold: true });
-      k.foot(boxes(L) + " boxes, each " + Math.round(LOSS * L) + " dB", "", "at the end: signal " + Math.round(snr(L)) + " dB above the noise");
+      k.foot(boxes(L) + " boxes, each " + Math.round(LOSS * L) + " dB", "", "at the end: signal " + snr(L).toFixed(1) + " dB above the noise");
     } });
 })();

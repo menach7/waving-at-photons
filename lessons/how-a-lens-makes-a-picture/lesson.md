@@ -61,7 +61,7 @@ The light still crosses at that place and goes on. Put your eye further back and
 ::: fig
 <div id="fig2"></div>
 
-[Light goes from a point 30 cm in front of a lens to a point 15 cm behind it. Left: how late each way arrives, in waves of green light. Right: the arrows of all ways, added head to tail.]{.soft}
+[Light goes from a point 30 cm in front of a lens to a point 15 cm behind it. Left: how late each way arrives, in waves of green light. Right: the arrows of all ways, added head to tail. Only the ways along one line across the middle of the lens are counted.]{.soft}
 :::
 
 ::: txt
@@ -124,7 +124,7 @@ Here $\lambda$ is the length of the light's wave, and the thing is far away, so 
 
 ### What this picture leaves out
 
-Step 1 holds for small $y$. Far from the middle of the lens, the ways through a round face no longer take equal times, and the whole picture gets a little soft. Also, $n$ is not the same for all colours, so red and blue meet at slightly different places. Good lenses use several pieces of glass to cancel both faults.
+Steps 1 and 2 hold for small $y$. Far from the middle of the lens, the ways through a round face no longer take equal times, and the whole picture gets a little soft. Also, $n$ is not the same for all colours, so red and blue meet at slightly different places. Good lenses use several pieces of glass to cancel both faults.
 
 ## Say it back
 

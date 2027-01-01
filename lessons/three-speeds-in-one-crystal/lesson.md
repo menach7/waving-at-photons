@@ -23,7 +23,7 @@ Turn a piece of calcite and there is one direction in which nothing is seen doub
 :::
 
 ::: txt
-Geologists grind rock into a slice thinner than paper. They look at it between two crossed filters, with a lamp below. A clear grain that has two speeds of light shows a colour: its two swings come out of step, so some light passes the second filter, more for some colours than others.
+Geologists grind rock into a slice thinner than paper. They look at it between two crossed filters, with a lamp below. A clear grain that has two speeds of light shows a colour, unless its swings line up with the filters. Its two swings come out of step, so some light passes the second filter, more for some colours than others.
 
 At the right is a shape that stands for the grain: an egg. The light goes straight up through it. Tilt the table, and the egg tilts with the slice.
 
@@ -107,7 +107,7 @@ $$\tan^2V=\frac{1/n_1^2-1/n_2^2}{1/n_2^2-1/n_3^2}.$$
 ::: txt
 ### 3. Aragonite
 
-With $n=1.530$, 1.680 and 1.685, $V=80.4^\circ$ from axis 3, on either side. That is $2V=160.7^\circ$ across axis 3, so across axis 1 the two optic axes are only $180^\circ-160.7^\circ=19.3^\circ$ apart. Measurements give 18° to 19°. The answer is touchy: change $n_2$ by 0.001 and the angle moves by about 2°.
+With $n=1.530$, 1.680 and 1.685, $V=80.4^\circ$ from axis 3, on either side. That is $160.7^\circ$ across axis 3, so across axis 1 the two optic axes are only $180^\circ-160.7^\circ=19.3^\circ$ apart. Mineral tables call this smaller angle $2V$. Measurements give 18° to 19°. The answer is touchy: change $n_2$ by 0.001 and the angle moves by about 2°.
 
 ### 4. A grain's colour
 

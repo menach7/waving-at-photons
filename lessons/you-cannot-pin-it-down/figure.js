@@ -7,11 +7,11 @@
     return { f, dx: Math.sqrt(xx / n), dk: Math.sqrt(kk / n), speed: (k) => Math.exp(-2 * (s.w * k) ** 2) * (c ? Math.cos(k * c) ** 2 : 1) };
   }
   Lab("fig1", { h: 537, foot: true, label: "A wave in one place, and the speeds it is made of",
-    say: (s) => { const q = look(s); return (s.two ? "Two lumps, each " : "One bell, ") + s.w.toFixed(2) + " nanometres wide. The place is uncertain by " + q.dx.toFixed(2) + " nanometres and the speed by " + (1000 * HM * q.dk).toFixed(0) + " kilometres per second. The product is " + (2 * q.dx * q.dk).toFixed(2) + " times the smallest possible."; },
+    say: (s) => { const q = look(s); return (s.two ? "Two lumps, each" : "One bell,") + " with a spread of " + s.w.toFixed(2) + " nanometres. The place is uncertain by " + q.dx.toFixed(2) + " nanometres and the speed by " + (1000 * HM * q.dk).toFixed(0) + " kilometres per second. The product is " + (2 * q.dx * q.dk).toFixed(2) + " times the smallest possible."; },
     find: [["Settle the speed to within 200 km/s.", (s) => 1000 * HM * look(s).dk < 200], ["Make a product more than three times the smallest.", (s) => { const q = look(s); return 2 * q.dx * q.dk > 3; }]],
-    controls: [{ name: "two", options: ["One bell", "Two lumps"], value: 0 }, { name: "w", label: "Width of each bell", min: 0.05, max: 0.4, step: 0.01, value: 0.15, show: (v) => v.toFixed(2) + " nm" }],
+    controls: [{ name: "two", options: ["One bell", "Two lumps"], value: 0 }, { name: "w", label: "Spread of each bell", min: 0.05, max: 0.4, step: 0.01, value: 0.15, show: (v) => v.toFixed(2) + " nm" }],
     draw(k, s) {
-      const q = look(s), X = (x) => 450 + x * 270, y = 150, top = q.f(s.two ? 0.35 : 0), xs = Array.from({ length: 1201 }, (_, i) => -1.6 + i * 3.2 / 1200);
+      const q = look(s), X = (x) => 450 + x * 270, y = 150, xs = Array.from({ length: 1201 }, (_, i) => -1.6 + i * 3.2 / 1200), top = Math.max(...xs.map(q.f));      // wide lumps melt into one, highest in the middle
       k.area([[X(-1.6), y], ...xs.map((x) => [X(x), y - 100 * (q.f(x) / top) ** 2]), [X(1.6), y]], k.violet, 0.28);
       k.line(xs.map((x) => [X(x), y - 100 * q.f(x) / top]), k.violet, 2.5);
       k.line([[X(-1.6), y], [X(1.6), y]], k.soft, 1.5); for (const v of [-1, 0, 1]) { k.line([[X(v), 254], [X(v), 262]], k.soft, 1.5); k.text(String(v), X(v), 282, { c: k.soft, size: 17, align: "center" }); } k.line([[X(-1.6), 254], [X(1.6), 254]], k.soft, 1.5);

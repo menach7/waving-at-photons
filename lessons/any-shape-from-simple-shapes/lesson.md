@@ -81,11 +81,11 @@ Slide the time forward and watch the bars.
 ::: txt
 ### 1. Separate the two
 
-For a string, $\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$. Try $y=X(x)\,T(t)$ and divide:
+For a string, $\partial^2y/\partial t^2=v^2\,\partial^2y/\partial x^2$, where $v$ is the speed of a wave along it. Try $y=X(x)\,T(t)$ and divide:
 $$\frac{T''}{v^2T}=\frac{X''}{X}.$$
-The left side depends only on time and the right only on place, so both equal one constant. With both ends held, a distance $L$ apart (not the coil $L$ of a cable), only
+The left side depends only on time and the right only on place, so both equal one constant. It must be negative, or the curve could not come back to zero at both ends. With both ends held, a distance $L$ apart (not the coil $L$ of a cable), only
 $$X=\sin\frac{n\pi x}{L},\qquad n=1,2,3\ldots$$
-fit, and then $T=\cos(n\pi vt/L)$ if the string is let go from rest. This is *separation of variables*.
+fit, at any height, and then $T=\cos(n\pi vt/L)$ if the string is let go from rest. This is *separation of variables*.
 :::
 
 ::: txt
@@ -97,6 +97,7 @@ Pulled in the middle to height 1, the first five are 0.81, 0, −0.090, 0 and 0.
 
 For the rod each wave dies instead:
 $$e^{-n^2\pi^2Dt/L^2}.$$
+$D$, the *thermal diffusivity*, says how fast heat spreads in a material: $1.11\times10^{-4}$ m²/s in copper.
 In 10 cm of copper the first falls to 37% in 9.1 s, the third in 1.0 s.
 :::
 :::::
@@ -149,7 +150,7 @@ A JPEG picture saves space mostly by
 
 ::::: two
 ::: txt
-**1.** A square wave of height 1 is $\frac{4}{\pi}\left(\sin x+\frac13\sin3x+\frac15\sin5x+\ldots\right)$. What do the first three terms give at $x=\pi/2$?
+**1.** A square wave that jumps between −1 and 1 is $\frac{4}{\pi}\left(\sin x+\frac13\sin3x+\frac15\sin5x+\ldots\right)$. What do the first three terms give at $x=\pi/2$?
 
 <details><summary>Worked answer</summary>
 

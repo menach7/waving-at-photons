@@ -61,7 +61,7 @@ In a sodium street lamp a 3s electron is lifted to 3p. When it falls back it giv
 :::
 
 ::: txt
-The table falls into four blocks. An element's block is the letter of the part that was being filled when it was reached.
+The table falls into four blocks. An element's block is the letter of the part that the order of filling (step 2 below) has reached there, even for the few atoms that break the order.
 
 **Guess first.** How wide is the d block, counted in elements?
 
@@ -112,7 +112,7 @@ The rule is only a rule. These lists are what measurement finds.
 
 ### What this picture leaves out
 
-The address belongs to a simple picture, with each electron in a cloud of its own. In a real atom the electrons [share one wave](../no-two-alike/index.html). Some books write 3d before 4s: the same atom. A charged atom needs care: when iron loses two electrons it is the 4s pair that goes, leaving [Ar] 3d⁶. No known element has a g electron in its resting state. Books also differ on where to put lanthanum and lutetium in the table.
+The address belongs to a simple picture, with each electron in a cloud of its own. In a real atom the electrons [share one wave](../no-two-alike/index.html). Some books write 3d before 4s: the same atom. The 4s pair fills first, yet it also leaves first, because it reaches farther out than 3d: iron that has lost two electrons is [Ar] 3d⁶. No known element has a g electron in its resting state. Books also differ on where to put lanthanum and lutetium in the table.
 
 ## Say it back
 

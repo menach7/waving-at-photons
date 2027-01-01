@@ -19,7 +19,7 @@ Dive into a pool, look up at a slant, and the surface turns into a perfect mirro
 ::: fig
 <div id="fig1"></div>
 
-[Light in glass meets the surface from below: the wave itself, drawn as a narrow beam on a picture about 10 micrometres wide. Violet and blue are its two directions of swing. Past the limit, what is left outside only runs along the surface and dies away within a wavelength or so. With a second piece of glass the slant starts at 42°, just past the limit.]{.soft}
+[Light in glass meets the surface from below: the wave itself, drawn as a narrow beam on a picture about 10 micrometres wide. Violet marks its crests and blue its troughs. Past the limit, what is left outside only runs along the surface and dies away within a wavelength or so. With a second piece of glass the slant starts at 42°, just past the limit.]{.soft}
 :::
 
 ::: txt
@@ -117,7 +117,7 @@ Glass at $45^\circ$, 633 nm. The bracket squared is 2.78.
 
 ### 7. A fibre
 
-Core 1.450, coat 1.445. The limit is $\arcsin(1.445/1.450)=85.2^\circ$, so rays up to $4.8^\circ$ from the axis are kept.
+Core 1.450, coat 1.445. The limit is $\arcsin(1.445/1.450)=85.2^\circ$, so rays inside the core up to $4.8^\circ$ from the axis are kept.
 :::
 :::::
 

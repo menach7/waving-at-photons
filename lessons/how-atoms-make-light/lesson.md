@@ -20,7 +20,7 @@ A neon sign glows orange-red, some street lamps yellow: each kind of atom has it
 ::: fig
 <div id="fig1"></div>
 
-[A slice through the atom, 14 Bohr radii wide. Stronger colour means the electron is more likely to be there (the strength of the colour is the square root of the probability, so faint parts show). The *2p* button has its own, stronger colour scale, so do not compare its brightness with the others; and the bright centre of *1s* goes beyond the strongest colour. The red dot is the centre of the cloud. The curve is its height. The *1s + 2p* swing really takes 0.41 femtoseconds; here it takes 4 seconds. Left: a hydrogen lamp, drawn, not to scale. Its pink glow comes from other jumps than this one. Glass and air stop its ultraviolet, hence the special window and the empty tube. A real atom left in *2p* does not stay: it soon drops to *1s* by itself, and shines.]{.soft}
+[A slice through the atom, 14 Bohr radii wide. Stronger colour means the electron is more likely to be there (the strength of the colour is the square root of the probability, so faint parts show). The *2p* button has its own, stronger colour scale, so do not compare its brightness with the others; and the bright centre of *1s* goes beyond the strongest colour. The red dot is the centre of the cloud. The curve is its height. The *1s + 2p* swing really takes 0.41 femtoseconds; here it takes 4 seconds. Left: a hydrogen lamp, drawn, not to scale. Its pink glow comes from other jumps than this one. Glass and air stop its ultraviolet, hence the special window and the empty tube. A real atom left in *2p* does not stay: it soon drops to *1s* by itself, and shines. The detector here leaves that light out: it shows only the light of a swinging centre.]{.soft}
 :::
 
 ::: txt
@@ -74,7 +74,7 @@ Three ideas are enough.
 
 **What if** the two states had the same energy? Then there is no beat, the cloud stands still, and no light comes out.
 
-[Every choice takes 4 seconds on screen, whatever its real speed. The *2p + 3d* picture is 28 Bohr radii wide, because these states are larger.]{.soft}
+[Every choice takes 4 seconds on screen, whatever its real speed. The *2p + 3d* picture is 28 Bohr radii wide, because these states are larger. Each choice has its own colour scale, so do not compare their brightness; in the first, the bright centre of *1s* goes beyond the strongest colour.]{.soft}
 :::
 :::::
 

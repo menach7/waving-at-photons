@@ -19,7 +19,7 @@ Cables, pipes and fibres hold a wave in. An aerial lets it go. A car's old FM ae
 ::: fig
 <div id="fig1"></div>
 
-[A radio drives a straight aerial, fed in its middle. Far off, a second aerial lights a lamp. Below: the electrons and the current in the wire, and the share of the radio's power that goes out at each frequency.]{.soft}
+[A radio drives a straight aerial, fed in its middle. Far off, a second aerial lights a lamp. Below: the electrons in the wire, how strong the current gets at each place (on opposite sides of the thin line it flows opposite ways), and the share of the radio's power that goes out at each frequency.]{.soft}
 :::
 
 ::: txt
@@ -41,7 +41,7 @@ Tune the length, then the frequency.
 
 **Shaken charge sends waves.** The radio pushes electrons up and down the wire.
 
-**The wire has its own rhythm.** The push runs from the middle to the ends, turns round there and comes back. When the wire is about half a wave long, the way there and back takes half a swing. By then the radio is pushing the other way too, so the two [add](../waves-that-stand-on-a-line/index.html), and a small push makes a large current.
+**The wire has its own rhythm.** The push runs from the middle to the ends, turns round there and comes back, now pushing the other way. When the wire is about half a wave long, the way there and back takes half a swing. By then the radio is pushing the other way too, so the two [add](../waves-that-stand-on-a-line/index.html), and a small push makes a large current.
 
 **Too short or too long, the pushes get in each other's way**, and little goes out. At one and a half waves the pushes fit again. A wire fed in the middle like this is a *dipole antenna* (*antenna* is another word for aerial).
 
@@ -93,7 +93,7 @@ only 2 Ω at a tenth of a wave.
 
 ### What this picture leaves out
 
-A thin bare wire alone in empty space, and a radio with nothing to tune a wrong length with. The ground, a car body or your hand change the numbers. A thicker wire has to be cut a little shorter still. Close to the wire there is also energy that goes out and comes back without leaving. The first figure uses a method that is rough for long wires.
+A thin bare wire alone in empty space, and a radio with nothing to tune a wrong length with. The power that does not go out turns back to the radio; it does not heat the wire. The ground, a car body or your hand change the numbers. A thicker wire has to be cut a little shorter still. Close to the wire there is also energy that goes out and comes back without leaving. The first figure uses a method that is rough for long wires.
 
 ## Say it back
 
@@ -101,7 +101,7 @@ Why is an aerial often about half a wave long?
 
 <details><summary>One possible answer</summary>
 
-Then the way to the ends and back takes half a swing. The returning push finds the radio pushing the other way too, so the two add, and the large current sends much power.
+Then the way to the ends and back takes half a swing. The push comes back turned the other way. By then the radio is pushing the other way too, so the two add, and the large current sends much power.
 
 </details>
 

@@ -20,7 +20,7 @@ Shout down a deep well and count until the echo: the count tells how deep it is.
 ::: fig
 <div id="fig1"></div>
 
-[Above left: a fibre 1 km long in a trench, with the source where it is as the minute starts. Above right: about ten metres of the glass under it. Below: one minute of echoes, filling in real time. The stretch is drawn far larger than real.]{.soft}
+[Above left: a fibre 1 km long in a trench, with the source where it is as the minute starts. Above right: about ten metres of the glass under it, a view that moves along with it and rests once it has passed the end. Below: one minute of echoes, filling in real time. The stretch is drawn far larger than real.]{.soft}
 :::
 
 ::: txt

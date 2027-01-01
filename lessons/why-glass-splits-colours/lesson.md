@@ -58,7 +58,7 @@ A few thin lines with dark between them. Mercury atoms send out only certain col
 ::: fig
 <div id="fig2"></div>
 
-[An electron on a spring, shaken by light. Slowed down enormously. The curve is the index that follows from it, fitted to ordinary glass.]{.soft}
+[An electron on a spring, shaken by light. Slowed down enormously. The curve is the index that follows from it, fitted to ordinary glass in visible light. Far beyond violet, where such glass lets no light through, it is only the model.]{.soft}
 :::
 
 ::: txt

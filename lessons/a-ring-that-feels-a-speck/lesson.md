@@ -80,7 +80,7 @@ Find the smallest speck you can see.
 
 In a field a small ball becomes a dipole, with
 $$\alpha=4\pi r^3\,\frac{n^2-1}{n^2+2}.$$
-It grows with the volume. Here $n=1.57$, in air.
+It grows with the speck's volume. Many books put $\varepsilon_0$ in front; it is left out here, so $\alpha$ is in m³. Here $n=1.57$, in air.
 
 ### 2. Two waves, joined
 

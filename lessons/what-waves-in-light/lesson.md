@@ -126,7 +126,7 @@ It falls as $1/r$, and not as $1/r^2$. That is why light gets so far.
 
 ### 6. The power
 
-The power per area is $c\varepsilon_0E_\perp^2$, which goes as $\sin^2\theta$. The sum over a ball, with $\int\sin^2\theta\,d\Omega=8\pi/3$, is
+At each moment the power per area is $c\varepsilon_0E_\perp^2$, which goes as $\sin^2\theta$. (The $\tfrac12$ in step 4 came from the mean over a swing.) The sum over a ball, with $\int\sin^2\theta\,d\Omega=8\pi/3$, is
 $$P=\frac{q^2a^2}{6\pi\varepsilon_0c^3}.$$
 :::
 :::::

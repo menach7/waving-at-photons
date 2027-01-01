@@ -121,7 +121,7 @@ with no time in it. Measure the energy of one electron and you find $E_1$ or $E_
 
 ### 6. The ball
 
-Near step $n_0$ neighbouring energies differ by about $2n_0E_1$. All neighbours beat together with the period
+Near step $n_0$ neighbouring energies differ by about $2n_0E_1$. So at first all neighbours beat nearly together, with the period
 $$T=\frac h{2n_0E_1}=\frac{2L}{v},\qquad v=\frac{n_0h}{2mL}.$$
 That is the time for a ball of speed $v$ to go there and back. The quantum beat *is* the bounce.
 

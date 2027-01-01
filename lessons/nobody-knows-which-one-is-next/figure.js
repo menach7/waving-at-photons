@@ -57,9 +57,9 @@
   const SIZES = [20, 400, 8000], made = {};
   const sorted = (i, go) => made[i + ":" + go] || (made[i + ":" + go] = throwOf(SIZES[i], 11 + go).sort((a, b) => a - b));
   const stray = (s) => {      // the furthest this run goes from the curve, over five half-lives, as a share of the start
-    const q = sorted(s.n, s.go || 0), n = q.length; let worst = 0;
-    for (let i = 0; i < n && q[i] <= 5; i++) { const c = 2 ** -q[i]; worst = Math.max(worst, Math.abs(1 - i / n - c), Math.abs(1 - (i + 1) / n - c)); }
-    return worst;
+    const q = sorted(s.n, s.go || 0), n = q.length; let worst = 0, i = 0;
+    for (; i < n && q[i] <= 5; i++) { const c = 2 ** -q[i]; worst = Math.max(worst, Math.abs(1 - i / n - c), Math.abs(1 - (i + 1) / n - c)); }
+    return Math.max(worst, Math.abs(1 - i / n - 2 ** -5));      // and at the end of the graph
   };
   const percent = (v) => (v < 0.095 ? (100 * v).toFixed(1) : Math.round(100 * v)) + "%";
   Lab("fig2", { h: 380, foot: true, label: "A graph of the share of atoms left against time: the smooth law, and a run by chance with few or many atoms, which is ragged or smooth",

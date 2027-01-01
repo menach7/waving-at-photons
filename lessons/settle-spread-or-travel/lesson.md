@@ -41,7 +41,7 @@ Change the resistance and run the time.
 
 **Look at your neighbours.** In all three rules, each place compares itself with the average of its two neighbours.
 
-**Travel.** With no resistance, a difference changes the place's *speed*. It overshoots, and the change runs along the cable as a sharp front.
+**Travel.** With no resistance, a difference changes the place's *speed*. It overshoots the average, and the change runs along the cable as a sharp front.
 
 **Spread.** With much resistance, a difference changes the place's *value*: it moves toward the average and never overshoots. The front melts into a slope that creeps.
 

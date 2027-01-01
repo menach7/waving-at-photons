@@ -48,7 +48,7 @@ It is pushed out. In a bubble light is faster than in the water around it. It be
 
 **Light carries momentum.** Send light to one side and you are pushed to the other. A torch pushes your hand back too, but far too little to notice.
 
-**The bright side wins.** Every ray through the bead is bent and pushes it. Rays from the bright side push harder. The sum points to the brightest place.
+**The bright side wins.** Every ray through the bead is bent and pushes it. Rays from the bright side push harder. For a glass or plastic bead the sum points to the brightest place.
 
 **Focus holds it in all directions.** Behind a strong lens the brightest place is a single point. The bead is pulled to it from every side, also from above and below. This is an *optical tweezer*. Arthur Ashkin built it, and won a share of the 2018 Nobel Prize for it.
 
@@ -128,7 +128,7 @@ Measure $f_c$ and you have $k$ without ever touching the bead.
 
 ### What this picture leaves out
 
-Drawing rays works for beads much larger than the wavelength. For very small ones it is better to think of the bead as a small antenna that is drawn to the strongest field. Also left out: the small part of the light that is reflected, which pushes the bead along the beam. That is why the focus has to be so sharp.
+Drawing rays works for beads much larger than the wavelength. A bead of 1 µm is only one to three wavelengths across, so for it the rays are a rough guide; the spring and the jitter do not depend on them. For very small ones it is better to think of the bead as a small antenna that is drawn to the strongest field. Also left out: the small part of the light that is reflected, which pushes the bead along the beam. That is why the focus has to be so sharp.
 
 ## Say it back
 

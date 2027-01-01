@@ -108,7 +108,7 @@ The brightness is $I=I_0\left(\frac{\sin\beta}\beta\right)^2$.
 
 $\sin\beta=0$ but $\beta\ne0$, so $\beta=\pm\pi,\pm2\pi,\dots$:
 $$w\sin\theta=m\lambda,\qquad m=\pm1,\pm2,\dots$$
-On a screen at a distance $L$, the bright middle is $2\lambda L/w$ wide.
+On a screen at a distance $L$, the bright middle is $2\lambda L/w$ wide, as long as the angles are small.
 
 ### 3. The side bands are weak
 
@@ -125,7 +125,7 @@ $$\sin\theta=1.22\,\frac\lambda D .$$
 
 ### 5. What an eye can tell apart
 
-Two points can just be told apart when the middle of one falls on the first dark ring of the other. For a pupil of 3 mm and green light, $\theta=1.22\times550\times10^{-9}/0.003=2.24\times10^{-4}$. Headlights 1.5 m apart reach this limit at
+Two points can just be told apart when the middle of one falls on the first dark ring of the other. For a pupil of 3 mm and green light, $\theta=1.22\times550\times10^{-9}/0.003=2.24\times10^{-4}$ radians (for so small an angle, $\sin\theta=\theta$). Headlights 1.5 m apart reach this limit at
 $$\frac{1.5}{2.24\times10^{-4}}=6.7\ \text{km}.$$
 
 ### 6. The same rule as for electrons
@@ -149,7 +149,7 @@ Light turns dark where the waves from the two halves of the gap cancel. That nee
 </details>
 
 ::: card
-Spread = wavelength divided by gap. Narrower gap, wider light.
+Spread to each side (an angle, in radians) = wavelength divided by gap. Narrower gap, wider light.
 :::
 
 ## Check yourself
@@ -196,7 +196,7 @@ $x=\lambda L/w=633\times10^{-9}\times3.0/(80\times10^{-6})=24$ mm. Turn it round
 
 <details><summary>Worked answer</summary>
 
-$\theta=1.22\times550\times10^{-9}/2.4=2.8\times10^{-7}$. On the Moon that is $2.8\times10^{-7}\times3.84\times10^8=107$ m. It cannot see the flags.
+$\theta=1.22\times550\times10^{-9}/2.4=2.8\times10^{-7}$ radians. On the Moon that is $2.8\times10^{-7}\times3.84\times10^8=107$ m. It cannot see the flags.
 
 </details>
 :::

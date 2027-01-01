@@ -70,7 +70,7 @@ The same limit can be put as one number. $S$ is a score for how well the two lis
 
 For any plan made in advance, $S$ is never more than **2**. The maths takes four lines, and you can check it.
 
-Start with the directions close together and spread them out. Quantum theory climbs over the line, to 2.83 at 45°. Spread them further and it falls again.
+Start with the directions far apart and bring them closer. Quantum theory climbs over the line, to 2.83 at 45°. Bring them closer still and it falls back to 2.
 
 In 2015 a team in Delft did it with electrons 1.3 km apart, choosing the directions too late for any signal to cross. They found $2.42\pm0.20$.
 
@@ -96,7 +96,7 @@ $$E(\theta)=\sin^2\frac\theta2-\cos^2\frac\theta2=-\cos\theta .$$
 
 ### 3. The simple plan
 
-Let each pair carry a hidden direction. The first says "up" if its magnet is within 90° of it. The second says "down" if its own magnet is within 90° of it. So each magnet has a dividing line, square to it. The two answer alike when the hidden arrow falls between the two dividing lines, on either side, so $P_{\text{same}}=\theta/180°$. That is the straight dashed line.
+Let each pair carry a hidden direction. The first says "up" if its magnet is within 90° of it. The second says "down" if its own magnet is within 90° of it. So each magnet has a dividing line, square to it. Turn the second magnet by $\theta$, and its line sweeps over two wedges, each $\theta$ wide, on opposite sides. The two answer alike when the hidden arrow falls in one of these wedges, so $P_{\text{same}}=2\theta/360°=\theta/180°$. That is the straight dashed line.
 :::
 
 ::: txt
@@ -131,7 +131,7 @@ Why is a pair of gloves not enough to explain this?
 
 <details><summary>One possible answer</summary>
 
-Gloves have their answer from the start. Any pair with ready answers keeps $S$ at 2 or below. Measured pairs of particles go above 2. So their answers were not all there from the start.
+Gloves have their answer from the start. Any pair with ready answers keeps $S$ at 2 or below. Measured pairs of particles go above 2. So, unless something far away can matter at once, their answers were not all there from the start.
 
 </details>
 

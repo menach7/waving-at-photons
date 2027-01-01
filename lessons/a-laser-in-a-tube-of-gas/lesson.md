@@ -19,7 +19,7 @@ In a relay, one runner gets up to speed and hands the stick to another. In the r
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up. Top right: a few atoms inside, not to scale. Below: three steps of neon and one of helium, with the neon atoms on them as dots. The rates in this model are chosen to show the idea, not measured. The mirrors here lose next to nothing, so any growth at all gives a beam, even in a wide tube; the next figure counts their loss.]{.soft}
+[Top left: the set-up. Top right: a few atoms inside, not to scale. Below: three steps of neon and one of helium, with the neon atoms on them as dots (at most 40 are drawn on the waiting step). The rates in this model are chosen to show the idea, not measured. The mirrors here lose next to nothing, so any growth at all gives a beam, even in a wide tube; the next figure counts their loss.]{.soft}
 :::
 
 ::: txt
@@ -63,11 +63,11 @@ Red helium-neon lasers were once widely used to read barcodes at supermarket che
 ::: txt
 Neon atoms that have given their light pile up on the waiting step. Electrons can kick them back to the lower step, which spoils the laser. In a thin tube they reach the wall sooner.
 
-**Guess first.** A tube twice as wide holds four times more gas. Does it make passing light grow faster?
+**Guess first.** A tube twice as wide has room for more gas. Does it make passing light grow faster?
 
 <details><summary>Check your guess</summary>
 
-No, more slowly: about half as fast. Each neon atom takes longer to reach the wall.
+No, more slowly: about half as fast, even with the gas in each tube at its best pressure. Each neon atom takes longer to reach the wall.
 
 </details>
 

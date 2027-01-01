@@ -23,7 +23,7 @@ Warm a plate in a microwave oven that does not turn, and some bites come out hot
 :::
 
 ::: txt
-A source swings the voltage at one end of the line 100 million times a second. A wave runs out. At the far end, part or all of it turns back, as in [Echoes in a cable](../echoes-in-a-cable/index.html).
+A source swings the voltage at one end of the line 100 million times a second. A wave runs out at about two thirds of the speed of light, as in many cables, so it is 2 m long. At the far end, part or all of it turns back, as in [Echoes in a cable](../echoes-in-a-cable/index.html).
 
 The end can be a *short*, where core and shield are joined, or *open*, where nothing is joined, like the crushed and the cut cable there.
 
@@ -108,7 +108,7 @@ The source here takes in the echo, so nothing turns back a second time. This lin
 
 ## Say it back
 
-Two waves pass a quiet place all the time. Why does the meter there read nothing?
+The line ends in a short or is open. Two waves pass a quiet place all the time. Why does the meter there read nothing?
 
 <details><summary>One possible answer</summary>
 

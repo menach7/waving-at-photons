@@ -81,7 +81,7 @@ It comes out upside down: what was sent as 1 is seen as 0. The curve falls on on
 
 A field $E$ changes the index by
 $$\Delta n=\tfrac12 n^3 r E,$$
-with $r$ the crystal's electro-optic coefficient. In lithium niobate at 1550 nm, $n=2.14$ and $r=30.9$ pm/V.
+with $r$ the crystal's electro-optic coefficient. In lithium niobate at 1550 nm, $n=2.14$ and $r=30.9$ pm/V. This is for light that swings along the crystal's one special direction, with the field $E$ along it too. With the field still along it, light that swings across it has a smaller $r$, about a third.
 
 ### 2. Half a wave
 

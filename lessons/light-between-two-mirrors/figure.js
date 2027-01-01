@@ -3,7 +3,8 @@
   const coef = (r) => 4 * r / (1 - r) ** 2;                                        // F' of the formula for T
   const through = (s) => { const r = s.r / 100; return s.two ? 1 / (1 + coef(r) * Math.sin(Math.PI * s.w) ** 2) : 1 - r; };
   const inside = (s) => (s.two ? through(s) / (1 - s.r / 100) : 1 - s.r / 100);       // forward-running light, compared with what comes in
-  const pct = (v) => (v < 5e-6 ? "0" : (100 * v).toFixed(v < 0.0995 ? (v < 0.00095 ? 3 : 1) : 0)) + "%";
+  /* a share and the rest of it get the same number of decimals, so that the two add up to 100% */
+  const pct = (v) => { const least = Math.min(v, 1 - v); return (100 * v).toFixed(least < 5e-6 || least >= 0.0995 ? 0 : least < 0.00095 ? 3 : 1) + "%"; };
 
   Lab("fig1", { h: 500, animate: true, label: "Light and two mirrors",
     say: (s) => (s.two ? "Two mirrors, each reflecting " + s.r + " percent. " + s.w.toFixed(2) + " waves fit in a round trip. " : "One mirror reflecting " + s.r + " percent. ") + pct(through(s)) + " of the light is sent through and " + pct(1 - through(s)) + " is sent back." + (s.two ? " The light moving forward inside is " + inside(s).toFixed(1) + " times what comes in." : ""),

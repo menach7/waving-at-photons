@@ -56,7 +56,7 @@
       k.text("gold: going in · red: coming back", 652, 68, { align: "center", c: k.soft, size: 15 });
       /* what joins at the surface: the parts of the field that lie along it */
       const inn = out ? 1 : q.ci, back = out ? q.rs : -q.rp * q.ci, on = out ? q.ts : q.tp * q.ct;
-      k.text("the field along the surface must join:", 652, 374, { align: "center", bold: true, size: 16 });
+      k.text("electric field along the surface joins:", 652, 374, { align: "center", bold: true, size: 16 });
       k.text("above: " + inn.toFixed(2) + (back < 0 ? " − " : " + ") + Math.abs(back).toFixed(2) + " = " + (inn + back).toFixed(2), 652, 406, { align: "center", size: 18 });
       k.text("below: " + on.toFixed(2), 652, 436, { align: "center", size: 18 });
       k.foot(pct(R) + " comes back", pct(1 - R) + " goes through");

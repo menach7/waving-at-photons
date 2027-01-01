@@ -60,11 +60,11 @@ Every electron also has a *spin*. It acts like a tiny magnet, and a measurement 
 ::: fig
 <div id="fig2"></div>
 
-[Two particles in a box, one on step 1 and one on step 2. They do not push each other at all. Stronger colour means likely. On the dashed line both would be at the same place.]{.soft}
+[Two particles in a box, one on step 1 and one on step 2; for different particles, either one may be on step 1. They do not push each other at all. Stronger colour means more likely, with faint parts drawn too strong. On the dashed line both would be at the same place. Its middle is empty for every kind, because the wave of step 2 is zero there.]{.soft}
 :::
 
 ::: txt
-Two *different* particles do not care about each other: they can be anywhere.
+Two *different* particles do not care about each other: they can be at the same place.
 
 Two electrons with the **same spin** are never at the same place. Along the dashed line the picture is empty. Yet there is no force between them here. The rule alone keeps them apart.
 

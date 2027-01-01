@@ -78,6 +78,7 @@
       const hf = HC / (1000 * 10 ** s.l), kT = kB * s.T, x = hf / kT, Y = (E) => 410 - 100 * E, q = 1 - Math.exp(-x);
       k.line([[80, 40], [80, 410]], k.soft, 2); [0, 1, 2, 3].forEach((v) => k.text(v, 66, Y(v) + 6, { align: "right", size: 17, c: k.soft })); k.text("energy (eV)", 40, 26, { size: 17, c: k.soft });
       for (let n = 0; n * hf < 3.65; n++) { const y = Y(n * hf), P = q * Math.exp(-n * x); k.line([[90, y], [400, y]], k.line_, hf < 0.12 ? 1 : 2); if (P > 0.0015) k.line([[92, y], [92 + 300 * P / Math.max(q, 0.0001) * Math.min(1, 0.35 + q), y]], k.violet, Math.max(2, Math.min(12, 60 * hf))); }
+      if (hf >= 3.65) { k.arrow(110, 80, 110, 48, k.violet, 3); k.text("next step up: " + hf.toFixed(2) + " eV", 126, 70, { size: 17 }); }      // the first step lies above this chart
       k.line([[90, Y(kT)], [400, Y(kT)]], k.red, 2.5, [9, 7]); k.box(208, Y(kT) - 28, 192, 25, k.paper); k.text("old theory: mean = kT", 396, Y(kT) - 9, { align: "right", size: 17, c: k.red });
       k.foot("the lumps leave " + (g(x) < 0.001 ? "less than 0.1%" : (100 * g(x)).toFixed(g(x) < 0.1 ? 1 : 0) + "%"), "one step: " + (hf < 0.1 ? hf.toFixed(3) : hf.toFixed(2)) + " eV");
       const p = k.plot({ x: 500, y: 70, w: 360, h: 270, xr: [0, 8], yr: [0, 1.05], xl: "one step ÷ kT", yl: "mean energy ÷ kT", xt: [0, 2, 4, 6, 8], yt: [0, 0.5, 1] }); k.line([[500, p.Y(1)], [860, p.Y(1)]], k.red, 2, [9, 7]); p.curve(g, k.violet);

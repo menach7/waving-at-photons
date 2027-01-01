@@ -43,7 +43,7 @@ Change the length of the fibre and watch the colours. Then change the flash.
 
 **In glass each colour has its own speed.** This is *dispersion*. The speed meant here is the *group speed*: that of a packet of waves of nearly one colour, not that of the crests inside it. In ordinary fibre at 1550 nm the shorter wavelengths run faster. So they lead, and the longer ones trail.
 
-**No colour is lost.** None is made or taken away. They only change their order in time.
+**Spreading loses no colour.** It makes none and takes none away. The colours only change their order in time.
 
 ### Long lines
 
@@ -83,7 +83,7 @@ Find the start that gives the shortest arrival.
 
 A bell-shaped (*Gaussian*) flash $T$ long, with all its colours starting together, holds a band of frequencies about $\Delta\nu=0.44/T$ wide, a band of wavelengths $\Delta\lambda=\lambda^2\Delta\nu/c$. For 50 ps at 1550 nm that is 0.07 nm. (1 ps, a picosecond, is a thousandth of a nanosecond.)
 
-The fibre's *dispersion* $D$ says how much longer one wavelength takes than another in a fibre of length $L$ (this $D$ is not the $D$ of spreading heat):
+The fibre's *dispersion* $D$ says how much longer one wavelength takes than another, for each nm between them and each km of fibre (this $D$ is not the $D$ of spreading heat). Over a length $L$ the delay is
 $$\Delta t=D\,L\,\Delta\lambda.$$
 With $D=17$ ps/(nm km), light 1 nm wide is spread over 1.7 ns by 100 km.
 :::
@@ -93,13 +93,13 @@ With $D=17$ ps/(nm km), light 1 nm wide is spread over 1.7 ns by 100 km.
 
 A Gaussian flash whose colours start together stays Gaussian and grows:
 $$T(L)=T\sqrt{1+(L/L_D)^2},\qquad L_D=\frac{T^2}{1.665^2\,|\beta_2|}.$$
-Here $\beta_2=-D\lambda^2/(2\pi c)=-21.7$ ps²/km is the same dispersion, counted by frequency instead of wavelength. After the length $L_D$ the flash is $\sqrt2$ times as long. The number $1.665=2\sqrt{\ln2}$ is there because $T$ is measured at half height. Always count $L$ from where the colours were together. For 50 ps, $L_D=41.6$ km: 78 ps after 50 km and 130 ps after 100 km. A 25 ps flash is 242 ps after 100 km.
+Here $\beta_2=-D\lambda^2/(2\pi c)=-21.7$ ps²/km is the same dispersion, counted by frequency instead of wavelength. After the length $L_D$ the flash is $\sqrt2$ times as long. The number $1.665=2\sqrt{\ln2}$ is there because $T$ is measured where the power is half its highest. Always count $L$ from where the colours were together. For 50 ps, $L_D=41.6$ km: 78 ps after 50 km and 130 ps after 100 km. A 25 ps flash is 242 ps after 100 km.
 :::
 :::::
 
 ### What this picture leaves out
 
-$D$ itself changes a little with colour, so at 1310 nm and in shifted fibre a little spreading is left. Many lasers give a wider band of colours than the flash needs, and then it spreads more. Widths are taken at half height. The heights here leave out the light the glass takes: after 100 km about 1% is left. The stripes are only a picture: in a short flash no colour has a sharp time of arrival.
+$D$ itself changes a little with colour, so at 1310 nm and in shifted fibre a little spreading is left. Many lasers give a wider band of colours than the flash needs, and then it spreads more. All widths, of flashes and of bands, are taken at half the highest power, not at half the height of the wave. The heights here leave out the light the glass takes: after 100 km about 1% is left. The stripes are only a picture: in a short flash no colour has a sharp time of arrival.
 
 ## Say it back
 

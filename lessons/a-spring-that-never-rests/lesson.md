@@ -121,7 +121,7 @@ About one time in six, the particle is where a ball could not be.
 
 Measured step: 0.266 eV, so $\omega=4.04\times10^{14}$ per second, which is $2\pi$ times the 64 million million swings. The two atoms move against each other with the mass $\mu=m_Cm_O/(m_C+m_O)=1.14\times10^{-26}$ kg. The tremble is
 $$\Delta x=\sqrt{\frac{\hbar}{2\mu\omega}}=3.4\ \text{pm},$$
-3% of the distance between the atoms. At 300 K, $e^{-0.266/0.02585}=3\times10^{-5}$, so only about three in 100,000 are on the second step.
+3% of the distance between the atoms. At 300 K, $e^{-0.266/0.02585}=3\times10^{-5}$, so only about three in 100,000 are on step 1, the next above the lowest.
 :::
 :::::
 

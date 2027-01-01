@@ -53,7 +53,7 @@ It is squeezed along the bar. Near its built-in ends the bar curves the other wa
 
 ### A wire that feels the stretch
 
-A strain gauge turns this into a number. Its zigzag puts a long thin wire into a small spot, with nearly all of it lying one way. Glued to a surface, the wire is stretched when the surface is. It gets longer and thinner, so current finds it harder to get through: its *resistance* grows. The share by which it grows is about twice the strain, and an electric circuit can pick up a change of a few millionths.
+A strain gauge turns this into a number. Its zigzag puts a long thin wire into a small spot, with nearly all of it lying one way. Glued to a surface, the wire is stretched when the surface is. It gets longer and thinner, and the metal itself changes a little too, so current finds it harder to get through: its *resistance* grows. The share by which it grows is about twice the strain, and an electric circuit can pick up a change of a few millionths.
 
 Engineers glue such gauges to the girders of bridges and record how much each passing lorry stretches them. A girder that has grown weak stretches more under the same load. A bathroom scale can use them too: your weight bends small pieces of metal, and the gauges on them feel it.
 
@@ -105,7 +105,7 @@ The main directions are where $\tan2\theta=2e_{xy}/(e_{xx}-e_{yy})$. With $e_{xx
 ::: txt
 ### 3. Area, space, sound
 
-The area grows by the share $e_{xx}+e_{yy}$. In space there are three stretches and three slides: six numbers. In sound, the along wave is a stretch $e_{xx}=\partial u/\partial x$ that travels, and the across wave is a travelling slide $\gamma=\partial v/\partial x$.
+The area grows by the share $e_{xx}+e_{yy}$. In space there are three stretches and three slides: six numbers. In sound in a solid, the along wave is a stretch $e_{xx}=\partial u/\partial x$ that travels, and the across wave is a travelling slide $\gamma=\partial v/\partial x$.
 
 ### 4. The bar
 

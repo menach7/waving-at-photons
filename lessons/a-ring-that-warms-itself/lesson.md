@@ -87,7 +87,7 @@ At 1550 nm that is 11.5 pm, or 1.44 GHz, per degree. With $Q=10^7$ a line is 19 
 
 Let $x$ be the laser's distance from the cold line and $y$ the light in the ring, as a share of the most it can hold at this power: 1 at most. The warming moves the line by $p\,y$, so
 $$y=\frac{1}{1+(x-py)^2},$$
-with $x$ and $p$ in half-widths.
+with $x$ and $p$ in half-widths: half of the line's full width, so 9.7 MHz at $Q=10^7$.
 :::
 
 ::: txt

@@ -49,7 +49,7 @@
       k.ring(C[0], C[1], 30, k.soft, 2); k.dot(C[0], C[1] - swing(s.l) * Math.cos(w), 10, k.violet); k.text("one molecule, one electron", 290, 328, { align: "center" }); k.text("dashed: how much goes each way", 290, 352, { c: k.soft, size: 17, align: "center" });
       const p = k.plot({ x: 540, y: 55, w: 320, h: 220, xr: [400, 700], yr: [0, 10], xl: "wavelength (nm)", yl: "scattered power (700 nm = 1)", xt: [400, 500, 600, 700], yt: [1, 5, 10] });
       p.curve(power, k.gold); k.dot(p.X(s.l), p.Y(power(s.l)), 9, c); k.text(power(s.l).toFixed(1) + " × as much as 700 nm", 850, 90, { align: "right", bold: true });
-      k.text("Share of its full light that each swing sends you, at this colour", 30, 380, { bold: true });
+      k.text("Share of its full light each swing sends you, at every colour", 30, 380, { bold: true });
       [["in and out of the page", 1], ["up and down the page", share]].forEach(([n, v], i) => { const y = 418 + 36 * i; k.text(n, 30, y, { size: 19 }); k.box(290, y - 16, 470, 20, k.wash); k.box(290, y - 16, 470 * v, 20, k.gold); k.text(v.toFixed(2), 780, y, { size: 19 }); });
       k.foot("Polarised: " + Math.round(100 * pol(s.a)) + "%");
     } });

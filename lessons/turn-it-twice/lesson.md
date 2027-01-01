@@ -47,7 +47,7 @@ Hardly. The mismatch is only 1.7°. Small turns nearly forget their order, but n
 
 **Shifts add. Turns do not.** Step right then forward, or forward then right: same place. For turns the second one acts on a thing the first one has already moved.
 
-**The mismatch is itself a turn.** Compare the two results of small turns about the $x$ and $y$ axes. They differ by a tiny turn about $z$, the third axis.
+**The mismatch is itself a turn.** Compare the two results of small turns about the $x$ and $y$ axes. They differ by a tiny turn about $z$, the third axis. (The figure turns about "up" and "right" instead; any two axes at right angles do the same.)
 
 ### Act it out
 
@@ -57,7 +57,7 @@ Hold your flat hand like an aeroplane, the fingers as its nose, pointing away fr
 
 The step to an electron rests on a rule of quantum physics, stated here and not proved. A spin has a sure answer about an axis only if turning it about that axis, by any angle, leaves it the same. Only its *phase* may change, the clock hand of its wave, and no measurement of the spin shows that. "Up" stays "up" when turned about the upright axis. Turned about a sideways axis, it becomes something else.
 
-Now the order of turns comes in. If some state stayed the same under turns about both lines, their order would not matter to it. Then the turn that is left over, about the third line, would have to do nothing to it either. Only a thing with no spin at all is like that. So for an electron's spin no state stays the same under both, and none has a sure answer to both. You can know the spin along one direction, never along two.
+Now the order of turns comes in. If some state stayed the same under turns about both lines, their order would not matter to it. Then the turn that is left over, about the third line, would have to do nothing to it at all, not even to its phase. Pair the third line with each of the first two, and the same follows for them. Only a thing with no spin at all is like that. So for an electron's spin no state stays the same under both, and none has a sure answer to both. You can know the spin along one direction, never along two.
 
 ### The leftover shrinks as the square
 
@@ -117,7 +117,7 @@ At $\varphi=2\pi$ both entries are $-1$. At $4\pi$ both are $+1$. The half comes
 
 ### What this picture leaves out
 
-Mathematicians say that turns form a *group*, and that step 2 is its *algebra*. The same algebra has other solutions, for particles with spin 1, 3/2 and more, which behave differently in detail.
+Mathematicians say that turns form a *group*, and that step 2 is its *algebra*. The same algebra has a solution for each size of spin. The matrices $L_x,L_y,L_z$ of steps 1 and 2 are the solution for spin 1, and step 5 uses the one for spin one-half. Spin 3/2 and more have others, which behave differently in detail.
 
 ## Say it back
 

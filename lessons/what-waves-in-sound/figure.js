@@ -97,7 +97,7 @@
   /* fig2: a quake d km from a town. Both waves start at once; the recorder's line against time, in seconds. */
   const tAlong = (d) => d / 6, tAcross = (d) => d / 3.5;
   Lab("fig2", { h: 444, label: "A recorder in a town: the along wave arrives first, the across wave later",
-    say: (s) => "The quake is " + s.d + " kilometres away. The along wave arrives after " + tAlong(s.d).toFixed(0) + " seconds, the across wave after " + tAcross(s.d).toFixed(0) + " seconds. The wait between them is " + (tAcross(s.d) - tAlong(s.d)).toFixed(1) + " seconds.",
+    say: (s) => { const wait = tAcross(s.d) - tAlong(s.d); return "The quake is " + s.d + " kilometres away. The along wave arrives after " + tAlong(s.d).toFixed(0) + " seconds, the across wave after " + tAcross(s.d).toFixed(0) + " seconds. The wait between them is " + wait.toFixed(wait < 9.95 ? 1 : 0) + " seconds."; },
     find: [["Find where the wait is 25 seconds.", (s) => Math.abs(tAcross(s.d) - tAlong(s.d) - 25) < 0.5]],
     controls: [{ name: "d", label: "Distance to the quake", min: 0, max: 400, step: 5, value: 100, show: (v) => v + " km" }],
     draw(k, s) {

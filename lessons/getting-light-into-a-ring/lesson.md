@@ -58,7 +58,7 @@ Then move **Colour**. Ten megahertz (a megahertz is a million swings a second) a
 
 **With a second light path** on the far side of the ring, most of the light of the ring's own colour comes out there instead of ending as heat. Chips use such rings to take one message off a stream of light, or to add one.
 
-**54 watts from 1 milliwatt.** With 1 mW in the fibre, about 54 W goes round the ring. It is not free. It is 82 nanoseconds' worth of the arriving light, saved up, just as [between two mirrors](../light-between-two-mirrors/index.html).
+**54 watts from 1 milliwatt.** With 1 mW in the fibre, about 54 W goes round the ring. It is not free. It is 82 nanoseconds' worth of the arriving light, saved up, just as [between two mirrors](../light-between-two-mirrors/index.html). When the laser stops, this store falls to about a third in only 41 nanoseconds, because the fibre drains the ring too.
 
 **Turn it up.** A strong light warms the ring and moves the colour it takes: [A ring that warms itself](../a-ring-that-warms-itself/index.html).
 
@@ -98,11 +98,11 @@ Here $\kappa_i$ is the rate at which the ring loses energy by itself, and $\kapp
 
 ### 2. The stored light
 
-Let $|a|^2$ be the energy in the ring and $|s|^2$ the power arriving. Write $\kappa=\kappa_i+\kappa_e$ for the two leaks together, and $\Delta$ for the colour's distance from the ring's own (in radians per second).
+Let $|a|^2$ be the energy in the ring and $|s|^2$ the power arriving. Write $\kappa=\kappa_i+\kappa_e$ for the two leaks together, and $\Delta$ for how far the colour's frequency lies above the ring's own (in radians per second; below counts as negative).
 
 In each lap the wave in the ring loses a small share of its height and gains a little from the fibre. Many small steps, one after the other, make a smooth change. Energy goes as the height squared, so when the energy fades at the rate $\kappa$, the height $a$ fades at $\kappa/2$:
 $$\frac{da}{dt}=-\left(\frac\kappa2+i\Delta\right)a+\sqrt{\kappa_e}\,s .$$
-The fibre carries on with $s-\sqrt{\kappa_e}\,a$.
+The part with $i\Delta$ is the wave in the ring slipping out of step with the arriving one. The fibre carries on with $s-\sqrt{\kappa_e}\,a$.
 
 ### 3. Left in the fibre
 

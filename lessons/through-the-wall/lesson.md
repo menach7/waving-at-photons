@@ -30,7 +30,7 @@ The electron comes from the left with less energy than the wall. Inside the wall
 
 <details><summary>Check your guess</summary>
 
-Far fewer. Each extra slice of wall cuts the wave by the same *factor*. Factors multiply. With twice the thickness, for a 3 eV electron, one in a hundred becomes about one in forty thousand.
+Far fewer. Each extra slice of wall cuts the wave by the same *factor*. Factors multiply. With twice the thickness, for a 3 eV electron, one in a hundred becomes about one in 38,000. The edges of the wall let a little more through, but only once, so it is even fewer than one in 100 × 100.
 
 </details>
 
@@ -62,7 +62,7 @@ No. The wave on the right has the same length as on the left, so the energy is t
 :::
 
 ::: txt
-Hold a sharp metal tip just above a metal surface. The gap is a wall. Its height is the *work function* (the slider in the figure): the energy needed to pull an electron out of the metal. Move the tip away by a tenth of a nanometre, less than the size of an atom, and the current falls about nine times.
+Hold a sharp metal tip just above a metal surface. The gap is a wall. Its top stands above the energy of the metal's electrons by the *work function* (the slider in the figure): the energy needed to pull an electron out of the metal. Move the tip away by a tenth of a nanometre, less than the size of an atom, and the current falls about nine times.
 
 So the current tells the size of the gap with great precision. Scan the tip along and you can feel single atoms. This is the scanning tunnelling microscope. Its inventors shared the Nobel Prize in Physics of 1986.
 
@@ -176,11 +176,11 @@ $\kappa=5.12\sqrt{1.0}=5.12$ per nm. We need $2\kappa a=\ln1000=6.91$, so $a=6.9
 :::
 
 ::: txt
-**2.** The tip of a tunnelling microscope passes over a step in the metal that is 0.20 nm high. How much does the current change? (Take $\phi=4.5$ eV.)
+**2.** The tip of a tunnelling microscope, kept at one height, passes on to a step in the metal that is 0.20 nm high. How much does the current change? (Take $\phi=4.5$ eV.)
 
 <details><summary>Worked answer</summary>
 
-$\kappa=10.9$ per nm, so the factor is $e^{2\times10.87\times0.20}=77$. A step one atom high is impossible to miss.
+$\kappa=10.9$ per nm. The gap is 0.20 nm smaller, so the current grows by a factor $e^{2\times10.87\times0.20}=77$. A step one atom high is impossible to miss.
 
 </details>
 :::

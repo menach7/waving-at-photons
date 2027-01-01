@@ -20,7 +20,7 @@ Water, wood, copper, you: a strong enough magnet moves them all. Some things are
 ::: fig
 <div id="fig1"></div>
 
-[A small piece of each material above the end of a strong coil. The slider is the strength of the field times how fast it changes with height. The arrows are drawn to the same scale for one material, but the red one stops growing at 1.6 times the weight. A piece that floats has risen to where the push just equals its weight.]{.soft}
+[A small piece of each material above the end of a strong coil. The slider is the strength of the field times how fast it changes with height. For graphite the field goes straight through its layers. The arrows are drawn to the same scale for one material, but the red one stops growing at 1.6 times the weight. A piece that floats has risen to where the push just equals its weight.]{.soft}
 :::
 
 ::: txt
@@ -98,9 +98,9 @@ For $\chi<0$ it points towards the weaker field.
 ::: txt
 ### 4. Why everything is pushed out
 
-Turn on a field $B$ through an electron cloud. While it grows, the changing flux through a circle of radius $r$ makes an electric field $E$ along the circle, which pushes the charge round:
+Turn on a field $B$ through an electron cloud. While it grows, the changing flux through a circle of radius $r$ makes an electric field $E$ along the circle, which pushes the electron, of charge $-e$, round:
 $$2\pi r\,E=-\pi r^2\frac{dB}{dt}\quad\Rightarrow\quad m_e\,\Delta v=\frac{e\,r}{2}\,B .$$
-This extra motion is a current with the moment
+A negative charge going round one way is a current the other way, so the moment of this extra motion has a minus sign:
 $$\Delta\mu=-\frac{e\,\Delta v\,r}{2}=-\frac{e^2r^2}{4m_e}\,B .$$
 Only the distance from the *field axis* counts, and on average $r^2=\frac23\langle R^2\rangle$, with $R$ the distance from the nucleus. For $n$ atoms per volume with $Z$ electrons each:
 $$\chi=-\frac{\mu_0nZe^2}{6m_e}\langle R^2\rangle .$$
@@ -109,8 +109,8 @@ No temperature in it, and always negative.
 ### 5. Floating water
 
 The push balances the weight when
-$$\frac{|\chi|}{\mu_0}\,B\,\frac{dB}{dz}=\rho g .$$
-For water, $\chi=-9.0\times10^{-6}$ and $\rho=1000$ kg/m³, so $B\,dB/dz=1370$ T²/m. A 16 T magnet can do that, and frogs are mostly water.
+$$\frac{|\chi|}{\mu_0}\,\left|B\,\frac{dB}{dz}\right|=\rho g .$$
+For water, $\chi=-9.0\times10^{-6}$ and $\rho=1000$ kg/m³, so $|B\,dB/dz|=1370$ T²/m. A 16 T magnet can do that, and frogs are mostly water.
 :::
 :::::
 

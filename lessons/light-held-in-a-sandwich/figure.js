@@ -52,7 +52,7 @@
         k.dot(X(y), Ec - (Math.abs(y) > half ? up : 0) - 7 - 4 * hash(i + 8), 4.5, CYAN); k.ring(X(z), Ev + (Math.abs(z) > half ? down : 0) + 7 + 4 * hash(i + 38), 4.5, GOLD, 2.5); }
       k.text("electrons", 414, 76, { size: 15 }); k.text("holes", 414, 290, { size: 15 });
       if (held) k.text("walls " + (0.79 * x).toFixed(2) + " and " + (0.46 * x).toFixed(2) + " eV", 866, 290, { align: "right", size: 15 });
-      /* ---- the light across the same span ---- */
+      /* ---- the light across the layers: 2 um, about twice the span of the panel above ---- */
       const g = k.plot({ x: 80, y: 372, w: 780, h: 186, xr: [-1, 1], yr: [0, 1.15], xt: [-1, -0.5, 0, 0.5, 1], yt: [0, 1], xl: "distance across the layers (µm)", yl: "strength of the light" });
       k.box(g.X(-half), g.Y(1.15), g.X(half) - g.X(-half), g.Y(0) - g.Y(1.15), RED, 0.18);
       const f = profile(d, al);

@@ -87,7 +87,7 @@ Find the longest flash that still keeps nine tenths of the peak.
 
 With $F$ the light energy on each square centimetre and $\mu$ how strongly the stuff swallows light (in a very thin layer, the share swallowed is $\mu$ times the thickness), the heat in each cubic centimetre is $\mu F$. The pressure it sets up is
 $$p_0=\Gamma\mu F,\qquad \Gamma=\frac{\beta c^2}{C_p},$$
-with $\beta$ how much the stuff swells with warming, $c$ the speed of sound and $C_p$ the heat it takes to warm it. For blood $\Gamma$ is about 0.2 and, near 800 nm, $\mu$ about 4.4 per cm. A flash of 1 mJ/cm² gives 4.4 mJ per cm³, a warming of 1.1 thousandths of a degree, and $p_0=880$ Pa. (1 mJ in each cm³ is 1000 J in each m³, and that is 1000 Pa.)
+with $\beta$ the share by which the stuff's volume grows for each degree, $c$ the speed of sound and $C_p$ the heat that warms one kilogram by one degree. For blood $\Gamma$ is about 0.2 and, near 800 nm, $\mu$ about 4.4 per cm. A flash of 1 mJ/cm² gives 4.4 mJ per cm³, a warming of 1.1 thousandths of a degree, and $p_0=880$ Pa. (1 mJ in each cm³ is 1000 J in each m³, and that is 1000 Pa.)
 :::
 
 ::: txt
@@ -101,7 +101,7 @@ The shell keeps its shape and weakens as $1/r$. It lasts $2a/c$. With $a=0.5$ mm
 
 ### What this picture leaves out
 
-The light is taken to reach every part of the drop alike, which a large dark drop of ink would not allow. The drop is taken to carry sound as water does. The figure uses $\Gamma=0.2$ for all three drops; water and thin ink at room temperature have about 0.11, so they would sound about half as loud as drawn. The smearing by a long flash uses a smooth, bell-shaped flash. There are safety limits for light on skin: for a short flash of visible light about 20 mJ/cm² is quoted. Do not try this with a laser.
+The light is taken to reach every part of the drop alike. That is only rough: straight through a drop 1 mm across, blood takes about a third of the light and the ink more than three quarters. The drop is taken to carry sound as water does. The figure uses $\Gamma=0.2$ for all three drops; water and thin ink at room temperature have about 0.11, so they would sound about half as loud as drawn. The smearing by a long flash uses a smooth, bell-shaped flash. There are safety limits for light on skin: for a short flash of visible light about 20 mJ/cm² is quoted. Do not try this with a laser.
 
 ## Say it back
 

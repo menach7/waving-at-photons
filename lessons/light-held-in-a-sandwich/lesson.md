@@ -20,7 +20,7 @@ In a sandwich the bread keeps the filling where it is. The first chip lasers nee
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the chip cut open. Top right: the energy an electron or hole has in each layer, turned on its side: the layers lie flat on the left and stand upright on the right. For an electron up is more energy, for a hole down. The gap between the two lines is not to scale. Below: how strong the light is, across the layers.]{.soft}
+[Top left: the chip cut open. Top right: the energy an electron or hole has in each layer, turned on its side: the layers lie flat on the left and stand upright on the right. For an electron up is more energy, for a hole down. The gap between the two lines is not to scale. Below: how strong the light is, across 2 µm; the panel at the top right shows only the middle 1 µm of that.]{.soft}
 :::
 
 ::: txt
@@ -76,7 +76,7 @@ Find the thickness that needs the least.
 ::: txt
 ### 1. Holding the light
 
-With the layer $d$ thick, light of wavelength $\lambda$, and indices $n_1$ inside and $n_2$ outside, a good rule for the share of light inside is
+With the layer $d$ thick, light of wavelength $\lambda$ in air, and indices $n_1$ inside and $n_2$ outside, a good rule for the share of light inside is
 $$\Gamma\approx\frac{D^2}{2+D^2},\quad D=\frac{2\pi d}{\lambda}\sqrt{n_1^2-n_2^2}.$$
 With 3.6, 3.4, 850 nm and 0.1 µm: $\Gamma=0.28$.
 :::
@@ -84,15 +84,15 @@ With 3.6, 3.4, 850 nm and 0.1 µm: $\Gamma=0.28$.
 ::: txt
 ### 2. The current
 
-The layer must be filled until it is clear, then give gain $g$ through only the share $\Gamma$ of the light:
+The layer must be filled until it is clear, then give enough gain to repay the loss, $g$ per cm, through only the share $\Gamma$ of the light:
 $$J=\frac{ed}{\tau}\left(N_0+\frac{g}{\Gamma a}\right).$$
-Here $e=1.6\times10^{-19}$ C is the charge of an electron and $\tau$ the time it stays before it drops. $N_0$ is how many electrons in each cm³ make the layer clear, and $a$ the gain that each further one adds.
+Here $e=1.6\times10^{-19}$ C is the charge of an electron and $\tau$ the time it stays before it drops. $N_0$ is how many electrons in each cm³ make the layer clear, and $a$ the gain per cm that each further electron in a cm³ adds.
 
 With $\tau=2$ ns, $N_0=1.5\times10^{18}$ per cm³, $a=2.5\times10^{-16}$ cm², $g=48$ per cm and 0.1 µm: 1.76 kA/cm².
 
 ### 3. The power
 
-At 60 mA the chip of the last lesson needs 1.5 V, plus 2 Ω times the current: 1.62 V. It takes 97 mW and gives 35 mW of light, 36%. At 100 mA the share is 45%.
+At 60 mA the chip of the last lesson needs 1.5 V, plus 2 Ω times the current: 1.62 V. It takes 97 mW and gives 35 mW of light, 36%. At 100 mA it takes 170 mW and gives 77 mW, 45%, because the first 26 mA, the threshold, now count for less.
 :::
 :::::
 

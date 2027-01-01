@@ -20,7 +20,7 @@ Copper does not stick to a magnet. Yet drop a strong magnet down a copper pipe a
 ::: fig
 <div id="fig1"></div>
 
-[In real time. The pipe is 1 m long and 14 mm across, and the magnet is 10 mm across, 10 mm long and weighs 6 grams. The speed is worked out for a point-like magnet in a thin wall, so expect a real one to differ somewhat. The grey field lines are those of a small magnet, and the frost marks the cold pipe.]{.soft}
+[In real time. The pipe is 1 m long and 14 mm across, and the magnet is 10 mm across, 10 mm long and weighs 6 grams. The speed is worked out for a point-like magnet in a thin wall, so a real one differs: in a 3 mm wall it falls about twice as fast as shown. The grey field lines are those of a small magnet, and the frost marks the cold pipe.]{.soft}
 :::
 
 ::: txt
@@ -46,13 +46,15 @@ No. If the magnet stops, the currents stop, and then nothing holds it. It settle
 
 ## The physics
 
-**A changing field drives a current.** When the magnet comes near a ring of the pipe, the field through that ring grows. That pushes the charges in the copper round the ring. When the magnet leaves, the field shrinks and pushes them the other way. Currents like these, circling inside a piece of metal, are called *eddy currents*.
+**A changing field drives a current.** When the magnet comes near a ring of the pipe, the field through that ring, its *flux*, grows. That pushes the charges in the copper round the ring. When the magnet leaves, the field shrinks and pushes them the other way. Currents like these, circling inside a piece of metal, are called *eddy currents*.
 
 **The current is a magnet too.** From [A current is a magnet](../a-current-is-a-magnet/index.html): a loop of current has a north and a south. The ring below the magnet pushes it up. The ring above pulls it up.
 
 **It always works against the change.** This is Lenz's rule. It has to be so. If the currents helped the magnet along, it would go faster and faster and give energy for nothing.
 
 **Where the energy goes.** The magnet falls without gaining speed. The energy turns into heat in the copper.
+
+**Cold copper brakes more.** At −196 °C copper conducts about eight times better. The same push drives a larger current, so the magnet falls about eight times slower.
 
 ### One ring at a time
 

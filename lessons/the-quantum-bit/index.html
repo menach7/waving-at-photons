@@ -40,7 +40,7 @@
 <summary>
 Check your guess
 </summary>
-<p>0 again, for sure. So after the first H the bit was not “0 or 1, we don’t know which”. A random bit could not find its way back.</p>
+<p>0 again, for sure. So after the first H the bit was not “0 or 1, we don’t know which”. A random bit would stay random, whichever gate you pressed.</p>
 </details>
 <p><strong>One more guess.</strong> Press <strong>H</strong>, then <strong>Read</strong>, then <strong>H</strong>. Is it surely 0 now?</p>
 <details>
@@ -78,7 +78,7 @@ Check your guess
 </summary>
 <p>No, it falls to 33%. The wave swings past the goal. You must know when to stop.</p>
 </details>
-<p><strong>Count the steps.</strong> Opening boxes one by one takes about half as many tries as there are boxes. Here it takes about the <em>square root</em>. For a million boxes that is 800 steps.</p>
+<p><strong>Count the steps.</strong> Opening boxes one by one takes about half as many tries as there are boxes. Here it takes a little less than the <em>square root</em>: for a million boxes, about 800 steps.</p>
 </div>
 </div>
 <h2 id="the-maths">The maths</h2>
@@ -109,7 +109,7 @@ For <span class="keep"><math display="inline" xmlns="http://www.w3.org/1998/Math
 </div>
 </div>
 <h3 id="what-this-picture-leaves-out">What this picture leaves out</h3>
-<p>Real quantum bits touch the world around them. The arrow then shrinks towards the middle of the ball, and the phase is lost, often within a fraction of a millisecond. Protecting it takes many real bits for one good one. And each step of the search needs a circuit that can recognise the prize. It does not need to know where the prize is.</p>
+<p>Real quantum bits touch the world around them. The arrow then shrinks towards the upright axis of the ball, and the phase is lost, often within a fraction of a millisecond. In time it also settles into its resting state. Protecting it takes many real bits for one good one. And each step of the search needs a circuit that can recognise the prize. It does not need to know where the prize is.</p>
 <h2 id="say-it-back">Say it back</h2>
 <p>A friend says: “A quantum computer tries all answers at the same time.” What would you tell them?</p>
 <details>
@@ -123,7 +123,7 @@ One possible answer
 </div>
 <h2 id="check-yourself">Check yourself</h2>
 <div class="quiz" role="group" aria-labelledby="ask1"><p id="ask1">1. How many plain bits can you read from 10 quantum bits?</p><details name="q1" data-ok><summary>10.</summary><p><strong>Yes.</strong> There are 1024 numbers behind them, but a reading gives one of 1024 results. That is 10 bits.</p></details><details name="q1"><summary>1024.</summary><p><strong>Not quite.</strong> That is how many numbers <em>describe</em> the state. This mix-up is very common.</p></details><details name="q1"><summary>As many as you like, if you read slowly.</summary><p><strong>Not quite.</strong> The first reading fixes the answer.</p></details></div>
-<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. A bit started at 0 and was treated with H. How does it differ from a coin under a cup?</p><details name="q2"><summary>Not at all. Both are half and half.</summary><p><strong>Not quite.</strong> The first reading is alike. But a second H shows the difference.</p></details><details name="q2" data-ok><summary>The coin already lies one way. The quantum bit has a definite arrow, but no answer yet.</summary><p><strong>Yes.</strong> A second H brings it back to 0 for sure. No treatment of an unknown coin can do that.</p></details><details name="q2"><summary>The quantum bit is half a 0 and half a 1, like a torn coin.</summary><p><strong>Not quite.</strong> You never read half an answer.</p></details></div>
+<div class="quiz" role="group" aria-labelledby="ask2"><p id="ask2">2. A bit started at 0 and was treated with H. How does it differ from a coin under a cup?</p><details name="q2"><summary>Not at all. Both are half and half.</summary><p><strong>Not quite.</strong> The first reading is alike. But a second H shows the difference.</p></details><details name="q2" data-ok><summary>The coin already lies one way. The quantum bit has a definite arrow, but no answer yet.</summary><p><strong>Yes.</strong> A second H brings it back to 0 for sure. No way of turning an unknown coin over, without looking, can do that.</p></details><details name="q2"><summary>The quantum bit is half a 0 and half a 1, like a torn coin.</summary><p><strong>Not quite.</strong> You never read half an answer.</p></details></div>
 <div class="quiz" role="group" aria-labelledby="ask3"><p id="ask3">3. In the search, why is one step too many a bad thing?</p><details name="q3"><summary>The boxes get mixed up.</summary><p><strong>Not quite.</strong> The prize stays in its box.</p></details><details name="q3"><summary>The computer gets tired and makes errors.</summary><p><strong>Not quite.</strong> Real ones do make errors, but this happens even in a perfect one.</p></details><details name="q3" data-ok><summary>The wave turns past the prize.</summary><p><strong>Yes.</strong> It is a rotation, and it does not stop by itself.</p></details></div>
 <h2 id="try-it-on-paper">Try it on paper</h2>
 <div class="two">

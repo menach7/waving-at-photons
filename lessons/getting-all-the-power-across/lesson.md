@@ -19,7 +19,7 @@ Before an ultrasound scan, a cold jelly goes on the skin. Where air lies between
 ::: fig
 <div id="fig1"></div>
 
-[Not to scale. A transmitter feeds a 50 Ω cable, and at the far end a 200 Ω antenna waits. You may put a piece of another cable between them. The box shows the echoes from its two joints, as they come back over time.]{.soft}
+[Not to scale. A transmitter feeds a 50 Ω cable, and at the far end a 200 Ω antenna waits. You may put a piece of another cable between them. The box shows the waves that come back, against time: the first echo from each of its two joints, and the sum of all echoes, with the later ones from inside the piece.]{.soft}
 :::
 
 ::: txt
@@ -33,7 +33,7 @@ Yes, none at all. With a piece of 100 Ω that is a quarter of a wavelength long,
 
 </details>
 
-Give the piece a length, then change its impedance. At 100 MHz a wave in the cable is 2.0 m long, so a quarter of it is 0.50 m.
+Give the piece a length, then change its impedance. At 100 MHz a wave in the cable is 2.0 m long, so a quarter of it is 0.50 m. (In air it would be 3.0 m long; in the cable it runs slower.)
 :::
 :::::
 

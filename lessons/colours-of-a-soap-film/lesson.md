@@ -19,11 +19,11 @@ Soap water has no colour. Neither has air. Yet a soap bubble shines in pink, gol
 ::: fig
 <div id="fig1"></div>
 
-[Colours worked out from the light reflected by a film of water (index 1.33) in white light, using the response of the human eye. Very faint colours are drawn brighter than they are. A real film, held upright, is thicker at the bottom, so it shows bands; here it is even. At 0° the lamp and the eye are drawn a little apart.]{.soft}
+[Colours worked out from the light reflected by a film of water (index 1.33) in white light, using the response of the human eye. Seen straight on, all colours are drawn about ten times brighter than they are: a real film reflects at most 8% of the light. At a steep slant the difference is much smaller. A real film, held upright, is thicker at the bottom, so it shows bands; here it is even. At 0° the lamp and the eye are drawn a little apart.]{.soft}
 :::
 
 ::: txt
-Light is reflected twice: at the front of the film and at the back. Only about 2% each time. You see both together.
+Light is reflected twice: at the front of the film and at the back. Seen straight on, it is only about 2% each time. You see both together.
 
 **Guess first.** Make the film thinner and thinner, down to almost nothing. Will it look bright or dark?
 

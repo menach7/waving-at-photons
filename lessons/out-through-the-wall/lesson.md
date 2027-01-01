@@ -79,14 +79,14 @@ The speck of americium in a smoke detector has a half-life of 432 years. This sa
 
 Outside the nucleus the push on an alpha particle, with $Z$ protons left behind, costs the energy
 $$V=\frac{2Zke^2}{r},\qquad ke^2=1.44\ \text{MeV fm}.$$
-The particle leaves the wall where $V$ equals its energy $E$, at $b=2Zke^2/E$. For uranium-238, with $Z=90$ left and $E=4.27$ MeV, $b=61$ fm.
+Let $E$ be all the energy set free; the nucleus left behind takes about 2% of it as it recoils. The particle leaves the wall where $V$ equals $E$, at $b=2Zke^2/E$. For uranium-238, with $Z=90$ left and $E=4.27$ MeV, $b=61$ fm.
 
 ### 2. The chance at one knock
 
-The wall starts where the alpha particle and what is left behind just touch, with their middles $R$ apart, about 9.3 fm for uranium-238. With $x=R/b$,
+The wall starts where the alpha particle and what is left behind just touch, with their middles $R=1.2\,(A^{1/3}+4^{1/3})$ fm apart, where $A$ counts the protons and neutrons left: about 9.3 fm for uranium-238. With $x=R/b$,
 $$P\approx e^{-G},$$
 $$\begin{aligned}G={}&\frac{2\sqrt{2mc^2E}}{\hbar c}\,b\\&\times\left[\arccos\sqrt x-\sqrt{x(1-x)}\right],\end{aligned}$$
-with $\hbar c=197.3\ \text{MeV fm}$. Here $m=m_\alpha A/(A+4)$, where $m_\alpha c^2=3727$ MeV for the alpha particle and $A$ counts the protons and neutrons left. It is a little less than $m_\alpha$, since what is left recoils.
+with $\hbar c=197.3\ \text{MeV fm}$. Here $m=m_\alpha A/(A+4)$, where $m_\alpha c^2=3727$ MeV for the alpha particle. It is a little less than $m_\alpha$, since what is left recoils.
 :::
 
 ::: txt
@@ -94,7 +94,7 @@ with $\hbar c=197.3\ \text{MeV fm}$. Here $m=m_\alpha A/(A+4)$, where $m_\alpha 
 
 The particle knocks once each time it crosses from one side to the other, a distance $2R$, with speed $v$:
 $$T=\ln2\cdot\frac{2R/v}{P}.$$
-For $v$ we let it move inside as in a well 35 MeV deep.
+For $v$ we let it move inside as in a well 35 MeV deep: $v=c\sqrt{2(E+35\ \text{MeV})/mc^2}$.
 
 ### 4. Model and measurement
 
@@ -186,5 +186,5 @@ $e^{-2G}=(e^{-G})^2$: the chance is squared, **one in $10^{30}$**.
 
 ## Go further
 
-- **Do:** on the second figure, count how many powers of ten in half-life one MeV buys, at the slow end and at the fast end. They are not the same.
+- **Do:** on the second figure, count how many powers of ten in half-life one MeV buys, at the slow end and at the fast end: the two are not the same. Each small mark at the left is one power of ten.
 - **Next to it:** [Through the wall](../through-the-wall/index.html), where the wave is worked out exactly for a flat wall.

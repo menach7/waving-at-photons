@@ -62,7 +62,7 @@ Why does the current never fade? The same answer explains why a ring holds field
 ::: fig
 <div id="fig2"></div>
 
-[A ring 10 µm across, cooled in a field. Violet: the wave of the pairs, laid round the ring. Red arrow: the current that the ring makes by itself.]{.soft}
+[A ring 10 µm across, cooled in a field. Violet: the wave of the pairs, laid round the ring. It turns even when no current flows. Red arrow: the current that the ring makes by itself.]{.soft}
 :::
 
 ::: txt
@@ -120,7 +120,7 @@ To break a pair takes an energy of about $3.5\,k_BT_c$. For niobium, $T_c=9.25$ 
 
 ### What this picture leaves out
 
-The first picture is for a plate that lets no field in at all. The materials that work at 92 K do let some in, as thin threads, once the field is strong. The threads get stuck, so a real magnet floats *lower* or higher depending on how you cooled the plate, and it stays put sideways too. The first picture also holds the magnet upright. Over a perfect plate a free magnet would tip onto its side; in real materials the stuck threads keep it as it is. Why these materials superconduct at such high temperatures is still an open question. Even a perfect superconductor stops working in a very strong field.
+The first picture is for a plate that lets no field in at all. The materials that work at 92 K do let some in, as thin threads, once the field is strong. The threads get stuck, so a real magnet floats *lower* or higher depending on how you cooled the plate, and it stays put sideways too. If it lay on the plate during the cooling, it may hardly rise at all. The first picture also holds the magnet upright. Over a perfect plate a free magnet would tip onto its side; in real materials the stuck threads keep it as it is. Why these materials superconduct at such high temperatures is still an open question. Even a perfect superconductor stops working in a very strong field.
 
 ## Say it back
 

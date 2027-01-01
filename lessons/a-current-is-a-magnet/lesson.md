@@ -152,7 +152,7 @@ Far from a small loop, on its axis, you double the distance. How strong is the f
 ::: quiz
 A bar magnet has no battery. What keeps its field going?
 
-- Its atoms' own electrons, each acting as a tiny loop. => Neighbours cancel inside, and only the edge is left, as if a current ran round it.
+- Its atoms' own electrons, each acting as a tiny loop. => Neighbours cancel inside, and only the edge is left, as if a current ran round it. (In iron it is mostly the electrons' spin, which makes the same kind of field as a tiny loop.)
 - Heat from the room. -> Heat does the opposite: it shakes the small loops out of line.
 - A current left over from when it was made, slowly dying. -> Nothing runs down, and nothing has to feed it. It is how the atoms are built.
 :::

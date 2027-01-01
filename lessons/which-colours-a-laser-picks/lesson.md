@@ -19,7 +19,7 @@ Blow across the end of a tube and it picks one note. A laser picks its colours i
 ::: fig
 <div id="fig1"></div>
 
-[Top: the set-up, not to scale. Below left: the waves that fit between the mirrors and also grow, with far fewer loops than real. Right: the gain of the gas, the loss, and short grey marks for the colours that fit. Violet marks a slightly higher frequency, red a slightly lower one; to the eye all are the same red. The gain is drawn as it would be with no laser light; the next figure shows how the light eats into it.]{.soft}
+[Top: the set-up, a red helium–neon laser (633 nm), not to scale. Below left: the waves that fit between the mirrors and also grow, with far fewer loops than real. Right: the gain of the gas, the loss, and short grey marks for the colours that fit. A growing wave is violet if its frequency is slightly above the middle of the line, red if slightly below, and grey right at the middle; to the eye all are the same red. The gain is drawn as it would be with no laser light; the next figure shows how the light eats into it.]{.soft}
 :::
 
 ::: txt
@@ -85,7 +85,7 @@ For $L=30$ cm: 500 MHz. Moving a mirror by half a wave, 316 nm, slides the comb 
 ::: txt
 ### 2. The width above the loss
 
-The gain is a bell of width $W$, about 1.5 GHz. If its peak is $r$ times the loss, the part above the loss is
+The gain is a bell. Its width at half its height is $W$, about 1.5 GHz. If its peak is $r$ times the loss, the part above the loss is
 $$W\sqrt{\log_2 r}$$
 wide. For $r=2$ that is $W$ itself: room for 3 or 4 colours at 30 cm, and never more than one under 10 cm.
 

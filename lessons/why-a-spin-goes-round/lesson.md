@@ -20,7 +20,7 @@ Push the top of a spinning toy and it does not fall over. It goes sideways. An e
 ::: fig
 <div id="fig1"></div>
 
-[The arrow is the average spin of one electron or proton in the sample, the line the path of its tip. The field points up. On screen the electron is slowed down about 125 billion times, the proton about 190 million. Nothing is to scale, and the turning push is made far too strong, so here a push 1 or 2% out of step still nearly works. The coil's field swings to and fro; only the half that turns with the spin is drawn, as only that half does the work.]{.soft}
+[The arrow is the average spin of one electron or proton in the sample, the line the path of its tip. The field points up. On screen the electron is slowed down about 125 billion times, the proton about 190 million. Nothing is to scale, and the turning push is made far too strong, so here a push 1 or 2% out of step still nearly works, and in the weakest field even 10%. The coil's field swings to and fro; only the half that turns with the spin is drawn, as only that half does the work.]{.soft}
 :::
 
 ::: txt
@@ -86,9 +86,9 @@ The hydrogen nuclei in the water of your body are spins too. In a 3 tesla scanne
 
 A body with angular momentum $\mathbf J$ and magnetic moment $\mathbf m=\gamma\mathbf J$ feels the torque $\mathbf m\times\mathbf B$, so
 $$\frac{d\mathbf J}{dt}=\gamma\,\mathbf J\times\mathbf B .$$
-The change is at right angles to $\mathbf J$, so its length is fixed, and at right angles to $\mathbf B$, so its tilt is fixed. The tip has distance $J\sin\theta$ from the axis and speed $\gamma JB\sin\theta$. The rate of turning is
-$$\omega_0=\frac{\gamma JB\sin\theta}{J\sin\theta}=\gamma B .$$
-The tilt cancels.
+The change is at right angles to $\mathbf J$, so its length is fixed, and at right angles to $\mathbf B$, so its tilt is fixed. The tip has distance $J\sin\theta$ from the axis and speed $|\gamma|JB\sin\theta$. The rate of turning is
+$$\omega_0=\frac{|\gamma|JB\sin\theta}{J\sin\theta}=|\gamma|B .$$
+The tilt cancels. The sign of $\gamma$ only sets which way round it goes.
 
 ### 2. The same from quantum mechanics
 
@@ -106,7 +106,7 @@ For an electron $|\gamma|/2\pi=28.0$ GHz per tesla. For a proton it is 42.58 MHz
 
 ### 4. Ride along with the push
 
-Add a field that goes round at rate $\omega$ and is strong enough to turn a spin at rate $\omega_1$. Step on to a platform that turns with it. There the push stands still, and the steady field is weakened to $\Delta=\omega_0-\omega$. The spin goes round the *sum* of the two, at rate
+Add a field that goes round at rate $\omega$ and is strong enough to turn a spin at rate $\omega_1$. Step on to a platform that turns with it. There the push stands still, at right angles to the steady field. The steady field now turns the spin only at rate $\Delta=\omega_0-\omega$, the other way round if the push is too fast. The spin goes round the *sum* of the two, at rate
 $$\Omega=\sqrt{\omega_1^2+\Delta^2}.$$
 
 ### 5. The chance of turning over

@@ -29,7 +29,7 @@ The waves of an AM station are about 300 m long, those of an FM station about 3 
 
 <details><summary>Check your guess</summary>
 
-The short one. A wave longer than twice the width dies away within a few metres of the mouth.
+The short one. A wave much longer than twice the width dies away within a few metres of the mouth. One only a little longer gets further in, but dies away too.
 
 </details>
 
@@ -59,7 +59,7 @@ A real tunnel is rough stone and concrete, not smooth metal. Even FM fades in a 
 ::: fig
 <div id="fig2"></div>
 
-[A metal pipe 22.86 mm wide, a common size. Blue: the path of one of the flat waves. Red: the crests of the whole wave. Below: a race with light in open air.]{.soft}
+[A metal pipe 22.86 mm wide, a common size. Blue: the path of one of the flat waves. Red: the crests of the whole wave; just above the limit they are drawn slower than they really run, or they would flash past. Below: a race with light in open air.]{.soft}
 :::
 
 ::: txt
@@ -112,7 +112,7 @@ The field must be zero at both walls, so at least half a wave must fit between t
 </details>
 
 ::: card
-A metal pipe passes only waves shorter than twice its width. Longer ones die away near the mouth.
+A metal pipe passes only waves shorter than twice its width. Longer ones die away inside.
 :::
 
 ## Check yourself

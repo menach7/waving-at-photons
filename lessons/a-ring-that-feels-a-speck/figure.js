@@ -15,8 +15,8 @@
   const widths = (r) => (more(r) > 0.1 ? W1.toFixed(1) + " and " + (W1 + more(r)).toFixed(1) : "about " + W1.toFixed(1));   // the dip that stays, then the one that moves
 
   Lab("fig1", { split: 427, h: 500, foot: true, animate: true, label: "A laser, a fibre, a ring with one speck on its rim and a detector; the ring enlarged, and the light left in the fibre",
-    say: (s) => (s.wave ? "The wave with a node at the speck." : "The wave with its crest at the speck.") + (s.r ? " The speck has a radius of " + s.r + " nanometres. The two dips are " + mhz(split(s.r)) + " apart and " : " There is no speck: one dip, ") + widths(s.r) + " megahertz wide.",
-    find: [["Make the two dips just separate.", (s) => s.r >= 43 && s.r <= 57]],
+    say: (s) => (s.wave ? "The wave with a node at the speck." : "The wave with its crest at the speck.") + (s.r ? " The speck has a radius of " + s.r + " nanometres. The two dips are " + mhz(split(s.r)) + " apart and " : " There is no speck: one dip, ") + widths(s.r) + " megahertz wide." + (s.r && split(s.r) <= W1 ? " They are closer than their own width, so they look like one dip." : ""),
+    find: [["Make the two dips just separate.", (s) => split(s.r) > W1 && s.r <= 57]],
     controls: [{ name: "wave", options: ["Crest at the speck", "Node at the speck"], value: 0 },
       { name: "r", label: "Speck radius", min: 0, max: 150, step: 1, value: 20, show: (v) => v + " nm" }],
     draw(k, s, t) {
@@ -39,7 +39,7 @@
       const p = k.plot({ x: 470, y: 112, w: 400, h: 270, xr: [-60, 10], yr: [0, 1.04], xl: "colour (MHz from the ring's own)", yl: "left in the fibre", xt: [-60, -40, -20, 0], yt: [0, 0.5, 1] });
       p.curve((x) => left(x, W1, s.r), k.gold, 3, [], 1400);
       k.arrow(p.X(mine), 394 - 4, p.X(mine), 366, k.gold, 3);
-      k.foot(s.r ? "dips " + mhz(split(s.r)) + " apart" : "no speck: one dip", (s.r && more(s.r) <= 0.1 ? "each " : "") + widths(s.r) + " MHz wide");
+      k.foot(s.r ? (split(s.r) <= W1 ? "two dips in one, " : "dips ") + mhz(split(s.r)) + " apart" : "no speck: one dip", (s.r && more(s.r) <= 0.1 ? "each " : "") + widths(s.r) + " MHz wide");
 
       k.text("← lower frequency", 470, 450, { c: k.soft, size: 18 });
     } });

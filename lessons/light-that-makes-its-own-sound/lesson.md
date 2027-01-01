@@ -49,7 +49,7 @@ Now turn the light up.
 ::: fig
 <div id="fig2"></div>
 
-[Light out of the far end and light back, against light sent in, both with the fibre's ordinary loss.]{.soft}
+[Light out of the far end and light back, against light sent in. The light out has the fibre's full loss taken off. The light back is made mostly near the laser, so it loses less.]{.soft}
 :::
 
 ::: txt

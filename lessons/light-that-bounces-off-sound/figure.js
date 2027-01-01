@@ -10,7 +10,7 @@
   const line = (f, f0) => 1 / (1 + ((f - f0) / 0.015) ** 2);          // a line 30 MHz wide, GHz
 
   Lab("fig1", { h: 514, foot: true, animate: true, warm: 1, label: "A fibre in a dam wall with a screen showing how far the pitch of its echo moved, and the glass inside with one faint sound wave",
-    say: (s) => "Stripes of sound " + (+s.L).toFixed(3) + " micrometres apart, running " + (s.d ? "towards" : "away from") + " the light. " + Math.round(100 * share(+s.L)) + " percent of the best echo comes back.",
+    say: (s) => "Stripes of sound " + (+s.L).toFixed(3) + " micrometres apart, running " + (s.d ? "towards" : "away from") + " the light. " + Math.round(100 * share(+s.L)) + " percent of the best echo comes back. Fibre stretched by " + s.o + " millionths and warmed by " + s.w + " degrees: the line on the screen is at " + (F0 + moved(s.o, s.w) / 1000).toFixed(3) + " gigahertz.",
     find: [["Find the sound that sends the light back.", (s) => share(+s.L) > 0.99], ["Make the echo come back with a higher pitch than the light sent in.", (s) => share(+s.L) > 0.99 && s.d === 1]],
     controls: [{ name: "L", label: "Stripes apart", min: 0.3, max: 0.8, step: 0.004, value: 0.4, show: (v) => (+v).toFixed(3) + " µm" },
       { name: "d", label: "Sound runs", options: ["Away", "Towards"], value: 0 },

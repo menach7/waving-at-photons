@@ -50,7 +50,7 @@
       k.text("one swing", 446, 96, { size: 17, c: k.soft }); k.text("the other: a little slower", 446, 226, { size: 17, c: k.soft });
       k.line([[420, 54], [890, 54], [890, 440], [420, 440], [420, 54]], k.ink, 2);
       k.text("inside the crystal sheet, on the way up", 655, 36, { align: "center", bold: true, size: 20 });
-      const cx = 803, cy = 208, r = 66, at = (e) => [cx + r * e[0], cy - r * e[1]];
+      const cx = 803, cy = 208, r = 66, at = (e) => [cx + r * e[1], cy - r * e[0]];      // the swing comes in upright, as in the second figure
       for (const q of [th, th + Math.PI / 2]) k.line([at([-1.15 * Math.cos(q), -1.15 * Math.sin(q)]), at([1.15 * Math.cos(q), 1.15 * Math.sin(q)])], k.cyan, 1.5, [4, 4]);
       k.line([at([-1, 0]), at([1, 0])], k.soft, 3);
       const path = []; for (let i = 0; i <= 90; i++) path.push(at(out(th, w, i / 90 * 2 * Math.PI)));

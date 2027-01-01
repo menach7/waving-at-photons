@@ -91,7 +91,7 @@ So americium-241 becomes neptunium-237, and bismuth-210 becomes polonium-210.
 
 A charge $q$ with momentum $p$ goes round a circle of radius
 $$r=\frac{p}{qB}.$$
-In a field of 0.1 T a beta ray of 1 MeV has $r=4.7$ cm. An alpha particle of 5 MeV has $r=3.2$ m. (So near the speed of light, $p$ is more than $mv$.)
+In a field of 0.1 T a beta ray of 1 MeV has $r=4.7$ cm. An alpha particle of 5 MeV has $r=3.2$ m. (The beta ray moves at 0.94 of the speed of light. That fast, $p$ is more than $mv$, which would give only 1.6 cm.)
 :::
 
 ::: txt

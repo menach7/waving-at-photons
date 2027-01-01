@@ -19,7 +19,7 @@ A flat panel for satellite internet follows satellites across the sky without tu
 ::: fig
 <div id="fig1"></div>
 
-[A panel on a roof, its beam and a satellite crossing the sky. Below: the small aerials of one row, each with its delay, their waves and the front that all the waves share. A delay of 360° is one whole wave, so it is written as 0° again.]{.soft}
+[A panel on a roof, its beam and a satellite crossing the sky. Below: the small aerials of one row, their waves and the front that all the waves share. Under each aerial is its delay, counted from the earliest one drawn. A delay of 360° is one whole wave, so it is written as 0° again.]{.soft}
 :::
 
 ::: txt
@@ -41,7 +41,7 @@ Change the delay, then follow the satellite.
 
 **Many small aerials send the same wave**, each a little later than the one beside it.
 
-**In front of the panel, the waves are in step in one direction only.** There they add up. In other directions they largely cancel, as [waves do](../two-ways-at-once/index.html).
+**In front of the panel, the waves are in step in one direction only**, if the aerials stand close enough together. There they add up. In other directions they largely cancel, as [waves do](../two-ways-at-once/index.html).
 
 **Change the delays and the beam turns**, with nothing moving. This is a *phased array*.
 

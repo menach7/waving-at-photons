@@ -14,7 +14,7 @@
   const circle = (cx, cy, rad) => Array.from({ length: 49 }, (_, i) => [cx + rad * Math.cos(i * Math.PI / 24), cy + rad * Math.sin(i * Math.PI / 24)]);
 
   Lab("fig1", { h: 520, animate: true, warm: 1.6, label: "A flash warms a drop in a dish of water; a push and a pull run out to a microphone, and a screen draws them",
-    say: (s) => "A drop of " + MAT[s.m].name + " " + (2 * s.a).toFixed(1) + " millimetres across, flashed with " + (+s.F).toFixed(1) + " millijoules on each square centimetre: the microphone feels " + sig(atMic(s)) + " pascals for " + lasts(s).toFixed(2) + " microseconds.",
+    say: (s) => "A drop of " + MAT[s.m].name + " " + (2 * s.a).toFixed(1) + " millimetres across, flashed with " + (+s.F).toFixed(1) + " millijoules on each square centimetre: the microphone feels a push and then a pull, " + sig(atMic(s)) + " pascals at the peak, lasting " + lasts(s).toFixed(2) + " microseconds in all.",
     find: [["Make the sound last 1 µs or longer.", (s) => lasts(s) >= 1 - 1e-9], ["Make a drop of blood sound 50 Pa or more.", (s) => s.m === 0 && atMic(s) >= 50]],
     controls: [{ name: "m", label: "The drop", options: ["Blood", "Water", "Dilute ink"], value: 0 },
       { name: "a", label: "Its radius", min: 0.1, max: 1, step: 0.05, value: 0.5, show: (v) => (+v).toFixed(2) + " mm" },

@@ -57,7 +57,7 @@ The ink of a tattoo is specks too large for the body to carry off. A flash lasti
 ::: fig
 <div id="fig2"></div>
 
-[Worked out for the same simple laser. A photon's stay is the time light stays between the mirrors before it leaks out.]{.soft}
+[Worked out for the same simple laser. A photon's stay is the time light stays between the mirrors before it leaks out. The length leaves out the faint start and tail. The height is the number of photons between the mirrors, divided by the number of lifted atoms at the limit.]{.soft}
 :::
 
 ::: txt
@@ -89,7 +89,7 @@ Each atom that drops makes one photon; each photon leaks out after about one sta
 
 Divide the two and add up. From a start at $r$ to the end at $n_f$, the share used $\eta=1-n_f/r$ obeys
 $$\eta=-\frac{\ln(1-\eta)}{r}.$$
-The height is $r-1-\ln r$, and the length is about $r\eta/(r-1-\ln r)$ photon stays.
+The height is $r-1-\ln r$, and the length, without the faint start and tail, is about $r\eta/(r-1-\ln r)$ photon stays.
 
 ### 3. Numbers for a small laser
 

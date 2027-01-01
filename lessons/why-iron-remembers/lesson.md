@@ -52,7 +52,7 @@ No. It is still almost full. To turn it round, the field has to go well past zer
 
 **Copying wins over shaking, or loses.** Lining up saves energy. Heat scatters at random. Below the Curie temperature copying wins, and neighbours agree over whole patches. Above it, each atom goes its own way. A material that orders itself like this, as iron does, is a *ferromagnet*.
 
-**Flipping back is costly.** A single atom that turns against its neighbours is pulled straight back. A whole patch has to turn together. Without a strong push that does not happen, so iron stays as it was.
+**Flipping back is costly.** A single atom that turns against its neighbours is pulled straight back. For a whole patch to turn, a turned spot in it must first grow large enough to spread. Without a strong push that does not happen, so iron stays as it was.
 
 **The neighbours do not hold each other by magnetism.** That force is far too weak. It would be undone at less than one degree above absolute zero, but iron holds until 1043 K. The real cause is quantum mechanical and is called *exchange*. Electrons with matching spins must keep out of each other's way, by the Pauli principle. That lowers their electric repulsion, and in iron it pays to match. In copper it does not. The inner electrons that make iron magnetic all sit in pairs there and cancel, and lining up the outer ones would cost more energy than it saves.
 
@@ -91,7 +91,7 @@ where each pair of neighbours counts once, with energy $-J$ if they match and $+
 
 Pick an atom. Turning it over costs
 $$\Delta E=2s\Big(J\sum_{\text{4 neighbours}}s_j+h\Big).$$
-If $\Delta E\le0$, do it. If not, do it with chance $e^{-\Delta E/k_BT}$. Between any two arrangements $a$ and $b$ the traffic then balances when
+If $\Delta E\le0$, do it. If not, do it with chance $e^{-\Delta E/k_BT}$. Take two arrangements $a$ and $b$ that differ by one flip, $b$ with the higher energy. The traffic between them then balances when
 $$P_a\,e^{-(E_b-E_a)/k_BT}=P_b\quad\Rightarrow\quad\frac{P_b}{P_a}=e^{-(E_b-E_a)/k_BT},$$
 which is exactly the law of heat.
 

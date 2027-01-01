@@ -20,7 +20,7 @@ Tilt a CD under a lamp and colours fan out: its fine, even lines send light in n
 ::: fig
 <div id="fig1"></div>
 
-[Left: a sound maker is glued under a clear crystal. A source drives it millions of times a second, and sound runs up through the crystal. Right: a small piece inside. The sound is denser stripes and thinner ones, moving up. For each pitch the laser is aimed at the best slant; the tilt is counted from there.]{.soft}
+[Left: a sound maker is glued under a clear crystal. A source drives it millions of times a second, and sound runs up through the crystal. Right: a small piece inside. The sound is denser stripes and thinner ones, moving up. For each pitch the laser is aimed at the best slant; the tilt is counted from there. A beam with no light left is still drawn faintly, to show its place.]{.soft}
 :::
 
 ::: txt
@@ -74,7 +74,7 @@ Tilt the beam and find the first ring.
 
 ### Steering a beam with no moving part
 
-Change the pitch of the sound, and the new beam swings to a new direction within microseconds. Nothing has to move. The slant is then no longer perfect, so the swing must stay small: in this crystal a step from 80 to 90 MHz still bends 92% of the light, but at 120 MHz only 2% is left. Machines that write fine patterns with a laser steer their beam this way, and so do some microscopes.
+Change the pitch of the sound, and the new beam swings to a new direction within microseconds. Nothing has to move. The slant is then no longer perfect, so the swing must stay small. Say the laser stays aimed for 80 MHz, with enough sound power to bend all the light there. Then 90 MHz still bends 92% of it in this crystal, but 120 MHz only 2%. (The first figure aims the laser anew for each pitch.) Machines that write fine patterns with a laser steer their beam this way, and so do some microscopes.
 
 ## The maths
 
@@ -88,7 +88,7 @@ Their spacing is the wavelength of the sound, $\Lambda=v/f$, for speed $v$ and p
 
 Reflections from stripe to stripe are in step when
 $$2\Lambda\sin\theta=\lambda/n,$$
-with $\theta$ inside the crystal, $\lambda$ the wavelength of the light in air and $n$ the index. Outside, the new beam leaves at $\lambda f/v$ from the straight one: 12.1 mrad, or 0.69°, for red light at 633 nm.
+with $\theta$ inside the crystal, $\lambda$ the wavelength of the light in air and $n$ the index. Outside, the new beam leaves at $\lambda f/v$ from the straight one: 12.1 mrad, or 0.69°, for red light at 633 nm. Inside the crystal, as in the close-up of the first figure, the angle is $n$ times smaller: 0.31°.
 :::
 
 ::: txt

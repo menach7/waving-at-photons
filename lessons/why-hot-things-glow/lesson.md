@@ -20,7 +20,7 @@ Heat a nail in a flame. First it glows dull red, then orange, then almost white.
 ::: fig
 <div id="fig1"></div>
 
-[Light from a black body, in equal steps of wavelength. A nail or a wire is only roughly one. The curve and the detectors are drawn compared with the brightest wavelength. Colours show the hue only: a real star close up would be far too bright to look at. The set-up is a drawing, not to scale. Real glass stops far ultraviolet and far infrared, so real instruments use other materials there.]{.soft}
+[Light from a black body, in equal steps of wavelength. A nail or a wire is only roughly one. The curve and the detectors are drawn compared with the brightest wavelength. Colours show the hue only: a real star close up would be far too bright to look at. The set-up is a drawing, not to scale. Real glass stops the shorter ultraviolet, 250 nm included, and the longer infrared, so real instruments use other materials there.]{.soft}
 :::
 
 ::: txt
@@ -34,7 +34,7 @@ Far outside what you can see, in the infrared. You feel it on your skin as warmt
 
 </details>
 
-**One more guess.** The Sun is at 5772 K, and its peak lies in the green. Why does nothing glow green?
+**One more guess.** The Sun is at 5772 K, and its peak lies in the green. Why does nothing glow green just from being hot?
 
 <details><summary>Check your guess</summary>
 
@@ -42,7 +42,7 @@ Because the curve is wide. When the peak is in the green, there is almost as muc
 
 </details>
 
-Now set about 5800 K and press **Old theory**. That was the best sum of 1900 without lumps. The longer the wave, the better it fits; towards short waves it goes to infinity.
+Now set about 5800 K and press **Old theory**. That is the sum without lumps, as Rayleigh and Jeans worked it out between 1900 and 1905. The longer the wave, the better it fits; towards short waves it goes to infinity.
 :::
 :::::
 
@@ -120,7 +120,7 @@ $$P=\sigma T^4,\quad\sigma=\frac{2\pi^5k_B^4}{15h^3c^2}=5.67\times10^{-8}\ \frac
 
 ### 6. Why red comes first
 
-At 1000 K, a step of blue light (450 nm) is $32\,k_BT$, and one of red light (650 nm) is $22\,k_BT$. Blue is then 3000 times weaker than red. At 5772 K the two are nearly equal.
+At 1000 K, a step of blue light (450 nm) is $32\,k_BT$, and one of red light (650 nm) is $22\,k_BT$. From the steps alone, blue would be some 20 000 times weaker than red. The $1/\lambda^5$ in section 3 favours blue about six times, which leaves about 3000. At 5772 K the two are nearly equal.
 :::
 :::::
 

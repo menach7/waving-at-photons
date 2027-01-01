@@ -73,7 +73,7 @@
       else k.line([[690, Y - 10], [746, Y - 10]], k.ink, 2.5);
       if (X !== 0) k.text(X > 0 ? "coil" : "capacitor", 718, Y - 34, { align: "center", size: 16 });
       k.line([[746, Y - 10], [780, Y - 10], [780, Y + 26], [540, Y + 26], [540, Y + 10]], k.ink, 2.5);
-      const p = k.plot({ x: 80, y: 140, w: 780, h: 200, xr: [0, LEN], yr: [0, 2.2], xt: [0, 1, 2, 3, 4], yt: [0, 1, 2], xl: "distance along the line (m)", yl: "how far it swings" });
+      const p = k.plot({ x: 80, y: 140, w: 780, h: 200, xr: [0, LEN], yr: [0, 2.2], xt: [0, 1, 2, 3, 4], yt: [0, 1, 2], xl: "distance along the line (m)", yl: "swing (1 = the wave going out)" });
       const row = (sign) => Array.from({ length: 321 }, (_, i) => { const x = LEN * i / 320; return [p.X(x), p.Y(Math.sqrt(Math.max(0, 1 + q.m * q.m + sign * 2 * q.m * Math.cos(q.th - 2 * Math.PI * (LEN - x)))))]; });
       k.line(row(1), RED, 3.5); k.line(row(-1), CYAN, 2.5, [7, 5]);
       k.line([[520, 120], [550, 120]], RED, 3.5); k.text("voltage", 558, 126, { size: 16 }); k.line([[660, 120], [690, 120]], CYAN, 2.5, [7, 5]); k.text("current × 50 Ω", 698, 126, { size: 16 });

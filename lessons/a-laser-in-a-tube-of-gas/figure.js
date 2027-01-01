@@ -43,15 +43,18 @@
       k.box(20, 300, 860, 300, k.paper); k.line([[20, 300], [880, 300], [880, 600], [20, 600], [20, 300]], k.ink, 2);
       k.text("energy steps (a diagram)", 450, 326, { align: "center", bold: true, size: 18 });
       const G = 566, UP = 366, LO = 446, W8 = 512;
-      const step = (x0, x1, y, label, c) => { k.line([[x0, y], [x1, y]], c, 4); k.text(label, x0, y - 9, { size: 16 }); };
+      const wait = Math.round(2 * r.waiting);      // counted like the dots on the other steps
+      const step = (x0, x1, y, label, c, from = x0) => { k.line([[from, y], [x1, y]], c, 4); k.text(label, x0, y - 9, { size: 16 }); };
       step(50, 250, G, "helium at rest", HE); step(50, 250, UP + 6, "lifted: 20.62 eV", HE);
-      step(460, 660, G, "neon at rest", NE); step(460, 660, UP, "upper: 20.66 eV", NE); step(460, 660, LO, "lower: 18.70 eV", NE); step(460, 660, W8, "waiting", NE);
-      k.arrow(650, G - 6, 650, LO + 6, k.soft, 2); k.text("electron hits neon", 664, 474, { size: 16, c: k.soft });      // straight to the lower step
+      step(460, 660, G, "neon at rest", NE); step(460, 660, UP, "upper: 20.66 eV", NE); step(460, 660, LO, "lower: 18.70 eV", NE, 430); step(460, 644, W8, "waiting: " + wait, NE, 430);
+      k.arrow(654, G - 6, 654, LO + 6, k.soft, 2); k.text("electron hits neon", 664, 474, { size: 16, c: k.soft });      // straight to the lower step, past the end of the waiting one
+      k.arrow(438, LO + 5, 438, W8 - 5, k.soft, 2); k.arrow(451, W8 - 5, 451, LO + 5, k.soft, 2);      // used atoms fall on; electrons lift some back
+      k.text("electrons kick it back", 428, 468, { align: "right", size: 16, c: k.soft }); k.text("falls further", 428, 494, { align: "right", size: 16, c: k.soft });
       if (x > 0) { k.arrow(110, G - 26, 110, UP + 16, k.soft, 3); k.text("electron hits", 120, 500, { size: 16, c: k.soft }); k.arrow(262, UP + 6, 448, UP, HE, 2 + 4 * Math.min(1, r.passed / 8)); k.text("a knock passes it on", 355, UP + 36, { align: "center", size: 16 }); }
       k.arrow(674, UP + 4, 674, LO - 6, RED, more ? 6 : 2); k.text("red light, 633 nm", 688, (UP + LO) / 2 + 6, { size: 17, bold: more });
-      k.arrow(690, W8 + 2, 830, W8 + 2, k.soft, 2); k.text("to the wall", 700, W8 - 8, { size: 16, c: k.soft });
+      k.arrow(666, W8 + 2, 830, W8 + 2, k.soft, 2); k.text("to the wall", 700, W8 - 8, { size: 16, c: k.soft });
       const pile = (n, y, c) => { for (let i = 0; i < Math.min(60, n); i++) k.dot(476 + 8.6 * (i % 20), y + 11 + 10 * Math.floor(i / 20), 4, c); };
-      pile(r.nUp, UP, NE); pile(r.nLow, LO, NE); pile(Math.min(40, Math.round(2 * r.waiting)), W8, k.soft);
+      pile(r.nUp, UP, NE); pile(r.nLow, LO, NE); pile(Math.min(40, wait), W8, k.soft);      // two rows fit; the label gives the full count
       k.foot(r.nUp + " up, " + r.nLow + " down: " + (more ? "light grows" : r.nUp === r.nLow ? "light passes unchanged" : "light is swallowed"));
     } });
 

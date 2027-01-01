@@ -66,7 +66,7 @@ At the start. As it speeds up, the coil makes its own voltage against the batter
 ::: fig
 <div id="fig2"></div>
 
-[A steady motor on a 6 volt battery. You push on its axle, or hold it back.]{.soft}
+[A steady motor on a 6 volt battery. You push on its axle, or hold it back. The turning is shown slowed down 40 times.]{.soft}
 :::
 
 ::: txt

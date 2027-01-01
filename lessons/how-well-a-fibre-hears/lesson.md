@@ -98,13 +98,13 @@ $$\varepsilon G\,\frac{|\sin(\pi G/\Lambda)|}{\pi G/\Lambda}.$$
 The fraction is the share that is left after the sum. Its shape, $\sin x/x$, is called *sinc*.
 The $G$ in front cancels the $G$ below, so the signal is $\varepsilon\,(\Lambda/\pi)\,|\sin(\pi G/\Lambda)|$. This signal is nothing when $G=\Lambda,2\Lambda,\dots$ and largest when $G=\Lambda/2,3\Lambda/2,\dots$
 
-**How faint?** If the noise turns the echo's arrow by 0.01 radians over 10 m, the smallest strain that shows is $1.1\times10^{-10}$.
+**How faint?** With light of 1550 nm, noise that turns the echo's arrow by 0.01 radians over 10 m hides any strain below about $1.1\times10^{-10}$.
 :::
 :::::
 
 ### What this picture leaves out
 
-A sound that meets the fibre from the side is felt much less, by the square of the cosine of the angle. Real ground has many speeds: here the soil figure is for a wave along the surface, the others for a push wave. The fibre must also be held well by the ground.
+A push wave that runs at an angle to the fibre is felt less, by the square of the cosine of that angle. Real ground has many speeds: here the soil figure is for a wave along the surface, the others for a push wave. The fibre must also be held well by the ground.
 
 ## Say it back
 

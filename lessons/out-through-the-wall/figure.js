@@ -94,8 +94,9 @@
         k.line([[240, Y(10 ** e)], [876, Y(10 ** e)]], k.line_, 1); k.text(label, 230, Y(10 ** e) + 5, { c: k.soft, size: 15, align: "right" });
       }
       k.line([[240, 40], [240, Y(1e-8)], [876, Y(1e-8)]], k.soft, 1.5);
+      for (let n = -7; n <= 18; n++) k.line([[240, Y(10 ** n)], [247, Y(10 ** n)]], k.soft, 1.5);      // one mark for each power of ten, in seconds
       for (const E of [4, 5, 6, 7, 8, 9]) { k.line([[X(E), Y(1e-8)], [X(E), Y(1e-8) + 5]], k.soft, 1.5); k.text(String(E), X(E), Y(1e-8) + 22, { c: k.soft, size: 15, align: "center" }); }
-      k.text("half-life (each step up: far longer)", 16, 20, { bold: true, size: 18 });
+      k.text("half-life (each small mark up: 10 times longer)", 16, 20, { bold: true, size: 18 });
       k.text("energy set free, MeV", 876, Y(1e-8) + 42, { c: k.soft, size: 15, align: "right" });
       const line = []; for (let i = 0; i <= 100; i++) { const E = 4 + 5.2 * i / 100; line.push([X(E), Y(escape(E, 86, 222).T)]); }
       k.line(line, k.soft, 2);

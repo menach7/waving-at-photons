@@ -28,7 +28,7 @@
       k.box(50, 124, 54, 34, k.line_); k.line([[53, 150], [62, 150], [66, 130], [70, 150], [101, 150]], RED, 2); k.dot(62, 174, 4, k.soft); k.dot(92, 174, 4, k.soft);
       Lab.parts.coax(k, 114, secret ? X(120) : X(d), Y, 7);
       const bump = (m, h, c) => { if (h > 0.02) for (let i = -3; i <= 3; i++) { const x = X(m + 2.4 * i); if (x >= 116 && x <= X(secret ? 120 : d)) k.box(x - 2, Y - 3 - 9 * h * Math.exp(-i * i / 3), 4, 6 + 18 * h * Math.exp(-i * i / 3), c); } };
-      if (!secret) { if (far <= d) bump(far, 1, RED); else if (2 * d - far >= 0) bump(2 * d - far, Math.abs(g), g > 0 ? RED : CYAN); }
+      if (!secret) { if (far <= d) bump(far, 1, RED); else if (2 * d - far >= 0) bump(2 * d - far, Math.abs(g), g > 0 ? RED : k.ink); }      // not blue: that is the electric field, at the right
       k.text("test box, and a cable under the street", 205, 28, { align: "center", c: k.soft, size: 16 });
       if (secret) k.text("?", X(70), Y - 30, { align: "center", bold: true, size: 30 });
       else Lab.parts.frame(k, [X(d) - 10, Y - 15, X(d) + 10, Y + 15], [420, 40], [420, 300]);
@@ -42,15 +42,15 @@
           const m = d - 0.5 - i, a = pulse(t - m / V), b = g * pulse(t - (2 * d - m) / V), v = a + b, c = a - b, x = px(m), h = 24 * v;
           if (Math.abs(v) > 0.12) for (const up of [-1, 1]) { k.arrow(x, mid + up * (v > 0 ? 13 : 13 + Math.abs(h)), x, mid + up * (v > 0 ? 13 + h : 13), CYAN, 2.5); }
           if (Math.abs(v) > 0.2) { k.text(v > 0 ? "+" : "−", x, mid + 6, { align: "center", bold: true, size: 18 }); }
-          if (Math.abs(c) > 0.12) k.arrow(x - 10 * c, 262, x + 10 * c, 262, RED, 3);
+          if (Math.abs(c) > 0.12) k.arrow(x - 10 * c, 262, x + 10 * c, 262, GOLD, 3);
         }
         k.box(436, 261, 372, 2, k.line_);
         if (ends[+s.e].name === "crushed") k.line([[end + 4, mid - 68], [end - 10, mid - 20], [end + 12, mid + 4], [end - 6, mid + 26], [end + 4, mid + 68]], GOLD, 7);
         if (+s.e >= 2) { for (const up of [-1, 1]) { k.line([[end, mid + up * 11], [end, mid + up * 24]], k.ink, 2); k.box(end - 8, mid + up * 46 - 22, 16, 44, k.paper); k.line([[end - 8, mid + up * 24], [end + 8, mid + up * 24], [end + 8, mid + up * 68], [end - 8, mid + up * 68], [end - 8, mid + up * 24]], k.ink, 2); }
           k.text(ends[+s.e].name, 846, mid + 5, { align: "center", bold: true, size: 17 }); }
         if (+s.e === 0) k.text("cut", 842, mid + 5, { align: "center", bold: true, size: 17 });
-        k.text("blue arrows: electric field", 446, 62, { size: 15 }); k.text("red arrows: current in the core", 446, 290, { size: 15 });
-      } else { k.text("A fault somewhere between 0 and 120 m.", 650, 165, { align: "center", size: 18 }); k.text("Only the echo can tell where.", 650, 195, { align: "center", size: 18 }); }
+        k.text("blue arrows: electric field", 446, 62, { size: 15 }); k.text("gold arrows: current in the core", 446, 290, { size: 15 });
+      } else { k.text("A fault somewhere between 0 and 120 m.", 650, 165, { align: "center", size: 18 }); k.text("Only the echo can tell where.", 650, 195, { align: "center", size: 18 }); k.text("The pulse runs " + V + " m in 1 µs.", 650, 225, { align: "center", size: 18 }); }
       /* ---- the screen ---- */
       const q = k.plot({ x: 80, y: 362, w: 780, h: 166, xr: [-0.1, 1.5], yr: [-1.2, 1.4], xt: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5], yt: [-1, 0, 1], xl: "time since the pulse left (µs)", yl: "what the box's screen shows" });
       const pts = []; for (let u = -0.1; u <= t + 1e-9; u += 0.004) pts.push([q.X(u), q.Y(pulse(u) + g * pulse(u - back))]);

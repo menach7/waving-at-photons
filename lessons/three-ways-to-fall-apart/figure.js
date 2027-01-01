@@ -128,11 +128,11 @@
     controls: [{ name: "mat", label: "Behind", options: ["lead", "water"], value: 0 },
       { name: "x", label: "Thickness", min: 0, max: 30, step: 0.05, value: 0.55, show: (v) => (+v).toFixed(2) + " cm" }],
     draw(k, s) {
-      const q = through(s), w = 20 * s.x;
-      k.text("the slab, to scale", 70, 28, { bold: true });
-      for (const y of [56, 76, 96]) { k.arrow(16, y, 66, y, red(k), 2); }
-      if (w > 0) { k.box(70, 42, w, 68, s.mat ? k.wash : k.line_); k.line([[70, 42], [70 + w, 42], [70 + w, 110], [70, 110], [70, 42]], k.ink, 1.3); }
-      [56, 76, 96].forEach((y, i) => { if (q > (i + 0.5) / 3) k.arrow(74 + w, y, 124 + w, y, red(k), 2); else if (q > 0.02 && i === 1) k.arrow(74 + w, y, 104 + w, y, red(k), 1.2); });
+      const q = through(s), w = 500 / 30 * s.x;      // the graph's own scale and start, so the slab ends above the dot
+      k.text("the slab, on the graph's scale", 80, 28, { bold: true });
+      for (const y of [56, 76, 96]) { k.arrow(26, y, 76, y, red(k), 2); }
+      if (w > 0) { k.box(80, 42, w, 68, s.mat ? k.wash : k.line_); k.line([[80, 42], [80 + w, 42], [80 + w, 110], [80, 110], [80, 42]], k.ink, 1.3); }
+      [56, 76, 96].forEach((y, i) => { if (q > (i + 0.5) / 3) k.arrow(84 + w, y, 134 + w, y, red(k), 2); else if (q > 0.02 && i === 1) k.arrow(84 + w, y, 114 + w, y, red(k), 1.2); });
       k.text("gamma in", 16, 132, { c: k.soft, size: 16 });
       const P = k.plot({ x: 80, y: 178, w: 500, h: 176, xr: [0, 30], yr: [0, 1], xl: "thickness, cm", yl: "share that gets through", xt: [0, 5, 10, 15, 20, 25, 30], yt: [0.125, 0.25, 0.5, 1] });
       for (let m = 0; m < 2; m++) P.curve((x) => 2 ** (-x / MAT[m][1]), m === +s.mat ? red(k) : k.line_, m === +s.mat ? 3 : 2);

@@ -20,7 +20,7 @@ The green of the polar lights comes from oxygen atoms that wait most of a second
 ::: fig
 <div id="fig1"></div>
 
-[Equal parts of two states, direction only. A longer reach means the electron is more likely to be found that way (reach is the square root of the chance). Left: averaged round the axis. Right: averaged over height. The red arrow is the average direction: its up-and-down part on the left, its sideways part on the right. Averaging can hide a change of shape. The second state is taken to be the higher one.]{.soft}
+[Equal parts of two states, direction only. A longer reach means the electron is more likely to be found that way (reach is the square root of the chance). Left: averaged round the axis. Right: averaged over height. The red arrow is the average direction: its up-and-down part on the left, its sideways part on the right. It is drawn to its own scale, so its tip is not the middle of the drawn shape. Averaging can hide a change of shape. The second state is taken to be the higher one.]{.soft}
 :::
 
 ::: txt
@@ -46,7 +46,7 @@ Round in a circle, always the same length. Light sent out along the axis is circ
 
 ## The physics
 
-**Two states lean if they disagree.** One state alone is the same on opposite sides, so its centre does not swing. Mix two, and on one side the waves can add while on the other they cancel. This needs one wave that keeps its sign when you go to the opposite side, and one that changes it. So $\ell$ must go from even to odd, or back.
+**Two states lean if they disagree.** The cloud of one state alone is the same on opposite sides, so its centre does not swing. Mix two, and on one side the waves can add while on the other they cancel. This needs one wave that keeps its sign when you go to the opposite side, and one that changes it. So $\ell$ must go from even to odd, or back.
 
 It is like a small boat: shift your weight from side to side and it makes ripples. Stretch both arms out at once and it hardly makes any.
 
@@ -83,7 +83,7 @@ The empty squares are the dark pairs. Such a jump can still happen, but slowly. 
 
 **A cloud that changes shape need not shine.** Look at the centre, not at the shape.
 
-**The same energy means no beat.** In simple hydrogen, mix 2s and 2p and the cloud leans by 3 Bohr radii and *stays* there. An electric field makes such mixes, and this splits hydrogen's second level strongly.
+**The same energy means no beat.** In simple hydrogen, mix equal parts of 2s and 2p with *m* = 0, and the cloud leans by 3 Bohr radii and *stays* there. An electric field makes such mixes, and this splits hydrogen's second level strongly.
 
 **A film run backwards looks right but is not.** An up-and-down swing looks the same. A circle goes round the wrong way, and the light would have the wrong handedness. The sign in $e^{-iEt/\hbar}$ matters.
 :::

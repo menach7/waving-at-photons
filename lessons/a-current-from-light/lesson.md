@@ -20,11 +20,11 @@ Light lifts electrons inside a crystal. A lifted electron has no reason to go on
 ::: fig
 <div id="fig1"></div>
 
-[A silicon cell cut open, and the energy inside it from back to front. Filled dots are electrons, rings are holes; far fewer are drawn than there are. Every colour sends the same number of photons, and none is reflected. The meters are for one square centimetre of a cell 0.18 mm thick, counting every photon taken in. The strip under the energy picture shows how much light is left. Depth is not to scale.]{.soft}
+[A silicon cell cut open, and the energy inside it, turned on its side: the front, on top in the cut, is on the right. Filled dots are electrons, rings are holes; far fewer are drawn than there are. Every colour sends the same number of photons, and none is reflected. The meters are for one square centimetre of a cell 0.18 mm thick, counting every photon taken in. The strip under the energy picture shows how much light is left. Depth is not to scale.]{.soft}
 :::
 
 ::: txt
-Light lifts an electron over the gap and leaves a hole. Near the slope, the two are sorted: the electron slides to one side, the hole to the other. Far from the slope, they may meet again.
+Light lifts an electron over the gap and leaves a hole. Near the slope, the two are sorted: the electron slides to one side, the hole to the other. Far from the slope they only wander (drawn here as a straight run), and some meet again.
 
 **Guess first.** No wire is connected and the light keeps shining. Does the voltage keep growing?
 
@@ -92,7 +92,7 @@ One in between, about 14 ohm in full sun. A very small resistance gives current 
 
 The junction alone follows the diode law of [step 4](../light-from-a-junction/index.html). Light adds a steady current $J_L$ the other way. For one square centimetre of cell, the current that leaves it is
 $$J=J_L-J_0\left(e^{eV/k_BT}-1\right).$$
-Here $J_L=40$ mA in full sun, $J_0=10^{-12}$ A and $k_BT/e=0.02585$ V.
+Here $J_L=0.040$ A (40 mA) in full sun, $J_0=10^{-12}$ A and $k_BT/e=0.02585$ V.
 
 ### 2. No current
 

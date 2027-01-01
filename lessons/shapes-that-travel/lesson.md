@@ -19,7 +19,7 @@ Send a laser through one glass fibre and one clean, round spot comes out. Throug
 ::: fig
 <div id="fig1"></div>
 
-[Not to scale. A laser feeds a fibre, and its end lights a screen. Right: the end of the fibre, enlarged. Left: the light's strength along a level line through its middle; the shaded band is the core. The first six patterns can be shown.]{.soft}
+[Not to scale. A laser feeds a fibre, and its end lights a screen. Right: the end of the fibre, enlarged. Left: the light's strength along a level line through its middle; the shaded band is the core. The violet shading shows how strong the light is, not its colour; only 633 nm is visible, the others are infrared. The first six patterns can be shown.]{.soft}
 :::
 
 ::: txt

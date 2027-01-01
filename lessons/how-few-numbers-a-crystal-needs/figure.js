@@ -83,10 +83,11 @@
     /* the two main directions of the change, and how strong it is */
     k.text("what the light meets", cx, 336, { align: "center", bold: true, size: 19 });
     /* tilt: where the change of 1/n^2 is largest, so the index smallest; the long side of the cut, the slower swing, is at right angles to it */
-    const ox = 540, oy = 402, r = 40, q = 0.42 * Math.min(1, a.lag / 600), long = a.tilt + Math.PI / 2, u = [-Math.sin(long), -Math.cos(long)], v = [-u[1], u[0]];
+    /* q: how far out of round, in step with the lag up to its largest, 879 nm */
+    const ox = 534, oy = 402, r = 40, q = 0.0006 * a.lag, long = a.tilt + Math.PI / 2, u = [-Math.sin(long), -Math.cos(long)], v = [-u[1], u[0]];
     const oval = (ra, rb) => Array.from({ length: 49 }, (_, i) => { const w = 2 * Math.PI * i / 48; return [ox + ra * Math.cos(w) * u[0] + rb * Math.sin(w) * v[0], oy + ra * Math.cos(w) * u[1] + rb * Math.sin(w) * v[1]]; });
     k.line(oval(r, r), k.soft, 1.5, [5, 5]); k.line(oval(r * (1 + q), r * (1 - q)), k.red, 3.5);
-    if (a.lag > 0.5) k.line([[ox - 58 * u[0], oy - 58 * u[1]], [ox + 58 * u[0], oy + 58 * u[1]]], k.red, 2);
+    if (a.lag > 0.5) k.line([[ox - 64 * u[0], oy - 64 * u[1]], [ox + 64 * u[0], oy + 64 * u[1]]], k.red, 2);
     k.text("one swing falls behind", 610, 362, { size: 19 });
     k.text("by " + a.lag.toFixed(0) + " nm", 610, 391, { size: 24, bold: true });
     if (a.lag > 0.5) { k.text("long side: the slower swing,", 610, 424, { size: 17, c: k.soft }); k.text((90 - Math.abs(a.tilt / RAD)).toFixed(0) + "° from the press", 610, 448, { size: 17, c: k.soft }); }

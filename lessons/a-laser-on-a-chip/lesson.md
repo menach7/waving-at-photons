@@ -39,9 +39,9 @@ Raise the current, then change the crystal.
 
 ## The physics
 
-**More ready to drop than to rise.** A large current packs many electrons and holes into one thin layer. Then passing light makes more photons than the layer swallows, and grows, as in [Light that copies itself](../light-that-copies-itself/index.html). Once the chip lases, every extra pair that comes in soon gives light, so the number waiting in the layer stays where it was at the start.
+**More ready to drop than to rise.** A large current packs many electrons and holes into one thin layer. Then passing light makes more photons than the layer swallows, and grows, as in [Light that copies itself](../light-that-copies-itself/index.html). Once the chip lases, every extra pair that comes in soon gives light, so the number waiting in the layer stays where it was when lasing began.
 
-**Poor mirrors, huge gain.** The crystal is split cleanly at both ends. Each cut face sends back about a third of the light. That is enough, because the gain is so large.
+**Poor mirrors, huge gain.** The crystal is split cleanly at both ends. Each cut face of gallium arsenide sends back about a third of the light. That is enough, because the gain is so large.
 
 **The gap sets the colour.** An electron drops across the *gap*, an energy that belongs to the crystal. Gallium arsenide gives 870 nm, just past red. Gallium nitride, with a little indium mixed in, gives the violet 405 nm. A violet photon carries about twice the energy of the infrared one, so each electron could give about twice the light power. The small violet chip in the figure gets out only about one photon for every three extra electrons, so its line is hardly steeper.
 
@@ -87,7 +87,7 @@ Here $n$ is the refractive index, about 3.6, so $R=32\%$.
 
 With $L=0.30$ mm and $\alpha=10$ per cm, the mirrors cost 38 per cm, together 48 per cm. A layer 0.1 µm thick and 5 µm wide then needs 1.76 kA/cm² (worked out in [the next lesson](../light-held-in-a-sandwich/index.html)), which is 26 mA.
 
-Above threshold nearly every extra electron gives a photon: take 92 in 100. Of the photons, 38 in 48 leave through the two ends. That makes 1.04 mW for each mA.
+Above threshold nearly every extra electron gives a photon: take 92 in 100. Of the photons, 38 in 48 leave through the two ends. One photon of 870 nm carries 1.425 eV, so one photon for every electron would be 1.425 mW for each mA. That makes $0.92\times\frac{38}{48}\times1.425=1.04$ mW for each mA.
 :::
 :::::
 

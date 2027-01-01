@@ -31,7 +31,7 @@ Yes. A copy of the pulse returns, the same way up.
 
 </details>
 
-Choose the end and move the time. Then hide a fault and find it.
+Choose the end and move the time. Then hide a fault and find it. The pulse runs 200 m in a microsecond (µs), and its echo has to come back too.
 :::
 :::::
 

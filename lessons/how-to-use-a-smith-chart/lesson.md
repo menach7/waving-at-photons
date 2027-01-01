@@ -19,7 +19,7 @@ An aerial sends a fifth of the power back down the cable. One small coil cures i
 ::: fig
 <div id="fig1"></div>
 
-[Left: a 50 Ω cable with a resistor and a coil or capacitor at its end, a probe, and how far the voltage swings along the line. Right: the Smith chart. All at 100 MHz, where a wave in this cable is 2.0 m long.]{.soft}
+[Left: a 50 Ω cable with a resistor and a coil or capacitor at its end, a probe, and how far the voltage swings along the line, where 1 is the swing of the outgoing wave alone. Right: the Smith chart. All at 100 MHz, where a wave in this cable is 2.0 m long.]{.soft}
 :::
 
 ::: txt
@@ -39,7 +39,7 @@ Set the end, then slide the probe.
 
 ## The physics
 
-**One dot for each end.** The numbers on the chart are shares of the cable's own 50 Ω, so one chart serves every cable. The middle is 1, which is 50 Ω. The point at the far right is an open end, the one at the far left a short. Anywhere on the rim there is no resistance to take power in, so all of it comes back.
+**One dot for each end.** The numbers on the chart are shares of the cable's own impedance, here 50 Ω, so one chart serves every cable. The middle is 1, which is 50 Ω. The point at the far right is an open end, the one at the far left a short. Anywhere on the rim there is no resistance to take power in, so all of it comes back.
 
 **Circles and arcs.** Each circle holds one resistance, marked on the level line. Each arc holds one *reactance*, the ohms of a coil or a capacitor, marked round the edge. Coils are in the upper half, capacitors in the lower. The dot is where its circle and its arc cross. 100 Ω with a coil of 50 Ω is circle 2, arc 1. A minus sign means a capacitor.
 
@@ -59,7 +59,7 @@ Phillip Smith of Bell Telephone Laboratories published the chart in 1939, and ot
 ::: fig
 <div id="fig2"></div>
 
-[The end is 100 Ω with a coil of 50 Ω: 20% of the power comes back. Step 1 goes back along the line. Step 2 puts one part in series there. Its value in nH or pF is for 100 MHz.]{.soft}
+[The end is 100 Ω with a coil of 50 Ω: 20% of the power comes back. Step 1 goes back along the line. Step 2 puts one part in series there. The part has a voltage of its own across it, so the curve of the voltage can jump there. Its value in nH or pF is for 100 MHz.]{.soft}
 :::
 
 ::: txt
