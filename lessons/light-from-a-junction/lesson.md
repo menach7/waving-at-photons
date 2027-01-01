@@ -19,7 +19,7 @@ A lamp with a glowing wire wastes most of its power as heat. A modern lamp has n
 ::: fig
 <div id="fig1"></div>
 
-[An LED on a battery, and a simple picture of the energy inside its chip. In a real chip the two layers lie one on the other; the picture draws them side by side, missing electrons (holes) on the left and extra ones on the right. Filled dots are electrons, rings are empty places. The upper band is above the gap, the lower band below it. The battery sets the voltage across the LED itself; a real circuit usually needs a resistor too. The chip is drawn much larger than it is.]{.soft}
+[An LED on a battery, and a simple picture of the energy inside its chip. In a real chip the two layers lie one on the other; the picture draws them side by side, missing electrons (holes) on the left and extra ones on the right. Filled dots are electrons, rings are empty places. The upper band is above the gap, the lower band below it. The battery sets the voltage across the LED itself. Once the LED is fully bright the picture stops changing, but in a real one the current keeps climbing steeply and can destroy it, so a real circuit usually needs a resistor too. The chip is drawn much larger than it is.]{.soft}
 :::
 
 ::: txt

@@ -123,7 +123,7 @@
     draw(k, s) {
       ({ gold: GOLD, cyan: CYAN, red: RED } = k);
       const q = setUp(), z = +s.z, X = (v) => 60 + 400 * v, Yc = 100, U = 6, HALFW = 10;
-      k.text("red light in the 4.1 µm core, seen from the side", 60, 26, { bold: true, size: 17 });
+      k.text("red light in a core 8.2 µm across, seen from the side", 60, 26, { bold: true, size: 17 });
       picture(k, strip, (x, y) => q.I((0.5 - y) * 2 * HALFW, 0, x * FAR), 60, Yc - HALFW * U, 800, 2 * HALFW * U);
       for (const g of [-1, 1]) k.line([[60, Yc + g * AC * U], [860, Yc + g * AC * U]], k.ink, 1.5, [7, 5]);
       k.line([[X(z), Yc - 66], [X(z), Yc + 66]], k.ink, 3);

@@ -43,7 +43,7 @@ Now look for the same rule in blood and in glass.
 
 **So the light never runs out all at once.** Half is left after one certain depth, a quarter after twice that, an eighth after three times. This is the *Beer-Lambert law*.
 
-**Each colour has its own depth.** Water takes red far more than blue. Blood takes blue far more than red, which is why it looks red.
+**Each colour has its own depth.** Water takes red far more than blue. Blood takes blue and green far more than red, which is why it looks red.
 
 ### The clip on your finger
 
@@ -130,7 +130,7 @@ One sheet lets half through. Three such sheets let through
 ::: quiz
 Blood looks red because it
 
-- takes blue far more strongly than red. => The red that is left comes to your eye.
+- takes blue and green far more strongly than red. => The red that is left comes to your eye.
 - makes red light. -> It does not shine by itself.
 - takes red more strongly than blue. -> Then it would look blue.
 :::

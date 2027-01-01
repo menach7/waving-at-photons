@@ -20,7 +20,7 @@ White light goes into a prism, and a rainbow comes out. The prism adds nothing. 
 ::: fig
 <div id="fig1"></div>
 
-[Rays traced through a 60° prism with measured values for each material. Angles are measured from the normal, the thin line at right angles to the face. The strip shows how far apart the colours land on a screen one metre away. It is lined up on one colour, so it shows the spread, not where the beam lands. Light that cannot get out bounces off the second face (the reflected light is not drawn).]{.soft}
+[Rays traced through a 60° prism with measured values for each material. White light starts to split at the first face, but inside the prism its colours are still too close together to show, so it is drawn white there. Angles are measured from the normal, the thin line at right angles to the face. The strip shows how far apart the colours land on a screen one metre away. It is lined up on one colour, so it shows the spread, not where the beam lands. Light that cannot get out bounces off the second face (the reflected light is not drawn).]{.soft}
 :::
 
 ::: txt

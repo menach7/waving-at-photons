@@ -19,7 +19,7 @@ A passing siren sounds high as it comes and low as it goes. The stripes of sound
 ::: fig
 <div id="fig1"></div>
 
-[Left: the crystal of the last lesson, with a switch on the sound and a detector in the new beam. Right: the front of the sound arriving at the laser beam, shown much slowed. Below: the light in the new beam.]{.soft}
+[Left: the crystal of the last lesson, with a switch on the sound and a detector in the new beam. Right: the front of the sound arriving at the laser beam, shown much slowed. The enlarged part is taller than the small square. Below: the light in the new beam.]{.soft}
 :::
 
 ::: txt

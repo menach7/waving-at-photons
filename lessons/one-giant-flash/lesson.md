@@ -19,7 +19,7 @@ Fill a bucket slowly, then tip it all at once. A small laser does the same with 
 ::: fig
 <div id="fig1"></div>
 
-[Top left: the set-up, not to scale. Top right: the atoms in the rod, a few dots standing for very many. Below: how many are lifted, and how much light runs between the mirrors, as time goes on. The first moments, while the light grows from a spark too faint to draw, are left out. With the shutter always open the light is steady, but far too weak to show on this graph. The counts are those of Nd:YAG; real ruby needs many more lifted atoms.]{.soft}
+[Top left: the set-up, not to scale. Top right: the atoms in the rod, a few dots standing for very many. Below: how many are lifted, and how much light runs between the mirrors, as time goes on. The first moments, while the light grows from a spark too faint to draw, are left out. With the shutter always open the light is steady, but far too weak to show on this graph. The counts are those of Nd:YAG; real ruby needs many more lifted atoms. The light of Nd:YAG is infrared, which no eye can see; its beam is drawn here in dark red.]{.soft}
 :::
 
 ::: txt

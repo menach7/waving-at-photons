@@ -19,7 +19,7 @@ Push a swing at the right moments and it goes higher. Keep pushing at a slightly
 ::: fig
 <div id="fig1"></div>
 
-[Top: the set-up, not to scale. Below left: each thin slice of the crystal adds a small arrow of green. Right: the green against the depth of the crystal. The screen and meter are drawn so that faint green still shows. The arrows and the curve are scaled to fill their space at every setting, so compare two settings by the meter.]{.soft}
+[Top: the set-up, not to scale. Below left: each thin slice of the crystal adds a small arrow of green. Right: the green against the depth of the crystal. The screen and meter are drawn so that faint green still shows. The arrows and the curve are scaled to fill their space at every setting, so compare two settings of the same crystal by the meter. It treats both crystals as equally strong; really the striped one gives far more green.]{.soft}
 :::
 
 ::: txt

@@ -41,7 +41,7 @@ Build some. Start with carbon, 6 and 6.
 
 ## The physics
 
-**The glue is short.** Each part holds only the parts that touch it. So the glue for each part stays much the same, however large the nucleus grows.
+**The glue is short.** Each part holds only the parts that touch it. In a small nucleus most parts lie at the surface, with fewer neighbours, so each gets less glue. In a large one most have neighbours all round, and adding more parts changes the glue for each only a little.
 
 **The push is long.** Every proton pushes all the others. Each new proton meets more of them, so large nuclei need extra neutrons. The largest are still held together, but energy comes out when they split or throw out a piece, so none of them lasts long. That is why the table of elements ends.
 

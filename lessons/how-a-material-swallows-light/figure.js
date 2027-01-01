@@ -51,7 +51,7 @@
       const count = Math.round(a);
       for (let i = 0; i < count; i++) {
         const [u, v, w] = PATH[i], x = L0 + 16 + u * (R0 - L0 - 32), run = (v + t * 0.36) % 1, y = y0 + 6 + run * (y1 - y0 - 12);
-        const stops = ((i + 0.5) * 0.618034) % 1 < p, at = y0 + 6 + w * (y1 - y0 - 12);
+        const stops = ((i + 0.5) * 0.618034) % 1 < p, at = y0 + 6 - Math.log(1 - w * p) / m.a[s.c] * (y1 - y0 - 12);      // more stop near the top, by the same law as the curve
         if (stops && y >= at) { k.dot(x, at, 5, rgba(s.c, 0.9)); k.dot(x, at, 10, rgba(s.c, 0.25)); } else k.dot(x, y, 5, rgba(s.c, 1));
       }
       k.line([[L0, y0], [R0, y0]], k.ink, 1.5); k.line([[L0, y1], [R0, y1]], k.ink, 1.5);

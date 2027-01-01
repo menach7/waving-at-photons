@@ -39,7 +39,7 @@ Set the field so that the swing turns by 45°. Then try sugar water. This much o
 
 ## The physics
 
-**A magnetic field along the beam turns the swing.** This is *Faraday rotation*. The turn goes the same way round the magnet's field, whichever way the light travels. In the field, charges circle one way round, as in [A force that only turns](../a-force-that-only-turns/index.html).
+**A magnetic field along the beam turns the swing.** This is *Faraday rotation*. The turn goes the same way round the magnet's field, whichever way the light travels. A free charge in a field circles one way round, as in [A force that only turns](../a-force-that-only-turns/index.html). The electrons in the crystal are bound to their atoms and cannot circle like that. But the field still makes them answer differently to light whose swing goes round one way and light whose swing goes round the other. A straight swing is these two added together. One of them runs a little faster, so the straight swing turns.
 
 **So there and back add up.** Forty-five degrees going and forty-five coming back make a right angle.
 

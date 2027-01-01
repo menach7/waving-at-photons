@@ -4,7 +4,7 @@ topic: line broadening
 time: 30
 needs: how-atoms-make-light how-long-light-remembers
 goals:
-- Say three reasons why one atom's colour is spread out.
+- Say three reasons why the line of a gas is spread out.
 - Tell what widens every atom the same from what shifts each atom differently.
 - Read a temperature from the width of a line.
 ---
@@ -57,7 +57,7 @@ In a thin gas, with few atoms in it, most of the width comes from motion. So, if
 ::: fig
 <div id="fig2"></div>
 
-[The wave one atom sends out, and how its colour is spread. The beats are far fewer than real, and the graph's scale stretches to fit.]{.soft}
+[The wave one atom sends out, and how its colour is spread. The beats are far fewer than real, and the graph's scale stretches to fit. Both curves are drawn equally high, to compare their widths; really, knocks spread the same light wider, so the middle gets lower.]{.soft}
 :::
 
 ::: txt

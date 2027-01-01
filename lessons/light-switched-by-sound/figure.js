@@ -7,22 +7,22 @@
   const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; };
   const below = (z, d) => 0.5 * (1 + erf(z / (Math.SQRT2 * d / 4)));
   const rise = (s) => 0.6408 * (s.d / 1000) / STUFF[s.m].v * 1e9;                  // 10% to 90%, ns
-  const START = 0.75, TMAX = 300;                                                  // the edge starts START beam widths below; ns shown
+  const START = 0.75, TMAX = 300;                                                  // the edge starts START mm from the middle of the beam, whatever its width; ns shown
   const clock = (t) => Math.max(0, Math.min(TMAX, ((t % 8 - 1) / 6) * TMAX));      // the switch is off for 1 s, one run takes 6 s, then it rests 1 s
 
-  Lab("fig1", { h: 520, foot: true, animate: true, warm: 3, label: "Sound switched on in a crystal: its front edge crosses the laser beam and the new beam lights up",
+  Lab("fig1", { h: 520, foot: true, animate: true, warm: 4.7, label: "Sound switched on in a crystal: its front edge crosses the laser beam and the new beam lights up",
     say: (s) => "A beam " + (+s.d).toFixed(2) + " millimetres wide in " + STUFF[s.m].name + ": the new beam takes " + rise(s).toFixed(1) + " nanoseconds to rise.",
     find: [["Switch in less than 10 ns.", (s) => rise(s) < 10], ["Make the switching take more than 100 ns.", (s) => rise(s) > 100]],
     controls: [{ name: "m", label: "Material", options: ["Tellurium dioxide", "Glass"], value: 0 },
       { name: "a", label: "Sound runs", options: ["Towards the light", "Away from it"], value: 0 },
       { name: "d", label: "Beam width", min: 0.02, max: 1, step: 0.01, value: 0.4, show: (v) => (+v).toFixed(2) + " mm" }],
     draw(k, s, t) {
-      const v = STUFF[s.m].v, d = s.d / 1000, ns = clock(t), z = -START * d + v * ns * 1e-9, e = below(z, d), up = s.a === 0;
+      const v = STUFF[s.m].v, d = s.d / 1000, ns = clock(t), z = -START / 1000 + v * ns * 1e-9, e = below(z, d), up = s.a === 0;
       /* ---- the set-up ---- */
       const cx = 190, cy = 200, y1 = 130, y2 = 280;
-      /* the front of the sound, as drawn: it reaches the middle of the beam when the front in the zoom does. One scale for every
-         beam width (PC: pixels per metre), so its speed depends only on the material */
-      const PC = 80e3 / START, yf = Math.max(y1, Math.min(y2, up ? cy - z * PC : cy + z * PC));
+      /* the front of the sound, as drawn: it leaves the sound maker when the switch closes and reaches the middle of the beam when
+         the front in the zoom does. One scale for every beam width (PC: pixels per metre) */
+      const PC = (up ? y2 - cy : cy - y1) / (START / 1000), yf = Math.max(y1, Math.min(y2, up ? cy - z * PC : cy + z * PC));
       const lit = ns > 0 ? (up ? [yf, y2] : [y1, yf]) : null;
       const apart = v / 80e6 * 160000;                                              // px between stripes in the zoom, to scale
       if (lit) for (let y = lit[0]; y < lit[1]; y += 1.5) k.box(150, y, 80, Math.min(1.9, lit[1] - y), k.violet, 0.1 + 0.5 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (y + (up ? 1 : -1) * v * ns * 1e-9 * PC) / (apart * 0.9))) ** 2);
@@ -59,7 +59,7 @@
       k.text(up ? "sound runs up" : "sound runs down", 480, 80, { size: 17 });
       /* ---- the light in the new beam against time ---- */
       const p = k.plot({ x: 520, y: 340, w: 320, h: 118, xr: [0, TMAX], yr: [0, 1.05], xt: [0, 100, 200, 300], yt: [0, 1], yl: "new beam" });
-      p.curve((x) => below(-START * d + v * x * 1e-9, d), k.red, 3.5);
+      p.curve((x) => below(-START / 1000 + v * x * 1e-9, d), k.red, 3.5);
       for (const q of [0.1, 0.9]) k.line([[p.X(0), p.Y(q)], [p.X(TMAX), p.Y(q)]], k.soft, 1, [5, 5]);
       k.dot(p.X(ns), p.Y(e), 7, k.red); k.text("ns", p.X(TMAX) + 30, p.Y(0) + 20, { size: 15, c: k.soft });
 
