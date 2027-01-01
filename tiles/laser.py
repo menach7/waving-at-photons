@@ -26,7 +26,7 @@ def swallow():      # 9.6 m of clear water in four layers. Each layer takes half
         def paint(colour, most):      # full strength down to the water, then the exponential
             places = [top + mid + (floor - top) * j / 8 for j in range(9)]
             return t.fade(0, low, 0, high, (0, colour, most), *(((y - low) / (high - low), colour, most * math.exp(-a * j / 8)) for j, y in enumerate(places)))
-        s += t.line(f"M{x} {low}V{f(high)}", paint(c, 1), 12, .9, 0) + stroke(f"M{x} {low}V{f(high)}", paint("#fff", .85), 4.5)
+        s += t.line(f"M{x} {low}V{f(high)}", paint(c, 1), 12, .9, 0) + stroke(f"M{x} {low}V{f(high)}", paint("var(--core)", .85), 4.5)
     s += dim(f"M{left} {top}V{floor}H{left + wide}V{top}M{left + wide} {floor}l{dx} {dy}V{top + dy}", 1.8, .8) + stroke(sheet(top), C, 1.6, .7)
     return t.done(s)
 PICTURES["how-a-material-swallows-light"] = swallow()
@@ -99,7 +99,7 @@ def one_way():      # going (above): upright, turned 45 degrees in the clear cry
     s += fill(oval(ring, Y, 21, 42), STAGE) + fill(oval(ring, Y, 31, 62) + oval(ring, Y, 21, 42, 1), t.shade((0, mix(R, 66), 1), (1, mix(R, 30), 1))) + dim(oval(ring, Y, 31, 62) + oval(ring, Y, 21, 42), 1.4, .6)
     hole = f"M-1 0H{ring}V{Y - 42}A21 42 0 0 1 {ring} {Y + 42}V150H-1Z"
     tube, near = f"M{rod} {Y - 35}H{ring + 30}V{Y + 35}H{rod}A17.5 35 0 0 1 {rod} {Y - 35}Z", oval(rod, Y, 17.5, 35)
-    crystal = fill(tube, STAGE, .75) + fill(tube, t.shade((0, "#fff", .36), (1, C, .16))) + stroke(tube, C, 1.4, .7) + fill(near, "#fff", .1) + stroke(near, C, 1.6, .9)
+    crystal = fill(tube, STAGE, .75) + fill(tube, t.shade((0, "var(--shine)", .36), (1, C, .16))) + stroke(tube, C, 1.4, .7) + fill(near, "var(--shine)", .1) + stroke(near, C, 1.6, .9)
     s += t.clip(hole, crystal + band(first, rod, go, 0) + band(rod, deep, go, 0, part) + band(first + 14, rod, back, 90) + band(rod, deep, back, 90, 90 - part)) + sieve(first, 0)
     return t.done(s, t.halo(first + 6, back, 20, P, .9), head(first + 2, back, pi, 14), band(-1, first, go, 0))
 PICTURES["a-one-way-street-for-light"] = one_way()
@@ -109,7 +109,7 @@ def green():      # two infrared photons go into a crystal and one green one lea
     s = t.halo(X, Y, 62, P, .5) + fill("M94 42l16-13h46l-16 13Z", C, .34) + fill("M140 42l16-13v78l-16 13Z", C, .12) + t.glass("M94 42H140V120H94Z") + stroke("M94 42l16-13h46l-16 13M156 29v78l-16 13", C, 1.6, .8)
     near = lambda g, side: (X - g * math.cos(q), Y - side * g * math.sin(q))
     for side in (1, -1): s += t.line(line([near(34, side), (X, Y)]), t.fade(*near(34, side), X, Y, (0, R, 1), (1, R, .3)), 3, .9, 0)
-    s += t.line(f"M{X} {Y}H172", t.fade(X, 0, 172, 0, (0, P, .4), (1, P, 1)), 3.2, 1, 0) + t.halo(X, Y, 18, "#fff", .8)
+    s += t.line(f"M{X} {Y}H172", t.fade(X, 0, 172, 0, (0, P, .4), (1, P, 1)), 3.2, 1, 0) + t.halo(X, Y, 18, "var(--heart)", .8)
     s += "".join(t.photon(*near(73, side), side * q, 13, 14, lam, R, 3.2, 1, 9) for side in (1, -1))
     return t.done(s, t.photon(198, Y, 0, 26, 12, lam / 2, P, 3.2, 1, 13))
 PICTURES["two-reds-make-a-green"] = green()
@@ -159,10 +159,10 @@ def gas():      # the relay in the tube: a fast electron (white) hits helium (sm
     t = Tile("a-laser-in-a-tube-of-gas"); Y = 75
     s = t.halo(116, Y, 120, R, .3, 56) + t.line(f"M14 {Y}H220", R, 3.6, .7, 0) + t.line(f"M228 {Y}H241", R, 2.4, .85, .5)      # stronger between the mirrors than outside
     s += "".join(t.ball(x, y, 6.5) for x, y in ((46, 52), (84, 48), (124, 104), (150, 49), (166, 103), (196, 52), (194, 100)))
-    s += t.trail(26, 110, 47, 104, "#fff", 2.6, .9) + t.particle(49, 103.4, 3.6, "#fff") + t.trail(62, 99, 98, 84, GOLD, 5, .9)
-    s += t.particle(99, 83.5, 8, GOLD) + t.particle(122, Y, 14, C) + t.halo(107, 80.5, 14, "#fff", .9)
+    s += t.trail(26, 110, 47, 104, "var(--mark)", 2.6, .9) + t.particle(49, 103.4, 3.6, "var(--mark)") + t.trail(62, 99, 98, 84, GOLD, 5, .9)
+    s += t.particle(99, 83.5, 8, GOLD) + t.particle(122, Y, 14, C) + t.halo(107, 80.5, 14, "var(--shine)", .9)
     s += t.photon(173, Y, 0, 16, 11, 11, R, 3.2, 1, 11)
-    s += t.glass("M32 34H202Q212 34 212 44V106Q212 116 202 116H32Q22 116 22 106V44Q22 34 32 34Z", .55) + stroke("M34 41H200", "#fff", 2, .3)
+    s += t.glass("M32 34H202Q212 34 212 44V106Q212 116 202 116H32Q22 116 22 106V44Q22 34 32 34Z", .55) + stroke("M34 41H200", "var(--shine)", 2, .3)
     return t.done(s, t.block("M6 42H14V108H6Z"), t.glass("M220 42H228V108H220Z"))
 PICTURES["a-laser-in-a-tube-of-gas"] = gas()
 
@@ -183,13 +183,13 @@ def giant():      # lifted atoms (gold, as in the lesson) pile up to three times
         if y > level + 5 and all(math.hypot(x - u, y - v) > 7.6 for u, v in heap): heap.append((x, y))
     s = t.halo(peak, 60, 74, P, .6, 92) + t.area(store, base, GOLD, .3, .08) + t.dots(heap, GOLD, 4.2) + t.line(store, GOLD, 2.4, .9, .5)
     s += dim(f"M0 {base - unit}H240", 1.8, .75, ' stroke-dasharray="8 8"') + dim(f"M0 {base}H240", 2.2, .8)
-    return t.done(s, t.area(light, base, P, .95, .5), t.line(light, P, 3.4), t.halo(peak, 24, 26, "#fff", .6))
+    return t.done(s, t.area(light, base, P, .95, .5), t.line(light, P, 3.4), t.halo(peak, 24, 26, "var(--heart)", .6))
 PICTURES["one-giant-flash"] = giant()
 
 def crests():      # five steady waves, evenly spaced in frequency, with their crests together in the middle; below, their sum on the same scale: five times as high there, and small elsewhere
     t = Tile("the-shortest-flash"); X, a, Y = 120, 6.5, 113; rates = (6, 7.5, 9, 10.5, 12)      # waves in the width of the tile
     wave = lambda n, x: a * math.cos(2 * pi * n * (x - X) / 240)
-    s = fill("M96 0H144V150H96Z", t.fade(96, 0, 144, 0, (0, "#fff", 0), (.5, "#fff", .26), (1, "#fff", 0))) + t.halo(X, Y, 74, P, .6, 44)
+    s = fill("M96 0H144V150H96Z", t.fade(96, 0, 144, 0, (0, "var(--heart)", 0), (.5, "var(--heart)", .26), (1, "var(--heart)", 0))) + t.halo(X, Y, 74, P, .6, 44)
     for k, (n, c) in enumerate(zip(rates, (R, GOLD, P, C, BLUE))): s += t.line(sample(lambda x: (x, 11 + 16.5 * k - wave(n, x)), 0, 240, 96), c, 2.2, .85, .35)
     total = sample(lambda x: (x, Y - sum(wave(n, x) for n in rates)), 0, 240, 160)
     return t.done(s, fill(closed([(0, Y), *total, (240, Y)]), P, .35), t.line(total, P, 3.2))
@@ -202,11 +202,11 @@ def chip():      # a chip on its metal block, with a contact and a wire on top. 
     s += fill("M14 98H138L166 76H42Z", "#3a416c") + fill("M138 98L166 76V128L138 150Z", "#10132a") + t.block("M14 98H138V150H14Z", 1.4) + dim("M138 98L166 76V128L138 150", 1.4, .6)
     end = lambda a, b: f"M{x1} {a}l{dx} {dy}V{b + dy}L{x1} {b}Z"
     s += fill(f"M{x0} {top}H{x1}V{thin}H{x0}Z", mix(C, 32)) + fill(end(top, thin), mix(C, 20)) + fill(f"M{x0} {thin}H{x1}V{foot}H{x0}Z", mix(R, 32)) + fill(end(thin, foot), mix(R, 20))
-    s += fill(f"M{x0} {top}l{dx} {dy}H{x1 + dx}l{-dx} {-dy}Z", mix(C, 46)) + fill(f"M{x0 + 7} {top - 5}l12 -10H{x1 + 19}l-12 10Z", "#aab1d2")
+    s += fill(f"M{x0} {top}l{dx} {dy}H{x1 + dx}l{-dx} {-dy}Z", mix(C, 46)) + fill(f"M{x0 + 7} {top - 5}l12 -10H{x1 + 19}l-12 10Z", "var(--lit)")
     s += dim(f"M{x0} {top}H{x1}V{foot}H{x0}ZL{x0 + dx} {top + dy}H{x1 + dx}V{foot + dy}L{x1} {foot}M{x1} {top}l{dx} {dy}", 1.5, .8) + dim("M96 42C96 16 78 6 54 0", 2.8, 1)
     s += t.halo(85, thin, 62, P, .6, 15) + stroke(f"M{x1} {thin}l{dx} {dy}", P, 2.2, .8) + t.line(f"M{x0} {thin}H{x1}", P, 3.2)
     s += fill(f"M{f(sx)} {f(sy)}L222 {f(sy - 42)}V{f(sy + 42)}Z", t.fade(sx, 0, 222, 0, (0, P, .95), (1, P, .25))) + fill(oval(222, sy, 9, 42), P, .3) + stroke(oval(222, sy, 9, 42), P, 2, .8)
-    return t.done(s, t.halo(222, sy, 16, P, .7, 44), t.halo(sx, sy, 20, "#fff", .95))
+    return t.done(s, t.halo(222, sy, 16, P, .7, 44), t.halo(sx, sy, 20, "var(--heart)", .95))
 PICTURES["a-laser-on-a-chip"] = chip()
 
 def sandwich():      # energy steps across a layer 0.2 micrometres thick with 30% aluminium outside. Electrons lie in the dip, holes under the bump, and the light (above, the true lowest wave of the layer) has its middle in the same place

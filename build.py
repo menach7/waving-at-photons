@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 from paths import COURSES, MARKS, PATHS
 from pictures import PICTURES
+from tiles.daylight import css as tile_css, themed
 from project_pictures import PROJECT_PICTURES, picture
 from units import glue
 
@@ -225,15 +226,17 @@ def home(rows):
                                   + json.dumps(words, ensure_ascii=False) + ";\n", encoding="utf-8")
     cards = "".join(f'<a href="#{KEY[p]}" {colours(p)}>{lit(p)}<span><b>{p.replace("Follow the ", "<i>Follow the </i>", 1)}</b><small>{len(L)} lessons</small></span></a>\n' for p, _, L in PATHS if L)
     body = "".join(f'<section id="{KEY[p]}" {colours(p)}><div class="head">{lit(p)}<div><h2>{p}</h2>\n<p>{d}</p></div><p class="count">{len(L)} lessons</p></div>\n<ol class="path">\n' + "\n".join(
-        f'<li data-lesson="{s}"><svg viewBox="0 0 240 150" aria-hidden="true">{PICTURES[s]}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
+        f'<li data-lesson="{s}"><svg viewBox="0 0 240 150" aria-hidden="true">{themed(PICTURES[s])}</svg><a href="lessons/{s}/index.html">{title(s)}</a><p class="topic">{topic(s)}</p><p>{line}</p></li>' for s, line in L) + "\n</ol></section>\n" for p, d, L in PATHS if L)
     courses = ('<div class="courses" role="group" aria-labelledby="courses" hidden><span id="courses">Short courses:</span>'
                + "".join(f'<button type="button" data-course="{" ".join(L)}" data-name="{name}" aria-pressed="false">{name} <small>{len(L)}<span class="hide"> lessons</span></small></button>' for name, _, L in COURSES)
                + '</div>')      # shown by site.js
+    (ROOT / "tiles.css").write_text(tile_css([PICTURES[s] for s in ORDER]), encoding="utf-8")      # the tiles on the light page
     page(FULL, "Free short physics lessons with pictures you can move: atoms, light, magnets, sound and more.", f'''<div class="hero"><div class="welcome"><h1>{SITE}</h1><p class="sub">An open source lesson</p>
 <p class="lead">Short physics lessons with pictures you can move. Each one starts with what you see, then the physics, then the maths.</p>
 <p><a class="go" href="lessons/{ORDER[0]}/index.html">Start with the first lesson</a></p></div><div id="hero"></div></div>
 <p class="search"><label for="find">Find a lesson</label> <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="laser, spin, rainbow" data-words="find.js"> <span id="found" role="status"></span> <button type="button" id="every" hidden>All lessons</button></p>
 {courses}
+<link rel="stylesheet" href="tiles.css">
 <div class="all"><nav class="cards" aria-label="Paths">
 {cards}</nav>
 <div>

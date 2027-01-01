@@ -8,7 +8,7 @@ PICTURES = {}
 # ---- shared by these tiles ----
 def part(t, x, y, r, proton):      # one ball of a nucleus, with a dark rim that parts it from the ball behind. No halo: a heap gets one for all
     if proton:
-        g = t.define(f'<radialGradient id="@" cx=".36" cy=".3" r=".8">{stops((0, "#fff", 1), (.32, P, 1), (1, mix(P, 38), 1))}</radialGradient>')
+        g = t.define(f'<radialGradient id="@" cx=".36" cy=".3" r=".8">{stops((0, "var(--shine)", 1), (.32, P, 1), (1, f"color-mix(in srgb,{P} 38%,var(--rim))", 1))}</radialGradient>')
         body = f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="url(#{g})"/>'
     else: body = t.ball(x, y, r)
     return body + f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="none" stroke="{STAGE}" stroke-width="{f(max(.8, .1 * r))}"/>'
@@ -90,7 +90,7 @@ def chance():      # one half-life gone: 12 of 24 atoms have changed, which ones
     for k in reversed(range(rows)):
         for i in range(cols):
             x, y = at(i, k); r = 12.5 * size(k)
-            if (i, k) == now: s += t.halo(x, y, 3.4 * r, C, 1) + t.halo(x, y, 1.7 * r, "#fff", .7) + ring(x, y, r - .8, "#fff", 2.2)
+            if (i, k) == now: s += t.halo(x, y, 3.4 * r, C, 1) + t.halo(x, y, 1.7 * r, "var(--shine)", .7) + ring(x, y, r - .8, "#fff", 2.2)
             else: s += ring(x, y, r - .8, I, 2.2 * size(k)) if (i, k) in gone else t.particle(x, y, r)
     x, y = at(*now); q, far = math.radians(-58), 12.5 * size(now[1]) + 1.5 * 7      # the lump, 1.5 s long to either side, begins right at the edge of its atom
     return t.done(s, t.photon(x + far * math.cos(q), y + far * math.sin(q), q, 11, 7, 8, C))
@@ -103,16 +103,16 @@ def three():      # paper stops the alpha particle, a metal plate stops the elec
     ray = lambda x1, x2, k, c, w, o: t.line([at(x1, k), at(x2, k)], c, w, o, 0)
     # sheets stand across the rays and are seen a little from the left, so that we see the side that is hit
     face = lambda x: line([(x - 11, 14), (x + 11, 40), (x + 11, 136), (x - 11, 110)]) + "Z"
-    s = ray(plate, 198, level, "#fff", 2, .6)      # behind the plate
+    s = ray(plate, 198, level, "var(--spark)", 2, .6)      # behind the plate
     n = plate + 11
     s += fill([(plate - 11, 14), (plate - 11 + thick, 14), (n + thick, 40), (n, 40)], I, .6) + fill([(n, 40), (n + thick, 40), (n + thick, 136), (n, 136)], BODY)
     s += fill(face(plate), t.shade((0, "#4a527f", 1), (1, "#232949", 1))) + dim(face(plate), 1.6, .8) + dim([(plate - 11, 14), (plate - 11 + thick, 14), (n + thick, 40), (n + thick, 136), (n, 136)], 1.6, .8) + dim([(n, 40), (n + thick, 40)], 1.6, .8)
-    s += ray(paper, plate, down, C, 2.6, .8) + ray(paper, plate, level, "#fff", 2, .6) + t.halo(*at(plate, down), 20, C, .9) + t.halo(*at(plate, level), 9, "#fff", .7)
+    s += ray(paper, plate, down, C, 2.6, .8) + ray(paper, plate, level, "var(--spark)", 2, .6) + t.halo(*at(plate, down), 20, C, .9) + t.halo(*at(plate, level), 9, "var(--spark)", .7)
     s += fill(face(paper), I, .34) + dim(face(paper), 1.5, .9)      # paper: thin, and light shines through it
-    s += t.halo(*at(paper, up), 24, P, .9) + ray(sx, paper - 4, up, P, 4, .8) + ray(sx, paper, down, C, 2.6, .8) + ray(sx, paper, level, "#fff", 2, .6)
+    s += t.halo(*at(paper, up), 24, P, .9) + ray(sx, paper - 4, up, P, 4, .8) + ray(sx, paper, down, C, 2.6, .8) + ray(sx, paper, level, "var(--spark)", 2, .6)
     s += t.halo(36, sy, 26, P, 1)
     s += fill([(3, 46), (27, 46), (36, 56), (12, 56)], I, .5) + fill([(3, 46), (12, 56), (12, 98), (3, 88)], LIT) + t.block(line([(12, 56), (36, 56), (36, 98), (12, 98)]) + "Z", 1.4)      # the source in its lead
-    return t.done(s, alpha(t, *at(paper - 9, up), 5.5), t.particle(*at(plate - 5, down), 5, C), t.photon(*at(208, level), math.atan(level), 13, 6.5, 7.5, "#fff"))
+    return t.done(s, alpha(t, *at(paper - 9, up), 5.5), t.particle(*at(plate - 5, down), 5, C), t.photon(*at(208, level), math.atan(level), 13, 6.5, 7.5, "var(--spark)"))
 PICTURES["three-ways-to-fall-apart"] = three()
 
 def leak():      # polonium-212 cut through its middle: a well 35 MeV deep, the wall V = 2Zke²/r, and the particle's wave on the level of its energy, 8.95 MeV

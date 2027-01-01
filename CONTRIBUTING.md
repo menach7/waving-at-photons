@@ -68,7 +68,7 @@ The first looks for broken links inside the site, a word written twice, a projec
 A new lesson needs its folder in `paths.py` and a picture in `tiles/<its path>.py`; the build stops without the picture. It is the inside of an `<svg viewBox="0 0 240 150">`, drawn with the helpers in `tiles/kit.py`. The style and an example are in `notes/kit.md`.
 
 - Show one thing seen in the lesson, large. No words or labels. The tile is small, so draw lines at least 3 wide.
-- Every tile is a dark stage, on the light page and on the dark one. Only light and particles glow.
+- Every tile is drawn for a dark stage, where only light and particles glow. The light page shows the same drawing as ink on a pale stage (`tiles/daylight.py`): look at both.
 - An `id` inside it starts with the lesson's folder name.
 - Keep it under 14 kB.
 

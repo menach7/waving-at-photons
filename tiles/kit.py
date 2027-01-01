@@ -68,7 +68,7 @@ class Tile:
     def line(self, d, c=P, w=3, o=1, core=.85):
         """A beam or a glowing curve. core: how white its middle is; 0 for a quiet one."""
         d = way(d); one = f'<use href="#{self.define(f"""<path id="@" d="{d}"/>""")}"' if len(d) > 60 else f'<path d="{d}"'
-        layers = [(w + more, c, a * o) for more, a in GLOW] + ([(w * .38, "#fff", core * o)] if core else [])
+        layers = [(w + more, c, a * o) for more, a in GLOW] + ([(w * .38, "var(--core)", core * o)] if core else [])
         return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' + "".join(f'{one} stroke="{k}" stroke-width="{f(v)}"{faint("stroke-opacity", a)}/>' for v, k, a in layers) + "</g>"
     def halo(self, x, y, r, c=P, o=.6, ry=None):
         """A soft patch of light, round, or flat with its own ry."""
@@ -76,7 +76,7 @@ class Tile:
         return f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(r)}" ry="{f(ry or r)}" fill="url(#{g})"{faint("fill-opacity", o)}/>'
     def particle(self, x, y, r, c=P, o=1):
         """A glowing ball."""
-        g = self.define(f'<radialGradient id="@" cx=".36" cy=".32" r=".75">{stops((0, "#fff", 1), (.32, c, 1), (1, mix(c, 45), 1))}</radialGradient>')
+        g = self.define(f'<radialGradient id="@" cx=".36" cy=".32" r=".75">{stops((0, "var(--shine)", 1), (.32, c, 1), (1, f"color-mix(in srgb,{c} 45%,var(--rim))", 1))}</radialGradient>')
         return self.halo(x, y, 3 * r, c, .6 * o) + f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="url(#{g})"{faint("fill-opacity", o)}/>'
     def trail(self, x1, y1, x2, y2, c=P, w=3.5, o=.8):
         """The way a particle came: nothing at x1, y1, strongest at x2, y2, where the particle goes."""
@@ -105,7 +105,7 @@ class Tile:
         d = way(d); return fill(d, self.shade((0, LIT, 1), (1, BODY, 1))) + (dim(d, edge, .7) if edge else "")
     def ball(self, x, y, r):
         """An atom or a ball that gives no light."""
-        g = self.define(f'<radialGradient id="@" cx=".36" cy=".3" r=".8">{stops((0, "#7d86b0", 1), (1, "#1c2140", 1))}</radialGradient>')
+        g = self.define(f'<radialGradient id="@" cx=".36" cy=".3" r=".8">{stops((0, "var(--ball-hi)", 1), (1, "var(--ball-lo)", 1))}</radialGradient>')
         return f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="url(#{g})"/>'
     def glass(self, d, o=1):
         d = way(d); return fill(d, self.shade((0, C, .3), (1, C, .08)), o) + stroke(d, C, 1.6, f(.8 * o))

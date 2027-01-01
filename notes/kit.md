@@ -5,7 +5,8 @@ A style guide for the small pictures on the home page. The helpers are in `tiles
 ## Style
 
 - A tile is the inside of `<svg viewBox="0 0 240 150">`. The page shows it about 180 px wide: one physics idea, read at a glance. No words, numbers or letters.
-- The stage is dark on the light page too. `site.css` paints it, with a soft glow in the path's colour. Do not draw a background.
+- Draw each tile once, for the dark stage. `site.css` paints the stage, with a soft glow in the path's colour: dark on the dark page, pale on the light page. Do not draw a background.
+- **On the light page** `tiles/daylight.py` turns each fixed colour into ink on paper. Look at every new tile on both pages. If a colour reads badly there, give it a line in `OWN` or a name in `ROLES`. A colour that is the physics itself (a spectrum, a soap film, a hot body) is written with `daylight.true("#…")`, and is the same on both pages.
 - **Only light and particles glow.** Apparatus and inert matter are dim blue-grey. If everything glows, nothing does.
 - Look for a strong composition and some depth: a table seen at a slant, a block with a lit top, moments one behind the other.
 - Main glowing lines 2.8 to 3.5 wide, quiet ones 1.5 to 2.5, apparatus edges 1.2 to 2.6.

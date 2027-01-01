@@ -97,7 +97,7 @@ def two_answers():      # Stern and Gerlach: a pointed pole over a hollow one, s
     for sg, colour in ((-1, P), (1, C)):
         pts = [(x, 75 + sg * drop(x)) for x in sample(lambda x: x, x1, x2, 16)] + [(wall, 75 + sg * far)]
         paint = P if sg < 0 else t.fade(x1, 0, x2, 0, (0, P, 1), (1, C, 1))
-        s += t.line(pts, paint, 3.4) + t.halo(wall, 75 + sg * far, 28, colour, .95) + fill(disc(sg * far, 10), colour) + fill(disc(sg * far, 5.5), "#fff", .9)
+        s += t.line(pts, paint, 3.4) + t.halo(wall, 75 + sg * far, 28, colour, .95) + fill(disc(sg * far, 10), colour) + fill(disc(sg * far, 5.5), "var(--shine)", .9)
     return t.done(s)
 PICTURES["spin-has-two-answers"] = two_answers()
 
@@ -128,7 +128,7 @@ PICTURES["why-a-spin-goes-round"] = round_()
 
 def twice():      # the lesson's box and its two quarter turns, about the upright line (C) and about the line to the right (R). Above: C then R. Below: R then C. Each end is worked out
     t = Tile("turn-it-twice"); swing = lambda v: (-v[1], v[0], v[2]); tip = lambda v: (v[0], -v[2], v[1])
-    colours = ("#dfe4ff", I, P)
+    colours = ("var(--face)", I, P)
     def box(X, Y, turn): return t.halo(X, Y, 46, P, .3) + solid(*camera(X, Y, 23, .5, .4), (1.25, .8, .45), lambda ax, n: mix(colours[ax], 88 if n[2] > .5 else 72 if n[1] < -.5 else 46), turn)
     def sign(X, Y, upright):      # the circle of a turn, its line, and the quarter that is made, on the side towards us
         at, _ = camera(X, Y, 20, .5, .4)
@@ -159,7 +159,7 @@ def qubit():      # the ball of directions: the arrow, the way it was turned dow
     belt = lambda a, b: [at((math.cos(math.radians(q)), math.sin(math.radians(q)), 0)) for q in range(a, b + 1, 9)]
     s = t.halo(X, Y, 118, P, .3) + dim(belt(0, 180), 1.6, .4) + t.ball(*south, 6.5) + dim([south, north], 2, .6)
     s += f'<circle cx="{X}" cy="{Y}" r="{size}" fill="{t.spread(X, Y, size, (0, P, .04), (.7, P, .1), (1, P, .42))}" stroke="{P}" stroke-width="1.8" stroke-opacity=".75"/>'
-    s += f'<ellipse cx="92" cy="38" rx="17" ry="8" transform="rotate(-38 92 38)" fill="{t.shade((0, "#fff", .4), (1, "#fff", 0))}"/>'      # a shine on the glass
+    s += f'<ellipse cx="92" cy="38" rx="17" ry="8" transform="rotate(-38 92 38)" fill="{t.shade((0, "var(--shine)", .4), (1, "var(--shine)", 0))}"/>'      # a shine on the glass
     s += fill([(X, Y), (x, y), (X, level)], P, .14) + stroke(f"M{X} {Y}V{f(level)}", P, 9, .5, BUTT) + stroke(f"M{f(x)} {f(y)}L{X} {f(level)}", I, 2, .8, ' stroke-dasharray="1 6"')
     s += t.line(sample(there, 0, lean, 18), t.fade(X, 0, x, 0, (0, C, .1), (1, C, 1)), 3, .9, 0)
     s += dim(belt(180, 360), 2.2, .7) + t.ball(*north, 6.5) + t.arrow(X, Y, x, y, P, 5.6, 1, 20)

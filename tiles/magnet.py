@@ -102,11 +102,11 @@ def pulled():      # a pointed pole. Both arrows are computed: along the slope o
     field = "".join(line([(X + x, Y - y) for x, y in trace(B, 8 * math.sin(q), 8 * math.cos(q), 2, out)[::4]]) for q in (math.radians(26 * k) for k in range(-3, 4)))
     s = t.halo(X, Y, 105, P, .55) + t.line(field, t.spread(X, Y, 150, (0, P, 1), (.35, P, .6), (1, P, .2)), 2.4, .8, 0)
     s += fill(f"M{X} {Y - 3}Q{X + 7} {Y} {X + 14} {Y + 9}L{X + 64} 154H{X - 64}L{X - 14} {Y + 9}Q{X - 7} {Y} {X} {Y - 3}Z", t.fade(X - 60, 0, X + 60, 0, (0, BODY, 1), (.36, "#66709f", 1), (1, "#12162f", 1)))
-    s += t.halo(X, Y - 2, 24, "#fff", .75)
+    s += t.halo(X, Y - 2, 24, "var(--heart)", .75)
     q = math.radians(39)
     x, y = -76 * math.sin(q), 76 * math.cos(q); u, v = slope(x, y); a, b = X + x, Y - y      # a drop of water
     drop = f"M{f(a)} {f(b - 23)}C{f(a + 4)} {f(b - 11)} {f(a + 15)} {f(b - 3)} {f(a + 15)} {f(b + 7)}A15 15 0 0 1 {f(a - 15)} {f(b + 7)}C{f(a - 15)} {f(b - 3)} {f(a - 4)} {f(b - 11)} {f(a)} {f(b - 23)}Z"
-    s += t.halo(a, b, 34, C, .4) + fill(drop, mix(C, 38)) + t.glass(drop) + stroke(f"M{f(a - 9)} {f(b + 8)}q1 6 6 8", "#fff", 2.2, .8)
+    s += t.halo(a, b, 34, C, .4) + fill(drop, mix(C, 38)) + t.glass(drop) + stroke(f"M{f(a - 9)} {f(b + 8)}q1 6 6 8", "var(--shine)", 2.2, .8)
     s += t.arrow(a - 24 * u, b + 24 * v, a - 54 * u, b + 54 * v, C, 3.6, 1, 14)
     x, y = 80 * math.sin(q), 80 * math.cos(q); u, v = slope(x, y); a, b = X + x, Y - y      # a ball of aluminium
     return t.done(s, t.ball(a, b, 16), t.arrow(a + 20 * u, b - 20 * v, a + 56 * u, b - 56 * v, P, 4.2, 1, 15))

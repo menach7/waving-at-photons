@@ -1,6 +1,7 @@
 """The tiles of "Follow the sound". Each function draws one, with the formulas and directions of its lesson.
 Every path stays inside 240 by 150, so none of them needs a place in the list _clipped of check.py."""
 import math, random
+from tiles.daylight import true
 from tiles.kit import BODY, BUTT, C, GOLD, I, LIT, P, R, Tile, dim, f, fill, head, line, mix, pi, sample, stroke
 PICTURES = {}
 
@@ -27,9 +28,9 @@ def quake():      # rock cut open: a slip deep down sends out two waves. The alo
     s += ring(far - 17, 0, P, 2.4, .5) + ring(far, 0, P, 3.6, 1)
     slow = far * 3.5 / 6; s += ring(slow - 17, 4.5, R, 2.2, .5) + ring(slow, 4.5, R, 3.4, 1)
     star = closed([(X + (6.5 if k % 2 else 16) * math.cos(k * pi / 8), Y + (6.5 if k % 2 else 16) * math.sin(k * pi / 8)) for k in range(16)])
-    s += fill(star, R) + t.halo(X, Y, 11, "#fff", 1)
+    s += fill(star, R) + t.halo(X, Y, 11, "var(--shine)", 1)
     s += fill("M200 27L214 20V47L200 54Z", BODY) + fill("M200 27L214 20L198 4L184 11Z", "#3a416c") + t.block("M168 54V27L184 11L200 27V54Z", 0)
-    return t.done(s, dim("M168 54V27L184 11L200 27V54ZM200 27L214 20V47L200 54M184 11L198 4L214 20", 1.8, .95), fill("M179 54V39H189V54Z", "#0d1024"))
+    return t.done(s, dim("M168 54V27L184 11L200 27V54ZM200 27L214 20V47L200 54M184 11L198 4L214 20", 1.8, .95), fill("M179 54V39H189V54Z", "var(--door)"))
 PICTURES["what-waves-in-sound"] = quake()
 
 def strain():      # a sheet with stretches +0.30 and -0.10 and half slide 0.15 (the lesson's numbers, 1000 times too large): its circle is now an oval, pulled along one line and squeezed along the other, at right angles
@@ -62,7 +63,7 @@ def egg():      # an egg with three different half widths, 0.7, 1 and 1.15, and 
         (x1, y1), (x2, y2) = place(d, -1.7), place(d, 1.7); way = math.atan2(y2 - y1, x2 - x1)
         s += stroke(line([place(d, -2.4), (x2, y2)]), c, 1.8, .5) + t.photon(x1, y1, way, 9, 7, 8, c, 3, 1, 0) + t.photon(x2, y2, way, 9, 7, 8, c, 3, 1, 11)
     body = closed(sample(rim, 0, 2 * pi, 60)[:-1])
-    s += fill(body, t.spread(X - 14, Y - 24, 88, (0, "#aab1d2", .5), (.55, "#4a527f", .6), (1, "#1c2140", .85))) + dim(body, 2.4, 1)
+    s += fill(body, t.spread(X - 14, Y - 24, 88, (0, "var(--lit)", .5), (.55, "#4a527f", .6), (1, "#1c2140", .85))) + dim(body, 2.4, 1)
     cuts = []
     for d, w, c in ways:
         cut = [[math.cos(q) * w[j] + (math.sin(q) if j == 1 else 0) for j in range(3)] for q in sample(lambda q: q, 0, 2 * pi, 96)]      # a circle with the middle width as its radius
@@ -80,7 +81,7 @@ def seen(late):      # the colour of white light after crossed filters, when one
         for j, v in enumerate((3.2406 * x - 1.5372 * y - .4986 * z, -.9689 * x + 1.8758 * y + .0415 * z, .0557 * x - .204 * y + 1.057 * z)):
             white[j] += v; got[j] += v * math.sin(pi * late / l) ** 2
     share = [min(1, max(0, a / b)) for a, b in zip(got, white)]
-    return "#" + "".join(f"{round(255 * (12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055)):02x}" for v in share)
+    return true("".join(f"{round(255 * (12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055)):02x}" for v in share))
 
 def ruler():      # a clear ruler with its ends bent down, seen through a round window of crossed filters: true colours, dark along the middle, where there is no stress. Outside the window it is plain clear plastic
     t = Tile("squeezed-plastic-shows-colours"); X, Y, bend, half, r, edge = 120, 75, 190, 27, 64, 1100      # edge: nm behind at the ruler's two edges
@@ -92,7 +93,7 @@ def ruler():      # a clear ruler with its ends bent down, seen through a round 
     paint = t.spread(X, foot, high, *((far / high, seen(edge * abs(far - bend) / half), 1) for far in (low + 2 * half * j / 44 for j in range(45))))
     s = t.glass(bar) + "".join(t.block(piece(low - 6, high + 6, a, b), 1.8) for a, b in ((-31, -26.5), (26.5, 31)))
     s += "".join(dim(line([(X + g * math.cos(q), Y + g * math.sin(q)) for g in (r + 2, r + 9)]), 6, .8) for q in (pi / 4, 3 * pi / 4, 5 * pi / 4, 7 * pi / 4))      # the two filters stand at 45 degrees to the ruler
-    s += fill(window, "#04050c") + t.clip(window, fill(bar, paint)) + stroke(window, "#4a527f", 6) + dim(window, 1.8, 1)
+    s += fill(window, true("#04050c")) + t.clip(window, fill(bar, paint)) + stroke(window, "#4a527f", 6) + dim(window, 1.8, 1)
     return t.done(s)
 PICTURES["squeezed-plastic-shows-colours"] = ruler()
 
@@ -122,7 +123,7 @@ def bragg():      # denser sheets of sound run up from the sound maker. The beam
     for k, end in ((-1, 170), (1, 236)):      # weak reflections from the sheets above and below
         x, y = X + k * gap / slope, Y + k * gap; s += t.line([(x, y), (end, y - slope * (end - x))], R, 1.8, .5, 0)
     s += t.line([(-1, Y - slope * (X + 1)), (X, Y)], R, 3.8)
-    return t.done(s, t.halo(X, Y, 16, "#fff", .8), t.arrow(X, Y, 238, Y - slope * (238 - X), R, 4.2, 1, 16))
+    return t.done(s, t.halo(X, Y, 16, "var(--spot)", .8), t.arrow(X, Y, 238, Y - slope * (238 - X), R, 4.2, 1, 16))
 PICTURES["sound-that-bends-light"] = bragg()
 
 def switched():      # sound in bursts climbs a crystal. While a burst is at the beam the light leaves upwards, else it goes straight on: where one beam has light the other has a gap. Sound is far slower than light: only the order is right
@@ -138,7 +139,7 @@ def switched():      # sound in bursts climbs a crystal. While a burst is at the
         for side, a, b in ((-1, max(X, X + k * beat - lit + 3), X + k * beat + lit - 3), (1, X + k * beat + lit + 3, X + (k + 1) * beat - lit - 3)):      # the round ends add 3. Equally wide: each beam in its turn has all the light
             s += t.line(bit(a, b - 10 if k == 2 else b, side), R, 6)
             if k == 2: s += head(*bit(b + 3, b + 3, side)[0], math.atan(side * slope), 16, R)      # the head is part of the last piece and ends where it ends
-    return t.done(s, t.halo(X, Y, 15, "#fff", .8), t.arrow(22, 134, 22, 92, P, 3.4))      # the arrow: the sound climbs
+    return t.done(s, t.halo(X, Y, 15, "var(--spot)", .8), t.arrow(22, 134, 22, 92, P, 3.4))      # the arrow: the sound climbs
 PICTURES["light-switched-by-sound"] = switched()
 
 def listens():      # a footstep presses on the ground, the push reaches a glass fibre, and the uneven spots under the foot send back a changed echo, small and faint, towards the box at the left. The strong flash has gone on to the right
@@ -154,7 +155,7 @@ def listens():      # a footstep presses on the ground, the push reaches a glass
     under = [p for p in spots if abs(p[0] - X) < 30]
     s += "".join(fill(oval(x, y, 2, 2), I, .75) for x, y in spots if (x, y) not in under)
     for r, w, o in ((16, 3.6, 1), (30, 3.2, .85), (44, 2.8, .65)): s += t.line(f"M{X - r} {top + 2}A{r} {r} 0 0 0 {X + r} {top + 2}", P, w, o)
-    s += t.halo(X, Y, 42, P, .9, 20) + "".join(t.halo(x, y, 8, "#fff", .8) + fill(oval(x, y, 2.6, 2.6), "#fff") for x, y in under)
+    s += t.halo(X, Y, 42, P, .9, 20) + "".join(t.halo(x, y, 8, "var(--heart)", .8) + fill(oval(x, y, 2.6, 2.6), "#fff") for x, y in under)
     s += t.photon(208, Y, 0, 12, 7, 8, R, 3.4, 1, 13)      # nearly all the light goes on
     s += t.photon(74, Y, pi, 5, 9, 9, R, 2, .6, 8)      # the echo: small and faint
     boot = "M141 0H166V28Q167 36 181 39Q190 42 190 52H138Z"
@@ -194,7 +195,7 @@ def vessel():      # an arm cut across, with blurred light from above. Three det
         s += stroke(line([(x, y), on(q + aside)]), P, 1.6, .6, ' stroke-dasharray="1 5"') + "".join(t.line(run, P, 2, .9, .5) for run in runs(sample(on, q - 2, q + 2, 130), inside))
         at = lambda u, v: (x + u * math.cos(q) - v * math.sin(q), y + u * math.sin(q) + v * math.cos(q))
         s += t.block(closed([at(-5, -12), at(4, -12), at(4, 12), at(-5, 12)]), 1.8) + stroke(line([at(4, -10), at(4, 10)]), "#aab1d2", 3)
-    return t.done(s, t.halo(bx, by, 30, R, .9), t.particle(bx, by, 9.5, R), t.halo(bx, by, 9, "#fff", .7))
+    return t.done(s, t.halo(bx, by, 30, R, .9), t.particle(bx, by, 9.5, R), t.halo(bx, by, 9, "var(--shine)", .7))
 PICTURES["seeing-blood-with-sound"] = vessel()
 
 def echo():      # a fibre at a slant with the one sound that fits: its stripes are half a wave of light apart. Light goes in (red), a weaker echo comes back (gold, as in the lesson's figure: another colour only to tell them apart, and away from the blue-green of the glass), and it gathers on its way
@@ -230,7 +231,7 @@ def loop():      # 15 mW into 20 km, the first two kilometres or so, with the le
     def flow(y, power, a, b, colour):
         edge = lambda side: sample(lambda x: (x, y + side * wide * power(x)), a, b, 36)
         d = closed(edge(-1) + edge(1)[::-1]); return stroke(d, colour, 6, .16) + fill(d, t.fade(0, y - wide, 0, y + wide, (0, mix(colour, 58), 1), (.5, colour, 1), (1, mix(colour, 58), 1)), .93)
-    s += flow(up, lambda x: c + back(x), 0, 224, R) + head(239, up, 0, 21, R) + stroke(f"M0 {up}H222", "#fff", 3, .75)
+    s += flow(up, lambda x: c + back(x), 0, 224, R) + head(239, up, 0, 21, R) + stroke(f"M0 {up}H222", "var(--core)", 3, .75)
     s += flow(down, back, 26, 238, GOLD) + head(2, down, pi, 34, GOLD)
-    return t.done(s, stroke(f"M22 {down}H132", t.fade(22, 0, 132, 0, (0, "#fff", .8), (1, "#fff", 0)), 3))
+    return t.done(s, stroke(f"M22 {down}H132", t.fade(22, 0, 132, 0, (0, "var(--core)", .8), (1, "var(--core)", 0)), 3))
 PICTURES["light-that-makes-its-own-sound"] = loop()

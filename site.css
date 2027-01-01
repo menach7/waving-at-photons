@@ -98,9 +98,16 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .bar a[aria-current] { color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; }
 .next { display: flex; justify-content: space-between; gap: 40px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 21px; }
 .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 22px; max-width: none; margin: 12px 0 24px; padding: 0; list-style: none; }
-/* The pictures on the tiles (pictures.py, tiles/) are light in a dark room: the same dark stage on the light page, on the dark page and on paper. */
-.path li svg { --p: var(--p-dark); --paper: #090b1a; --ink: #8d95bd; --red: #ff6177; --cyan: #39c5e3; display: block; width: 100%; aspect-ratio: 8 / 5;
-  background: #090b1a radial-gradient(ellipse 72% 85% at 50% 50%, color-mix(in srgb, var(--p) 19%, #090b1a), #090b1a); border: 1px solid color-mix(in srgb, var(--p) 38%, #090b1a); border-radius: 10px; }
+/* The pictures on the tiles (pictures.py, tiles/): light on a dark stage on the dark page; on the light page and on paper the same drawing
+   in ink colours on a pale stage (tiles.css, made from tiles/daylight.py). */
+.path li svg { --p: var(--p-light); --paper: #fbfbff; --ink: #737a9f; --red: #cf2f4d; --cyan: #0884a5; display: block; width: 100%; aspect-ratio: 8 / 5; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  background: #fbfbff radial-gradient(ellipse 72% 85% at 50% 50%, color-mix(in srgb, var(--p) 11%, #fbfbff), #fbfbff); border: 1px solid color-mix(in srgb, var(--p) 34%, #fff); border-radius: 10px; }
+/* On paper the words' colour of these three would draw light brown, nearly black and grey. */
+[data-path="light"] .path li svg { --p: #c28500; }
+[data-path="nucleus"] .path li svg { --p: #c22a50; }
+[data-path="signal"] .path li svg { --p: #4b66ad; }
+@media screen { :root[data-theme="dark"] .path li svg { --p: var(--p-dark); --paper: #090b1a; --ink: #8d95bd; --red: #ff6177; --cyan: #39c5e3;
+  background: #090b1a radial-gradient(ellipse 72% 85% at 50% 50%, color-mix(in srgb, var(--p) 19%, #090b1a), #090b1a); border-color: color-mix(in srgb, var(--p) 38%, #090b1a); } }
 .path a { display: block; border-top: 5px solid var(--p); margin-top: 12px; padding-top: 12px; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); text-decoration-color: var(--p); }
 .path p { font-size: 16px; line-height: 1.45; margin: 6px 0; }
 .path .topic { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 4px 0 0; color: var(--p); }     /* the physics term, under a lesson's name */
@@ -179,7 +186,8 @@ h3[data-path] { display: flex; align-items: center; gap: 10px; }
 .head p { margin: 0; font-size: 16px; }
 .head .count { margin-left: auto; font-weight: 600; color: var(--p); white-space: nowrap; }
 /* The signs on the home page glow on small dark discs. The halo is the sign once more, underneath, with wide faint lines. */
-.home .cards .sign, .home .head .sign { color: var(--p-dark); border-radius: 50%; overflow: visible; background: radial-gradient(circle, color-mix(in srgb, var(--p-dark) 30%, #090b1a), #090b1a 72%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-dark) 38%, #090b1a); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.home .cards .sign, .home .head .sign { color: var(--p-light); border-radius: 50%; overflow: visible; background: radial-gradient(circle, color-mix(in srgb, var(--p-light) 16%, #fff), #fff 72%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-light) 34%, #fff); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+@media screen { :root[data-theme="dark"] .home .cards .sign, :root[data-theme="dark"] .home .head .sign { color: var(--p-dark); background: radial-gradient(circle, color-mix(in srgb, var(--p-dark) 30%, #090b1a), #090b1a 72%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-dark) 38%, #090b1a); } }
 .home .cards .sign { width: 34px; height: 34px; padding: 7px; }
 .home .head .sign { padding: 8px; }
 .home .sign .halo { opacity: .26; }

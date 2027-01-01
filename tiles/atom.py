@@ -1,5 +1,6 @@
 """The tiles of "Follow the atom". Each function draws one, with the formulas of its lesson."""
 import math, random
+from tiles.daylight import true
 from tiles.kit import BODY, BUTT, GOLD, I, LIT, P, R, STAGE, Tile, dim, f, fill, head, line, mix, path_of_dots, pi, sample, stroke
 PICTURES = {}
 
@@ -39,7 +40,7 @@ def shape():      # hydrogen 3d, m = 0: places drawn from the true chances, seen
     def glow(a, o):      # half of the ring as one soft, broad band under its dots. Not a thin line: that would look like an orbit
         half = line(sample(lambda q: place(7 * math.cos(q), 7 * math.sin(q), 0), a, a + pi, 24))
         return "".join(stroke(half, R, w, round(k * o, 2), BUTT) for w, k in ((26, .1), (17, .14), (9, .2)))
-    return t.done(t.halo(X - u, Y + v, 44, P, .4), t.dots(groups["low"], P, 2.6, .7), glow(pi, .8), t.dots(groups["back"], R, 2.4, .7), t.particle(X, Y, 3, "#fff"),
+    return t.done(t.halo(X - u, Y + v, 44, P, .4), t.dots(groups["low"], P, 2.6, .7), glow(pi, .8), t.dots(groups["back"], R, 2.4, .7), t.particle(X, Y, 3, "var(--spark)"),
                   t.halo(X + u, Y - v, 48, P, .5), t.dots(groups["high"], P, 3.4), glow(0, 1.2), t.dots(groups["front"], R, 3.4))
 PICTURES["the-shape-of-an-atom"] = shape()
 
@@ -51,7 +52,7 @@ def shine():      # 1s + 2p, equal parts, at the top of the swing; dashed: half 
     later = closed(at(.05, -1))
     s_ = fill(later, P, .08) + stroke(later, P, 1.8, .55, ' stroke-dasharray="3 5"') + t.halo(X, Y - 22, 62, P, .5)
     s_ += "".join(fill(closed(at(level, 1)), P, .2) for level in (.05, .075, .11, .17, .27)) + t.line(closed(at(.05, 1)), P, 2.4)
-    s_ += t.halo(X, Y, 17, "#fff", .6) + t.particle(X, Y, 3, "#fff") + t.particle(X, Y - .745 * s, 5, R)
+    s_ += t.halo(X, Y, 17, "var(--heart)", .6) + t.particle(X, Y, 3, "var(--spark)") + t.particle(X, Y - .745 * s, 5, R)
     return t.done(s_, t.photon(178, Y, 0, 27, 17, 17, P, 3.2, 1, 13))
 PICTURES["how-atoms-make-light"] = shine()
 
@@ -65,8 +66,8 @@ def jumps():      # left: 2p, two soft lobes of opposite sign round one nucleus,
         return out
     lobes = cut(a, y1, 4.1, lambda r, z: z * z * math.exp(-r), .55, 8, 260); small = lambda x, n: cut(x, y2, 7.5, lambda r, z: math.exp(-2 * r), 1, 2.7, n)
     quiet = lambda pts: stroke(path_of_dots(pts), I, 2.1, .6)
-    s = t.halo(a, y1 - 13, 19, P, .7, 15) + t.halo(a, y1 + 13, 19, R, .7, 15) + t.dots([q for q in lobes if q[1] < y1], P, 2.4) + t.dots([q for q in lobes if q[1] >= y1], R, 2.4) + t.particle(a, y1, 2.6, "#fff")
-    s += t.arrow(a, 76, a, 100, P, 3, 1, 11) + t.halo(a, y2, 24, P, .8) + t.dots(small(a, 130), P, 2.4) + t.particle(a, y2, 2.6, "#fff")
+    s = t.halo(a, y1 - 13, 19, P, .7, 15) + t.halo(a, y1 + 13, 19, R, .7, 15) + t.dots([q for q in lobes if q[1] < y1], P, 2.4) + t.dots([q for q in lobes if q[1] >= y1], R, 2.4) + t.particle(a, y1, 2.6, "var(--spark)")
+    s += t.arrow(a, 76, a, 100, P, 3, 1, 11) + t.halo(a, y2, 24, P, .8) + t.dots(small(a, 130), P, 2.4) + t.particle(a, y2, 2.6, "var(--spark)")
     s += t.photon(116, 88, 0, 18, 14, 14, P, 3.2, 1, 11)
     s += fill(disc(b, y1, 30), I, .1) + quiet(cut(b, y1, 3.4, lambda r, z: (2 - r) ** 2 * math.exp(-r), 4, 9, 170)) + fill(disc(b, y1, 2.4), I)      # a 2s cloud has one empty shell
     s += dim(f"M{b} 75V90", 2.6, .6, ' stroke-dasharray="1 7"') + head(b, 101, pi / 2, 9, I, .6)
@@ -100,14 +101,14 @@ def address():      # arsenic as a house at night, filled from the ground up: a 
     window = lambda x, y, w, h: f"M{f(x - w)} {f(y - h)}h{2 * w}v{2 * h}h{-2 * w}Z"
     def pin(x, y, r=8, h=18):      # a map pin with its tip at x, y: a disc and the two lines from the tip that touch it
         c = r / h; q = math.sqrt(1 - c * c); top = y - h
-        return t.halo(x, top, 26, "#fff", .45) + fill(f"M{f(x)} {f(y)}L{f(x - r * q)} {f(top + r * c)}A{r} {r} 0 1 1 {f(x + r * q)} {f(top + r * c)}Z", "#fff") + fill(disc(x, top, 3), STAGE)
+        return t.halo(x, top, 26, "var(--mark)", .45) + fill(f"M{f(x)} {f(y)}L{f(x - r * q)} {f(top + r * c)}A{r} {r} 0 1 1 {f(x + r * q)} {f(top + r * c)}Z", "var(--mark)") + fill(disc(x, top, 3), STAGE)
     s = house(14, 115, 210, 143) + house(22, 24, 202, 115); shut = window(mid, 129, 84, 9)
     s += fill(shut, STAGE, .6) + dim(shut, 1.2, .6) + dim("M31 124.5H193M31 129H193M31 133.5H193", 1, .35)
     rows = [(mid + 35 * (k - (n - 1) / 2), y, each, c) for y, n, each, c in ((99, 1, 2, R), (70, 5, 2, P), (41, 3, 1, GOLD)) for k in range(n)]
     s += "".join(t.halo(x, y, 28, c, .55, 20) for x, y, _, c in rows)
     for x, y, each, c in rows:
         last = (x, y, each, c) == rows[-1]; d = window(x, y, 15, 11)
-        s += fill(d, STAGE) + stroke(d, c, 1.6, .8) + (t.halo(x - 7, y, 30, "#fff", .5) if last else "") + t.particle(x - 7, y, 5.6, "#fff" if last else c)
+        s += fill(d, STAGE) + stroke(d, c, 1.6, .8) + (t.halo(x - 7, y, 30, "var(--mark)", .5) if last else "") + t.particle(x - 7, y, 5.6, "var(--mark)" if last else c)
         s += t.particle(x + 7, y, 5.6, c) if each == 2 else dim(disc(x + 7, y, 4.8), 1.6, .7)      # dim ring: a free place
     return t.done(s, pin(rows[-1][0], 29))
 PICTURES["an-address-for-every-electron"] = address()
@@ -169,7 +170,7 @@ def hot():      # Planck's law in equal steps of wavelength, 0.2 to 1.6 micromet
         x = 14388 / (lam * T); return 0 if x > 500 else lam ** -5 / math.expm1(x)
     most = u(2898 / 5000, 5000)
     s = fill("M-4 124H244V154H-4Z", t.fade(0, 124, 0, 152, (0, "#1c2140", 1), (1, "#2b3158", 1))) + t.halo(66, 40, 95, "#fff0c4", .4, 80)
-    for T, c, base in ((5000, "#fff0c4", 125), (4400, "#ff9d35", 133), (3800, "#ff4b30", 141)):
+    for T, c, base in ((5000, "#fff0c4", 125), (4400, true("#ff9d35"), 133), (3800, true("#ff4b30"), 141)):
         curve = sample(lambda x: (x, base - tall * u(.2 + 1.4 * max(x, 0) / 240, T) / most), -4, 244, 84); peak = min(y for _, y in curve)
         s += fill(closed([(-4, base), *curve, (244, base)]), t.fade(0, peak, 0, base, (0, mix(c, 82), 1), (1, mix(c, 26), 1))) + t.line(curve, c, 3)
     return t.done(s)

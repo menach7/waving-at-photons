@@ -53,7 +53,7 @@ PICTURES["waves-that-stand-on-a-line"] = standing()
 
 def across():      # the same two cables twice, cut open, with the power that runs along them drawn above as bands: the width of a band is its power. Above, 50 ohms meets 200 ohms: 36% turns back (red). Below, a piece of 100 ohms lies between (tinted): nothing turns back. The core gets thinner: with air inside, its radius is the shield's times exp(-ohms / 60)
     t = Tile("getting-all-the-power-across"); wide, one, two, all_ = 15, 118, 172, 14; back = .36 * all_; on = all_ - back; s = ""
-    def band(d, c, w): return stroke(d, c, f(w + 8), .14, BUTT) + stroke(d, c, f(w), 1, BUTT) + stroke(d, "#fff", 2, .7, BUTT)
+    def band(d, c, w): return stroke(d, c, f(w + 8), .14, BUTT) + stroke(d, c, f(w), 1, BUTT) + stroke(d, "var(--core)", 2, .7, BUTT)
     for y, pieces in ((54, ((one, 241, 200), (-1, one, 50))), (129, ((two, 241, 200), (one, two, 100), (-1, one, 50)))):      # the far piece first: we see the end of each thicker one
         s += fill(f"M-1 {y - wide}H241V{y + wide}H-1Z", t.fade(0, y - wide, 0, y + wide, (0, "#0d1024", 1), (.5, "#242a4c", 1), (1, "#0d1024", 1)))
         if len(pieces) == 3: s += fill(f"M{one} {y - wide}H{two}V{y + wide}H{one}Z", C, .3)
@@ -139,9 +139,9 @@ def patterns():      # the ends of two fibres of the same glass, for the same co
         q = r / math.sqrt(2); s += fill(f"M{f(x - q)} {f(Y - q)}l14 -14A{r} {r} 0 0 1 {f(x + q + 14)} {f(Y + q - 14)}l-14 14Z", t.fade(x - q, Y - q, x + q, Y + q, (0, "#3a416c", 1), (1, BODY, 1)))
         s += fill(oval(x, Y, r, r), t.fade(0, Y - r, 0, Y + r, (0, "#262c50", 1), (1, "#10132a", 1))) + dim(oval(x, Y, r, r), 2, .9) + fill(oval(x, Y, core, core), C, .16)
     spot = mode(0, 1.99, .01, 1.9899); reach = 2.5 * thin
-    s += t.halo(left, Y, 44, P, .35) + fill(oval(left, Y, reach, reach), t.spread(left, Y, reach, *((q / 2.5, P, v if q < 2.5 else 0) for q, v in spot[::10]))) + fill(oval(left, Y, 11, 11), t.spread(left, Y, 11, (0, "#fff", .95), (1, "#fff", 0)))
+    s += t.halo(left, Y, 44, P, .35) + fill(oval(left, Y, reach, reach), t.spread(left, Y, reach, *((q / 2.5, P, v if q < 2.5 else 0) for q, v in spot[::10]))) + fill(oval(left, Y, 11, 11), t.spread(left, Y, 11, (0, "var(--heart)", .95), (1, "var(--heart)", 0)))
     across = mode(2, 5, 3.84, 4.9999); s += t.halo(right, Y, 58, P, .35)
-    for level, c, o in ((.1, P, .25), (.3, P, .4), (.55, P, .7), (.82, "#fff", .75)):      # the light is stronger than `level` inside each line
+    for level, c, o in ((.1, P, .25), (.3, P, .4), (.55, P, .7), (.82, "var(--heart)", .75)):      # the light is stronger than `level` inside each line
         most = math.acos(math.sqrt(level)) / 2 * .995; out, back = [], []
         for q in sample(lambda v: v, -most, most, 14):
             inside = [p for p, v in across if v * math.cos(2 * q) ** 2 >= level]
@@ -159,7 +159,7 @@ def far():      # 1 km of very clean glass: blue (450 nm) and green (530 nm) are
         if lam > .7:      # unseen
             s += stroke(line([(-1, y1), (222, y(222))]), paint(c, .6), 7) + "".join(stroke(line([(-1, y1 + side * 5), (222, y(222) + side * 5)]), c, 1.6, 1, ' stroke-dasharray="5 5"') for side in (-1, 1)) + head(240, y(240), math.atan2(y2 - y1, 240), 17, c)
             continue
-        s += t.line([(-1, y1), (241, y2)], paint(c, 1), 7, 1, 0) + stroke(line([(-1, y1), (241, y2)]), paint("#fff", .8), 2.6)
+        s += t.line([(-1, y1), (241, y2)], paint(c, 1), 7, 1, 0) + stroke(line([(-1, y1), (241, y2)]), paint("var(--core)", .8), 2.6)
         for x, side in ((16, -1), (42, 1), (70, -1), (100, 1)):      # thrown aside, by the same rule
             o = round((.45 / lam) ** 4 * left(x), 2)
             if o > .12: s += t.arrow(x, y(x) + 13 * side, x + 11, y(x) + 29 * side, c, 2.4, o, 9)
@@ -182,7 +182,7 @@ def together():      # a flash whose colours are sorted, short waves in front, r
     s = stroke(f"M-1 {base}H226", C, 3, .75) + t.halo(130, base - 32, 58, C, .3)
     for x in (120, 130, 140): d = oval(x, base - 31, 24, 31); s += stroke(d, STAGE, 7.5) + stroke(d, C, 3.4, .9)
     s += t.halo(52, base - 10, 58, P, .4, 34) + fill(closed(before), colours(.6)) + t.line(before, colours(1), 3.4, 1, .5)
-    s += t.halo(203, 80, 46, P, .75, 78) + fill(closed(after), P, .8) + fill(closed(hump(203, wide / 5, 2.7 * low)), "#fff", .75)
+    s += t.halo(203, 80, 46, P, .75, 78) + fill(closed(after), P, .8) + fill(closed(hump(203, wide / 5, 2.7 * low)), "var(--heart)", .75)
     return t.done(s, t.line(after, P, 3.4), head(240, base, 0, 14, C))
 PICTURES["putting-a-pulse-back-together"] = together()
 
@@ -224,7 +224,7 @@ def aerial():      # an aerial half a wave long and the loops of field that leav
             s += fill(d, c, .3 * o) + t.line(d, c, 3, o)
     s += "".join(t.arrow(X + side * 20, 140, X + side * 60, 140, "#fff", 2.4, .85, 10) for side in (-1, 1))      # the loops run outwards
     arm = f"M{X} {f(Y - lam / 4)}V{Y - 4}M{X} {Y + 4}V{f(Y + lam / 4)}"
-    return t.done(s, t.halo(X, Y, 20, "#fff", .6, 32), stroke(arm, STAGE, 9), stroke(arm, "#c3c9e6", 5.5))
+    return t.done(s, t.halo(X, Y, 20, "var(--heart)", .6, 32), stroke(arm, STAGE, 9), stroke(arm, "#c3c9e6", 5.5))
 PICTURES["how-a-wire-sends-radio"] = aerial()
 
 def smith():      # the walk to the middle. Along the cable towards the source the dot goes clockwise round the middle, up to the circle through the middle; then a coil takes it clockwise along that circle

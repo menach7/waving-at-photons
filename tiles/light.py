@@ -1,6 +1,7 @@
 """The tiles of "Follow the light". Each function draws one, with the formulas and directions of its lesson.
 P is the light. Real colours only in the prism, the sky and the soap film, where colour is the lesson."""
 import math
+from tiles.daylight import true
 from tiles.kit import BLUE, BODY, C, I, LIT, P, R, Tile, dim, f, fill, head, line, mix, pi, sample, stroke
 PICTURES = {}
 
@@ -27,7 +28,7 @@ def colour(share, full=False):
     rgb = [max(0, v) for v in (3.2406 * x - 1.5372 * y - .4986 * z, -.9689 * x + 1.8758 * y + .0415 * z, .0557 * x - .204 * y + 1.057 * z)]
     if full: rgb = [v / max(rgb) for v in rgb]
     curve = lambda v: 12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055
-    return "#" + "".join(f"{round(255 * curve(min(1, v))):02x}" for v in rgb)
+    return true("".join(f"{round(255 * curve(min(1, v))):02x}" for v in rgb))
 
 def waves():      # one line of points in space, the light coming towards us along it. Gold: E, upright. Blue: B, lying flat. In step; when E is up, B points to our side, so that E x B points forward, the way the middle line's arrow head shows. An arrow stands at each peak
     t = Tile("what-waves-in-light"); at = view(102, 72, 41, 7, math.radians(32), math.radians(28)); lam, tall = 2.8, 1.15
@@ -62,12 +63,12 @@ def prism():      # rays traced through a 60 degree prism as in figure 1. The in
     hues = ("#ff4b3e", "#ff962e", "#ffe04a", "#4fd66b", "#35c8f0", "#4a7dff", "#9a5cff"); rays = [ray(1.44 + .24 * k / 7) for k in range(8)]
     a = i - 30 * deg
     s = t.glass(closed([front[0], back[0], back[1], front[1]])) + fill(closed(front), mix(C, 14), .8)
-    s += t.halo(200, 104, 75, "#fff", .22, 48) + t.line([(-6, y0 + (x0 + 6) * math.tan(a)), (x0, y0)], "#fff", 4.5)
-    s += fill(closed([(x0, y0 - 2), rays[0][0], rays[-1][0], (x0, y0 + 2)]), "#fff", .75)
-    for k, c in enumerate(hues):
+    s += t.halo(200, 104, 75, "var(--shine)", .22, 48) + t.line([(-6, y0 + (x0 + 6) * math.tan(a)), (x0, y0)], "var(--white)", 4.5)
+    s += fill(closed([(x0, y0 - 2), rays[0][0], rays[-1][0], (x0, y0 + 2)]), "var(--shine)", .75)
+    for k, c in enumerate(map(true, hues)):
         (p, u), (q, v) = rays[k], rays[k + 1]; d = closed([p, u, v, q])
         s += f'<path d="{d}" fill="{c}" stroke="{c}" stroke-width=".7"/>'
-    return t.done(s, t.glass(closed(front), .75), stroke(line([(front[0][0] - 3, front[0][1] + 13), (front[2][0] + 13, front[2][1] - 14)]), "#fff", 2, .45))
+    return t.done(s, t.glass(closed(front), .75), stroke(line([(front[0][0] - 3, front[0][1] + 13), (front[2][0] + 13, front[2][1] - 14)]), "var(--shine)", 2, .45))
 PICTURES["why-glass-splits-colours"] = prism()
 
 def sky():      # a low Sun: its light crosses more and more air, from none to 38 times the air overhead. What is left in the beam is worked out with exp(-0.097 (550 / wavelength)^4 m), its colour drawn at full brightness. The molecules throw the blue to all sides, each as much as is still left: the height of a wave goes as the root of exp(-0.216 m), and the last two have no blue to throw
@@ -109,7 +110,7 @@ def lens():      # 1/98 + 1/73.5 = 1/42. All the light from the tip (gold) and f
         s += fill(closed([p, (X, Y - edge), q, (X, Y + edge)]), t.fade(a, 0, b, 0, (0, c, .6), (far / (b - a), c, .16), (1, c, .7)))
         s += stroke(closed([p, (X, Y - edge), q, (X, Y + edge)]), c, 1.6, .55) + t.line([p, q], c, 2.4, .85)      # through the middle it goes straight on
     glass = f"M{X} 9Q{X + 29} {Y} {X} 141Q{X - 29} {Y} {X} 9Z"
-    s += t.glass(glass) + stroke(f"M{X - 5} 33Q{X - 12} 54 {X - 11.5} 76", "#fff", 2.4, .6)
+    s += t.glass(glass) + stroke(f"M{X - 5} 33Q{X - 12} 54 {X - 11.5} 76", "var(--shine)", 2.4, .6)
     for x, k, w in ((a, 1, 6), (b, -size, 4.8)):      # the glowing arrow and its picture
         y1, y2 = Y + k * foot, Y + k * tip; up = 1 if k > 0 else -1; h = 21 * abs(k); paint = t.fade(0, y1, 0, y2, (0, R, 1), (.75, P, 1))
         s += t.halo(x, (y1 + y2) / 2, 30, P, .4, 40 * abs(k)) + t.line([(x, y1), (x, y2 + .8 * h * up)], paint, w) + head(x, y2, -up * pi / 2, h, P)
@@ -141,9 +142,9 @@ def film():      # a film in a square frame of thin wire, hung upright, and two 
     for d in (f"M{X} -4V{top}", frame): s += stroke(d, "#3a416c", 4.6) + stroke(d, I, 1.8, .95)
     for x, y, r in ((197, 48, 20), (188, 104, 11)):      # clear in the middle, with coloured rims
         s += fill(oval(x, y, r, r), t.spread(x, y, r, (0, C, .03), (.6, C, .1), (.86, "#ff9be0", .4), (1, P, .8))) + stroke(oval(x, y, r, r), "#dfe4ff", 1.3, .7)
-        s += stroke(f"M{f(x - .55 * r)} {f(y - .2 * r)}A{f(.59 * r)} {f(.59 * r)} 0 0 1 {f(x - .1 * r)} {f(y - .58 * r)}", "#fff", 1.8, .8)
+        s += stroke(f"M{f(x - .55 * r)} {f(y - .2 * r)}A{f(.59 * r)} {f(.59 * r)} 0 0 1 {f(x - .1 * r)} {f(y - .58 * r)}", "var(--white)", 1.8, .8)
     foot = low + 1      # a drop gathers at the lowest place
-    return t.done(s, fill(f"M{X} {foot}C{X + 2} {foot + 5} {X + 6} {foot + 6} {X + 6} {foot + 10}A6 6 0 0 1 {X - 6} {foot + 10}C{X - 6} {foot + 6} {X - 2} {foot + 5} {X} {foot}Z", mix(C, 70)), stroke(f"M{X - 3} {foot + 10}v1", "#fff", 2, .9))
+    return t.done(s, fill(f"M{X} {foot}C{X + 2} {foot + 5} {X + 6} {foot + 6} {X + 6} {foot + 10}A6 6 0 0 1 {X - 6} {foot + 10}C{X - 6} {foot + 6} {X - 2} {foot + 5} {X} {foot}Z", mix(C, 70)), stroke(f"M{X - 3} {foot + 10}v1", "var(--shine)", 2, .9))
 PICTURES["colours-of-a-soap-film"] = film()
 
 def filters():      # three filters, turned by 0, 45 and 90 degrees (the lines show what each lets through). Malus: 1/2, 1/4 and 1/8 of the light is left, and the beam is drawn that much thinner
@@ -154,7 +155,7 @@ def filters():      # three filters, turned by 0, 45 and 90 degrees (the lines s
         return fill(d, mix(C, 24), .62) + dim("".join(line([put(u, -.8), put(u, .8)]) for u in (-.6, -.2, .2, .6)), 2.6, .75) + stroke(d, C, 2.4, .85)
     def beam(x1, x2, share):
         s = ""
-        for wide, c, o in ((1.9, P, .16), (1.4, P, .22), (1, P, 1), (.4, "#fff", .8)):
+        for wide, c, o in ((1.9, P, .16), (1.4, P, .22), (1, P, 1), (.4, "var(--core)", .8)):
             r = .4 * share * wide; s += fill(closed([at(x1, 0, r), at(x2, 0, r), at(x2, 0, -r), at(x1, 0, -r)]), c, o)
         return s
     s = beam(-4.2, places[0], 1)
@@ -171,7 +172,7 @@ def crystal():      # one point of light under a block of calcite, two above it,
     s = t.halo(124, 78, 105, C, .3, 62) + t.line([(x, 134), (x, low)], P, 4.5)
     s += fill(closed([A, B, D, E]), t.fade(0, 48, 0, 112, (0, mix(C, 30), 1), (1, mix(C, 13), 1)), .86) + fill(closed([B, deep(B), deep(D), D]), mix(C, 11), .9) + fill(closed([E, D, deep(D), deep(E)]), mix(C, 44), .9)
     s += stroke(line([A, deep(A), deep(B)]) + line([deep(A), deep(E)]), C, 1.3, .4)
-    s += t.halo(x, low, 20, "#fff", .7) + t.line([(x + off, top), (x, low)], P, 4.2) + t.line([(x, low), (x, top)], P, 4.2)
+    s += t.halo(x, low, 20, "var(--heart)", .7) + t.line([(x + off, top), (x, low)], P, 4.2) + t.line([(x, low), (x, top)], P, 4.2)
     s += stroke(closed([A, B, D, E]) + line([E, deep(E), deep(D), D]) + line([deep(D), deep(B), B]), C, 2.2, .9)
     for u in (x, x + off): s += t.halo(u, top, 15, P, .7, 7) + t.line([(u, top), (u, 12)], P, 4.2) + t.particle(u, 10, 7.5)
     return t.done(s, swing(x, 28, 12.1, -7.1), swing(x + off, 28, 14, 0), t.particle(x, 137, 8))
@@ -193,6 +194,6 @@ def bead():      # light from below, brought to a point by a strong lens; the be
     y = Y + glass
     s += t.glass(f"M{X - 78} {y}Q{X} {y - 24} {X + 78} {y}Q{X} {y + 24} {X - 78} {y}Z") + t.halo(X, Y, 48, C, .45)
     ball = oval(X, Y, r, r)
-    s += fill(ball, t.spread(X - 7, Y - 8, 32, (0, C, .1), (.6, C, .3), (1, C, .65))) + t.halo(X, Y + g - 1, 17, "#fff", 1) + stroke(ball, C, 2.6) + stroke(f"M{X - 14} {Y - 4}A15 15 0 0 1 {X - 4} {Y - 14}", "#fff", 3, .85)
+    s += fill(ball, t.spread(X - 7, Y - 8, 32, (0, C, .1), (.6, C, .3), (1, C, .65))) + t.halo(X, Y + g - 1, 17, "var(--shine)", 1) + stroke(ball, C, 2.6) + stroke(f"M{X - 14} {Y - 4}A15 15 0 0 1 {X - 4} {Y - 14}", "var(--shine)", 3, .85)
     return t.done(s, *(t.arrow(X + k * 82, Y, X + k * 31, Y, R, 4.4, 1, 16) for k in (-1, 1)))
 PICTURES["holding-a-bead"] = bead()

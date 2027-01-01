@@ -33,7 +33,7 @@ def circles():      # a glass ball seen from a little above. Exactly nine waves 
         s += fill(line(sample(wave, start, stop, 72) + sample(rim, stop, start, 24)) + "Z", P, tint) + stroke(line(sample(rim, start, stop, 24)), P, 1.4, .45 * o)
         s += t.line(sample(wave, start, stop, 72), P, w, o)
     shine = sample(lambda q: (X + 61 * math.cos(q), Y + 61 * math.sin(q)), math.radians(215), math.radians(250), 12)
-    return t.done(s, stroke(ball, C, 2, .85), stroke(line(shine), "#fff", 3, .5))
+    return t.done(s, stroke(ball, C, 2, .85), stroke(line(shine), "var(--shine)", 3, .5))
 PICTURES["light-in-circles"] = circles()
 
 def fibre():      # the best gap: all the light of the ring's own colour leaves the fibre, so its far end is dark. Below the ball the light runs to the right, so it goes round anticlockwise
@@ -45,7 +45,7 @@ def fibre():      # the best gap: all the light of the ring's own colour leaves 
     s += fill(ball, "#0c1230") + fill(ball, t.spread(X - 28, Y - 8, 120, (0, C, .07), (.6, C, .14), (1, C, .36))) + stroke(ball, C, 1.8, .85)
     glass = closed(edge(-1) + edge(1)[::-1])
     s += fill(glass, t.fade(0, level - 10, 0, level + 10, (0, C, .4), (1, C, .1))) + stroke(line(edge(-1)), C, 1.6, .75) + stroke(line(edge(1)), C, 1.6, .5)
-    s += t.line(f"M-4 {level}H{X + 26}", t.fade(X - 24, 0, X + 24, 0, (0, P, 1), (1, P, 0)), 4.4, 1, 0) + stroke(f"M-4 {level}H{X - 22}", "#fff", 1.8, .85)
+    s += t.line(f"M-4 {level}H{X + 26}", t.fade(X - 24, 0, X + 24, 0, (0, P, 1), (1, P, 0)), 4.4, 1, 0) + stroke(f"M-4 {level}H{X - 22}", "var(--core)", 1.8, .85)
     s += t.halo(X, (Y + r + level) / 2 - 2, 46, P, 1, 19) + t.line(oval(X, Y, lap, lap), P, 6)
     for q in (math.radians(168), math.radians(38)):      # q: clockwise from the right; the light moves towards smaller q
         x, y = X + lap * math.cos(q), Y + lap * math.sin(q); u, v = math.sin(q), -math.cos(q)
@@ -64,7 +64,7 @@ def belt():      # left: the ball (radius 50 um) with the belt round its equator
     lap, low = .98 * r, .98 * r * math.sin(math.radians(20)); ring = lambda q: (X + lap * math.cos(q), Y + low * math.sin(q))      # q from 0 to pi is the nearer half
     ball = oval(X, Y, r, r); shine = sample(lambda q: (X + 40 * math.cos(q), Y + 40 * math.sin(q)), math.radians(215), math.radians(250), 10)
     s = t.halo(X, Y + 6, 84, P, .35, 62) + fill(ball, "#0c1230") + fill(ball, t.spread(38, 54, 78, (0, C, .34), (.5, C, .12), (1, C, .34)))
-    s += t.line(sample(ring, pi, 2 * pi, 30), P, 4.6, .35, .3) + stroke(ball, C, 2, .85) + stroke(line(shine), "#fff", 2.6, .5) + t.line(sample(ring, 0, pi, 30), P, 4.6) + head(X + 9, Y + low, 0, 17, "#fff")
+    s += t.line(sample(ring, pi, 2 * pi, 30), P, 4.6, .35, .3) + stroke(ball, C, 2, .85) + stroke(line(shine), "var(--shine)", 2.6, .5) + t.line(sample(ring, 0, pi, 30), P, 4.6) + head(X + 9, Y + low, 0, 17, "#fff")
     spot, small = X + r - (edge - W) / um * r / 50, win / um * r / 50      # the same view, at its true size on the ball
     lean = math.asin((win - small) / (W - spot)); touch = lambda x, q, side: (x - q * math.sin(lean), Y - side * q * math.cos(lean))
     s += "".join(dim([touch(spot, small, side), touch(W, win, side)], 1.6, .7) for side in (1, -1)) + stroke(oval(spot, Y, small, small), "#fff", 1.8, .9)
@@ -75,8 +75,8 @@ def belt():      # left: the ball (radius 50 um) with the belt round its equator
         half = [(edge - um * d, um * 50 * math.sqrt(math.log(v / top / level) / 283)) for d, v in depths if v > level * top]
         return closed([bend(x, h) for x, h in half] + [bend(x, -h) for x, h in half[::-1]])
     rim = sample(lambda h: bend(edge, h), win, -win, 24); glass = closed([(W - win, Y - win), *rim, (W - win, Y + win)]); view = oval(W, Y, win, win)
-    cut = fill(view, "#05060f") + fill(glass, "#0c1230") + fill(glass, t.fade(W - win, 0, edge, 0, (0, C, .1), (1, C, .26)))
-    cut += "".join(fill(lump(level), P, o) for level, o in ((.05, .1), (.12, .14), (.25, .2), (.4, .3), (.55, .4), (.7, .5))) + fill(lump(.84), "#fff", .85) + stroke(line(rim), C, 2.6, .95)
+    cut = fill(view, "var(--air)") + fill(glass, "#0c1230") + fill(glass, t.fade(W - win, 0, edge, 0, (0, C, .1), (1, C, .26)))
+    cut += "".join(fill(lump(level), P, o) for level, o in ((.05, .1), (.12, .14), (.25, .2), (.4, .3), (.55, .4), (.7, .5))) + fill(lump(.84), "var(--heart)", .85) + stroke(line(rim), C, 2.6, .95)
     return t.done(s, t.clip(view, cut), dim(view, 2.6, .95))
 PICTURES["the-belt-of-light"] = belt()
 

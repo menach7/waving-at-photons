@@ -7,7 +7,7 @@ def lumps():      # separate lumps of blue light on one ray strike metal; whole 
     t = Tile("light-comes-in-lumps"); x, y, q = 96, 105, math.radians(50)      # where the light strikes, and its slant
     s = fill("M-4 98H244V112H-4Z", t.fade(0, 98, 0, 112, (0, "#1c2140", 1), (1, "#3a416c", 1))) + fill("M-4 112H244V154H-4Z", t.fade(0, 112, 0, 150, (0, "#1c2140", 1), (1, "#0c0f20", 1)))
     s += "".join(t.ball(10 + 22 * k - 11 * j, 125 + 18 * j, 8) for j in (0, 1) for k in range(11 + j))
-    s += dim("M-4 98H244", 1, .4) + dim("M-4 112H244", 1.6) + t.halo(x, y, 44, BLUE, .9, 14) + t.halo(x, y, 14, "#fff", .9, 5)
+    s += dim("M-4 98H244", 1, .4) + dim("M-4 112H244", 1.6) + t.halo(x, y, 44, BLUE, .9, 14) + t.halo(x, y, 14, "var(--shine)", .9, 5)
     for u, v, r in ((152, 28, 8), (212, 46, 10)): s += t.trail(x + 6, y - 6, u, v) + t.particle(u, v, r)
     return t.done(s, *(t.photon(x - g * math.cos(q), y - g * math.sin(q), q, 11, 7.5, 8.5, BLUE) for g in (129, 79, 29)))
 PICTURES["light-comes-in-lumps"] = lumps()
@@ -34,7 +34,7 @@ def two_ways():      # flat waves reach both slits, rings leave both, and single
     s += "".join(t.block(f"M57 {a}H68V{b}H57Z") for a, b in ((-4, 53), (63, 87), (97, 154))) + "".join(t.halo(68, v, 15, P, .8) for v in slits)
     s += fill("M171 12L230 3V147L171 138Z", t.fade(171, 0, 230, 0, (0, "#0e1126", 1), (1, "#1d2242", 1))) + dim("M171 12L230 3V147L171 138Z", 1.5, .6)
     x, y = screen + 2 + 55 * .5, 75 - far * math.tan(math.asin(lam / gap)) * (1 + .15 * .5)      # on the first stripe above the middle
-    return t.done(s, t.dots(hits, P, 2.5), t.halo(x, y, 17, P, .9), t.particle(x, y, 3.6, "#fff"))
+    return t.done(s, t.dots(hits, P, 2.5), t.halo(x, y, 17, P, .9), t.particle(x, y, 3.6, "var(--spark)"))
 PICTURES["two-ways-at-once"] = two_ways()
 
 def two_roads():      # figure 1 on a table seen at a slant: one full lump comes in; later it is on both roads, equally far along, each part 1/sqrt(2) as high; the right detector clicks, the far one is silent
